@@ -60,3 +60,19 @@ Source: the owner's LinkEdu Game design canvas (private Claude artifact "LinkEdu
 
 **Assessment:** "LinkEdu" alone is crowded and only weakly distinctive (Link + Edu). "LinkEdu Game" with the handle `@linkedugame` is more distinctive and consistent across platforms.
 **Owner to do:** search https://tmsearch.uspto.gov for "linkedu", "link edu" and "linked ed" in classes 9 (software), 41 (education) and 42 (SaaS); then reserve `@linkedugame` on YouTube, Instagram and TikTok. Before investing heavily in the US, consult a trademark attorney. (This is not legal advice.)
+
+## Alternative names (checked 2026-11-30)
+Checked: .com via Verisign RDAP, YouTube handle via a 404 check, and a web search for companies or apps using the name. **Not checked:** Instagram, TikTok, USPTO. Availability can change at any time.
+
+| Name | .com | YouTube @ | Web conflicts | Notes |
+|---|---|---|---|---|
+| **LessonBop** | free | free | none direct (a small "StudyBop" classroom page exists) | "a bop" = a catchy hit (US slang): "lessons kids love". Recommended |
+| **ChalkBop** | free | free | none | classroom feel |
+| **LessonFizz** | free | free | none | fun, energetic |
+| LinkEdu Game | free | free | base name "LinkEdu" crowded | keeps the existing brand |
+| LarkLearn | free | free | "Lark" (Larksuite, Lark language game) | possible confusion |
+| RecessJam | free | free | "Recess" is crowded (recess.gg, Playworks) | weak distinctiveness |
+| RecessBop, BopBell, ClassPlayo, RecessRocket | free | free | not searched | backups |
+
+About 70 other candidates had the .com and/or the YouTube handle taken (e.g. Recessly, RecessLab, PlayBell, QuizBop, BrainBop, Kidcade, Learnaroo, ChalkPlay).
+Script: `tools/namecheck.sh` (curl RDAP + YouTube).
