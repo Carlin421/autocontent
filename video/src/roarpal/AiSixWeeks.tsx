@@ -356,7 +356,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       const items: [string, string][] = [['📝', t('Better feedback', '更仔細的回饋')], ['🧩', t('Lessons for each kid', '每個孩子的教材')], ['🏡', t('Home to family', '早點回家陪家人')]];
       return at(560, <div style={{display: 'flex', flexDirection: 'column', gap: 30, marginLeft: 300}}>
         {items.map(([e, t], k) => <Pop key={t} delay={lead - 6 + 10 + k * 18} style={card({padding: '26px 34px', display: 'flex', alignItems: 'center', gap: 24})}>
-          <span style={{fontSize: 80}}>{e}</span><span style={{fontFamily: F, fontWeight: 700, fontSize: 54}}>{t}</span></Pop>)}
+          <span style={{fontSize: 80}}>{e}</span><span style={{fontFamily: F, fontWeight: 700, fontSize: LANG === 'zh' ? 50 : 54, whiteSpace: 'nowrap'}}>{t}</span></Pop>)}
       </div>);
     }
     case 6: { // 1 in 5
@@ -377,7 +377,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     }
     case 7:
       return at(250, <div>
-        {[['1.', t('Pick one weekly task.', '挑一件每週的工作。'), C.ink], ['2.', t('Let AI draft it.', '讓 AI 打草稿。'), C.ink], ['3.', t('You stay the teacher.', '老師，還是你。'), C.blue]].map(([n, txt, c], k) =>
+        {[['1.', t('Pick one weekly task.', '挑一件每週的事。'), C.ink], ['2.', t('Let AI draft it.', '讓 AI 打草稿。'), C.ink], ['3.', t('You stay the teacher.', '老師，還是你。'), C.blue]].map(([n, txt, c], k) =>
           <Pop key={txt} delay={lead - 6 + 4 + k * 30}><div style={{fontFamily: F, fontWeight: 700, fontSize: 92, color: c, lineHeight: 1.15, marginBottom: 14}}>
             <span style={{color: C.orange}}>{n}</span> {txt}</div></Pop>)}
       </div>);
