@@ -35,7 +35,7 @@ type Cfg = {
 };
 // Mascot box: x,y = top-left, h = height (width auto). Safe area: x < 918 for key content, y < 1536.
 const CFG: Cfg[] = [
-  {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 270, y: 1170, h: 360}, wipeFrom: [540, 1400]},
+  {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 270, y: 1146, h: 360}, wipeFrom: [540, 1400]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'scientist', x: 60, y: 1050, h: 470}, wipeFrom: [250, 1250]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/search', x: 520, y: 1110, h: 410}, wipeFrom: [760, 1300]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'write', x: 40, y: 1130, h: 400}, wipeFrom: [200, 1350]},
