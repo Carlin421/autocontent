@@ -5,6 +5,6 @@ Single source of truth for images: `zanny1026/linkedu_game` → `docs/design/mas
 Our extra B poses (not yet in the shared folder): `video/public/mascot/{scientist,write,aha,grad,sit,teacher,detective}.png` (originals in `refs/gpt-set/24–30.webp`).
 
 ## Still needed for video
-1. **Talking set** (same front view and size; for lip-sync and blinking): closed-mouth smile; mouth wide open "ah"; eyes closed (happy arcs).
+1. ~~Talking set~~ done: the closed-mouth front view is enough; the mouth and blinks are drawn in code (`talk-base-b.png`).
 2. Reading a big open book (Group A "reread" scene).
 3. Peeking up from the bottom edge, only head and tiny hands visible (hook).

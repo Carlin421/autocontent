@@ -3,7 +3,7 @@
 _Last updated: 2026-11-30_
 
 ## Status (2026-11-30)
-- **Video #1 final:** `production/renders/roarpal-01_testing-effect_v5_puck.mp4` (Puck voice, mascot model B). Title, description and sources: `production/scripts/roarpal-01_testing-effect.md`. Heart version is the EXP-002 variant.
+- **Video #1 final:** `production/renders/roarpal-01_testing-effect_v6_puck.mp4` (Puck voice, mascot model B). Title, description and sources: `production/scripts/roarpal-01_testing-effect.md`. Heart version is the EXP-002 variant.
 - **Owner to do before publishing:** USPTO + TIPO trademark checks for Roarpal / 吼伴; buy roarpal.com; reserve @roarpal on YouTube, Instagram, TikTok and Threads; publish video #1; post the Heart version as a Trial Reel.
 - **Owner to do (mascot):** generate the model-B talking set, a reading pose and a peeking pose (`production/assets/mascot/PROMPTS.md`).
 - **Next videos (plan):** Gallup teachers-and-AI (6 weeks a year), Pew parents underestimating teen AI use, an AI hands-on test (see `strategy/content-plan.md`).

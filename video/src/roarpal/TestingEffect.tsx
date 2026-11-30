@@ -43,7 +43,7 @@ const CFG: Cfg[] = [
   {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [700, 900]},
   {bg: C.lorange, capPos: 'mid', capColor: C.ink, capHl: C.blue, mascot: {pose: 'aha', x: 560, y: 1190, h: 330}, wipeFrom: [720, 1350]},
   {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'grad', x: 290, y: 1020, h: 500, halo: true}, wipeFrom: [540, 1250]},
-  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/wave', x: 290, y: 1010, h: 500}, wipeFrom: [540, 1250]},
+  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk-b', x: 290, y: 1000, h: 520}, wipeFrom: [540, 1250]},
 ];
 
 const buildScenes = (voice: Voice) => {
@@ -119,25 +119,31 @@ const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
 
 // ---------- mascot ----------
 // Talking: fixed base image; mouth and eyelids are drawn on top so the body never jitters.
-// Base image space: 900 x 1120 (talk-base.png).
-const EYES: [number, number][] = [[355, 405], [535, 405]];
-const TalkOverlay: React.FC<{open: number; blink: boolean}> = ({open, blink}) => {
+// Base images are normalised to 900 x 1120. Each base records where its eyes and mouth are.
+type TalkBase = {img: string; eyes: [number, number][]; eyeR: number; mx: number; my: number;
+  cover: {cy: number; rx: number; ry: number}; face: string};
+const TALK_BASES: Record<string, TalkBase> = {
+  talk: {img: 'talk-base', eyes: [[355, 405], [535, 405]], eyeR: 98, mx: 445, my: 545, cover: {cy: 585, rx: 150, ry: 66}, face: C.face},
+  'talk-b': {img: 'talk-base-b', eyes: [[345, 398], [565, 398]], eyeR: 100, mx: 455, my: 538, cover: {cy: 568, rx: 178, ry: 82}, face: '#FD7903'},
+};
+const TalkOverlay: React.FC<{open: number; blink: boolean; b: TalkBase}> = ({open, blink, b}) => {
   const h = 34 + 120 * open;
   const w = 80 + 30 * open;
+  const {mx, my} = b;
   return (
     <svg viewBox="0 0 900 1120" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
       {open > 0.08 && <>
-        <ellipse cx="445" cy="585" rx="150" ry="66" fill={C.face} />
-        <path d={`M${445 - w} 545 Q445 532 ${445 + w} 545 Q${445 + w - 6} ${545 + h} 445 ${548 + h} Q${445 - w + 6} ${545 + h} ${445 - w} 545 Z`}
+        <ellipse cx={mx} cy={b.cover.cy} rx={b.cover.rx} ry={b.cover.ry} fill={b.face} />
+        <path d={`M${mx - w} ${my} Q${mx} ${my - 13} ${mx + w} ${my} Q${mx + w - 6} ${my + h} ${mx} ${my + 3 + h} Q${mx - w + 6} ${my + h} ${mx - w} ${my} Z`}
           fill="#6B1D24" stroke={C.ink} strokeWidth="13" strokeLinejoin="round" />
-        <ellipse cx="445" cy={545 + h * 0.78} rx={w * 0.62} ry={h * 0.3} fill="#FF7B7F" />
+        <ellipse cx={mx} cy={my + h * 0.78} rx={w * 0.62} ry={h * 0.3} fill="#FF7B7F" />
         {h > 70 && <>
-          <rect x={445 - w * 0.55} y="549" width="26" height="26" rx="6" fill={C.white} stroke={C.ink} strokeWidth="6" />
-          <rect x={445 + w * 0.55 - 26} y="549" width="26" height="26" rx="6" fill={C.white} stroke={C.ink} strokeWidth="6" />
+          <rect x={mx - w * 0.55} y={my + 4} width="26" height="26" rx="6" fill={C.white} stroke={C.ink} strokeWidth="6" />
+          <rect x={mx + w * 0.55 - 26} y={my + 4} width="26" height="26" rx="6" fill={C.white} stroke={C.ink} strokeWidth="6" />
         </>}
       </>}
-      {blink && EYES.map(([x, y]) => <g key={x}>
-        <circle cx={x} cy={y} r="98" fill={C.face} />
+      {blink && b.eyes.map(([x, y]) => <g key={x}>
+        <circle cx={x} cy={y} r={b.eyeR} fill={b.face} />
         <path d={`M${x - 58} ${y + 8} Q${x} ${y - 42} ${x + 58} ${y + 8}`} fill="none" stroke={C.ink} strokeWidth="15" strokeLinecap="round" />
       </g>)}
     </svg>
@@ -148,13 +154,14 @@ const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; env: number
   const frame = useCurrentFrame();
   const enter = spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
   const k = frame - lead;
-  const raw = m.pose === 'talk' && k >= 0 && k < env.length ? env[k] : 0;
+  const tb = TALK_BASES[m.pose];
+  const raw = tb && k >= 0 && k < env.length ? env[k] : 0;
   // shaped envelope: gamma lift plus per-frame variation so loud stretches don't freeze in one open shape
   const shaped = raw < 0.08 ? 0 : Math.pow((raw - 0.08) / 0.92, 0.7);
   const open = Math.min(1, shaped * (0.72 + 0.28 * Math.abs(Math.sin(k * 1.3))) * 1.2);
-  const blink = m.pose === 'talk' && (frame + seed * 37) % 96 < 4;
+  const blink = !!tb && (frame + seed * 37) % 96 < 4;
   const bob = Math.sin((frame + seed * 11) / 9) * 6 - open * 8;
-  const isTalk = m.pose === 'talk';
+  const isTalk = !!tb;
   const w = isTalk ? m.h * (900 / 1120) : undefined;
   return (
     <div style={{position: 'absolute', left: m.x, top: m.y, height: m.h, width: w, opacity: enter,
@@ -164,8 +171,8 @@ const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; env: number
         background: C.white, border: ink(6), transform: 'translate(-50%, -50%)'}} />}
       {isTalk
         ? <div style={{position: 'relative', width: '100%', height: '100%'}}>
-            <Img src={staticFile('mascot/talk-base.png')} style={{width: '100%', height: '100%'}} />
-            <TalkOverlay open={open} blink={blink} />
+            <Img src={staticFile(`mascot/${tb.img}.png`)} style={{width: '100%', height: '100%', filter: 'drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)'}} />
+            <TalkOverlay open={open} blink={blink} b={tb} />
           </div>
         : <div style={{position: 'relative', height: '100%'}}>
             <Img src={staticFile(`mascot/${m.pose}.png`)} style={{height: '100%', position: 'relative', filter: 'drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)'}} />
