@@ -2,6 +2,9 @@
 
 _Last updated: 2026-11-30_
 
+## Brand (2026-11-30)
+- Leading name: **Roarpal / 吼伴**; mascot: dopey baby T-rex with tiny arms and a giant pencil. Details: `strategy/brand-and-audience.md`.
+
 ## Strategy update (2026-11-30, supersedes the generic "Fact Gap" niche)
 - The content serves the owner's AI educational game platform for elementary school (in development).
 - Market: US, English. Taiwan is handled separately by the owner on Threads.

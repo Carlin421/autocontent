@@ -157,3 +157,12 @@ Notes:
 - Web search: no existing brand or character named 吼吼豆, 吼寶 or 吼伴 (Paw Patrol sells a generic "吼吼恐龍夥伴組" toy set).
 - Note: a single 「吼～」 in Taiwanese Mandarin is an annoyed interjection; doubled 「吼吼」 reads as a cute roar.
 - To do: check the Chinese name in Taiwan's trademark search (TIPO, twtmsearch.tipo.gov.tw) as well as the English name at USPTO.
+
+## Leading candidate (owner, 2026-11-30): **Roarpal / 吼伴**
+- Re-checked: roarpal.com, roarpals.com, play/get variants, roarpal.app and YouTube @roarpal / @roarpals are all free.
+- Strengths: "pal" fits an AI learning companion; gender-inclusive; 吼伴 (hǒu bàn) puns on 夥伴 (huǒ bàn, partner), both third tone; the name can become a product mechanic ("every student hatches and grows their own Roarpal" / 「每個學生都有自己的吼伴」).
+- Watch-outs:
+  1. Spoken 「吼伴」 can be misheard or voice-typed as 夥伴 or 後半 (hòu bàn); always show the written form in videos.
+  2. "-pal" evokes PayPal; mild, and an unrelated category.
+  3. Decide whether the mascot is *named* Roarpal, or Roarpal is the species/concept and each kid's dino gets its own name.
+- Next: USPTO + TIPO checks; buy roarpal.com (+ roarpals.com optional); reserve @roarpal on YouTube, Instagram, TikTok and Threads.
