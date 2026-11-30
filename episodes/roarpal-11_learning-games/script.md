@@ -1,0 +1,69 @@
+# Roarpal #11: Do learning games work? A modest yes, and only when kids play more than once.
+
+- Series: Myth check. Audience: US teachers (primary), parents. Voice: Kokoro am_puck, speed 1.25. Mascot: model B.
+- Linear: (none yet).
+- Age note (calendar rule): the main meta-analysis (Clark et al. 2016) covers **K–16 students, ages 6 to 25**, and the typical participant was about **13 (seventh grade)**. It is **not** an elementary-only result. The elementary-specific number comes from a second meta-analysis (Tokac et al. 2019): **grades 1–6, math only**. Say "students from kindergarten to college" for Clark, and "grades one to six" for Tokac.
+- Myth-check rule: show the claim ("learning games make kids learn more") and the evidence (meta-analyses: a modest average edge, no clear edge from a single session, a smaller edge in stricter studies).
+- Conflict-of-interest note: the channel owner is building a classroom game platform. This script must not oversell games. Use the cautious framing the authors themselves use ("We therefore urge against simplistic quotations of findings suggesting that games universally outperform nongame learning approaches").
+
+## Facts (verified 2026-11-30 against the originals)
+Sources:
+1. **Clark, D. B., Tanner-Smith, E. E., & Killingsworth, S. S. (2016).** Digital games, design, and learning: A systematic review and meta-analysis. *Review of Educational Research, 86*(1), 79–122. https://doi.org/10.3102/0034654315582065. Open access (CC BY-NC 3.0), full text read in full at PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC4748544/ (locations below are section names; the PMC HTML has no journal page numbers).
+2. **Tokac, U., Novak, E., & Thompson, C. G. (2019).** Effects of game-based learning on students' mathematics achievement: A meta-analysis. *Journal of Computer Assisted Learning, 35*(3), 407–420. https://doi.org/10.1111/jcal.12347. Read in full from the Kent State University repository copy: https://oaks.kent.edu/hcri/effects-game-based-learning-students-mathematics-achievement-meta-analysis
+3. Context only, not used in the script: **Wang, L.-H., Chen, B., Hwang, G.-J., Guan, J.-Q., & Wang, Y.-Q. (2022).** Effects of digital game-based STEM education on students' learning achievement: a meta-analysis. *International Journal of STEM Education, 9*, 26. https://doi.org/10.1186/s40594-022-00344-0 (open access PDF, read in full).
+4. Abstract only, **not verified against the full text**: **Wouters, P., van Nimwegen, C., van Oostendorp, H., & van der Spek, E. D. (2013).** A meta-analysis of the cognitive and motivational effects of serious games. *Journal of Educational Psychology, 105*(2), 249–265. https://doi.org/10.1037/a0031311. Abstract read on the Utrecht University portal: https://research-portal.uu.nl/en/publications/a-meta-analysis-of-the-cognitive-and-motivational-effects-of-seri/ (the full-text file there returned 403).
+
+| Claim | Quote / location |
+|---|---|
+| Clark: scope and ages | "Eligible participant samples included students in K–16, ages 6 to 25." (Method, eligibility). "The average ages of participants were 12 and 13, with most participants in the seventh grade." (Results, Demographic and Publication Characteristics). Only RCTs and controlled quasi-experiments, peer-reviewed, 2000–2012 (Method) |
+| Clark: size of the evidence base | "69 unique study samples ... These 69 study samples provided information on a total of 6,868 unique participants." Game vs. non-game: "209 pairwise comparisons (i.e., effect sizes) from 57 studies" (Results) |
+| What "non-game" means | "Nongame conditions generally involved either additional 'classroom as normal' time or time spent working on materials intended as representative of traditional instruction instead of playing the game." (Results, Media Comparisons) |
+| Average edge: g = 0.33 | "students in digital game conditions demonstrated significantly better outcomes overall relative to students in the nongame comparison conditions (g = 0.33, 95% CI [0.19, 0.48])" (Results, Media Comparisons; Table 3). "digital games improved students' learning outcomes by approximately 0.3 standard deviations relative to typical instruction conditions" (same section) |
+| One session: no clear benefit | Table 3, Number of game sessions: single session g = 0.08, 95% CI [−0.24, 0.39], 43 effect sizes (17 studies); multiple sessions g = 0.44, 95% CI [0.29, 0.59], 166 (40). "there was no evidence that game conditions involving single game play sessions were different from nongame control conditions. Furthermore, effects were significantly smaller when games were played in one game session versus more than one session (b = −0.37, p = .03)" (Play Duration, Moderator Hypothesis 1a) |
+| Not just more minutes | "Results from a meta-regression model provided no evidence of an association between total game play duration and effect size magnitude" (Play Duration). "the constituent studies involved largely equivalent amounts of treatment time between experimental and comparison conditions ... The findings may therefore reflect a benefit of spaced learning as compared to massed learning" (Discussion, Play Duration) |
+| Typical game "dose" | "on average, media comparison game interventions involved 11 sessions over the course of 38 days for a total duration of 347 minutes." (Play Duration) |
+| Stricter studies: smaller edge | Table 5: experimental (randomized) designs only g = 0.17, 95% CI [0.004, 0.33], 113 effect sizes (32 studies); quasi-experimental only g = 0.43. "The average effect size was notably larger in the quasi-experimental studies than the randomized controlled trials" (difference marginal, p = .051) (Study Design, 4f) |
+| Fair comparisons: smaller edge | "Restricting the meta-analysis to only those studies with medium or better comparison condition quality (thus weeding out 'straw man' comparisons) reduced the effect size from 0.33 to 0.28 (but remained significant)." (Discussion, Control Condition Quality) |
+| Very few top-quality studies | "For media comparison analyses, only four studies met all study design–independent filters, and only two studies met all study quality filters. Synthesizing results for those comparisons yields nonsignificant mean effect sizes (g = 0.02 ... and g = −0.11 ...)" ; "These results must be interpreted with extreme caution given the small number of studies" (Restricting Analyses With Multiple Study Quality Characteristics) |
+| Teacher scaffolding (small evidence) | Table 3: teacher-provided scaffolding g = 0.58, 95% CI [0.20, 0.96], only 8 effect sizes (4 studies), vs. success/fail/points only g = 0.26. "the effect on learning outcomes was significantly larger for games where the teacher provided scaffolding relative to those games using simple success/failure/points (b = 0.33, p = .05...)" (Scaffolding, 2d) |
+| Extra classroom instruction: no difference | "there was no evidence that effects were different depending on whether or not the game conditions included additional nongame instruction" (Additional Instruction, 1b): 0.36 vs. 0.32 (Table 3). Clark notes this "diverge[s] from Sitzmann (2011) and Wouters et al. (2013)" |
+| Design matters as much as "game vs. not" | Enhanced vs. standard versions of the same game: g = 0.34, 95% CI [0.17, 0.51], 40 effect sizes (20 studies). "the design of an intervention is associated with as large an effect as the medium of an intervention." (Abstract; Discussion) |
+| Competitive single-player: weakest | Table 3: single player, no collaboration/competition g = 0.45; single, competitive g = −0.06 (4 studies). After controls, non-competitive single player still beat single competitive (b = 0.71, p = .01) (Player Configuration, 1c) |
+| Authors' own warning | "We therefore urge against simplistic quotations of findings suggesting that games universally outperform nongame learning approaches." (Caveats and Limitations) |
+| Mostly short-term, lower-order tests | "Almost all the studies analyzed in this report involved immediate posttests focusing on lower order learning outcomes." (Discussion, Visual and Narrative) |
+| Tokac: elementary math | Meta-analysis of "learning video games on mathematics achievement of PreK‐12th‐grade students compared with traditional classroom instructional methods"; 24 studies, 39 effect sizes, published 2008–2016 (Abstract; Results p. 412). Overall "a small but marginally significant overall effect (dRE = 0.13; p = .02)", 95% CI [0.02, 0.24] (Abstract; Results p. 412). Table 1 (p. 414): **1st–6th grade d = 0.13, 95% CI [0.00, 0.27], 26 effect sizes**; 7th grade and above 0.05 [−0.14, 0.24]; PreK–K 0.58 (only 3 effect sizes). Grade level did not significantly explain differences (Qb(2) = 4.00, p = .14) |
+| Tokac: published vs. unpublished | Journal articles d = 0.21, theses/dissertations d = −0.07 (Table 1, p. 414). "published studies tended to claim larger effectiveness of the video‐gaming intervention than their unpublished studies counterparts." (p. 417) |
+| Tokac: session length | "the length of game‐based interventions did not have significant explanatory power" (p. 415). Up to 1 hr: −0.03 [−0.27, 0.21] (Table 1) |
+| Wang 2022 (context) | 33 studies, N = 3,894, 2010–2020, K-12 and higher ed, STEM only: "ES = 0.667, 95% CI [0.520–0.814]" (Abstract). Primary education ES = 0.835 (20 effect sizes), but the education-level difference was "no significant difference" (Qb = 5.184, p = 0.075) (Table 2, p. 9). Shortest interventions (< 1 week) had the largest effect, 0.953, which the authors tie to novelty (p. 10) |
+| Wouters 2013 (abstract only) | "serious games were found to be more effective in terms of learning (d 0.29, p <.01) and retention (d 0.36, p <.01), but they were not more motivating (d 0.26, p >.05) than conventional instruction methods" ; learners learned more "when the game was supplemented with other instruction methods, when multiple training sessions were involved, and when players worked in groups." (learning: k 77, N 5,547). Not verified against full text; ages not checked. |
+
+Caveats (say at least the first two on screen or in the footnote):
+- **Not elementary-specific.** Clark's sample is K–16 (ages 6–25), typically seventh grade. The elementary number (0.13, grades 1–6) is math-only and its confidence interval touches zero.
+- **"Non-game" means typical instruction**, not the best possible lesson. Clark: the findings "should not be interpreted as suggesting that game-based instruction is superior to all learning experiences that could be designed within traditional media."
+- **Effect sizes are in standard deviations.** Don't convert to grades, percentiles, or "X% better": no such number is in the sources.
+- **The edge shrinks with rigor.** Randomized studies: 0.17; the handful of studies passing every quality filter: no significant effect (very few studies).
+- **Teacher support:** the teacher-scaffolding result rests on 4 studies; Clark found no difference from simply adding regular classroom instruction (Wouters reported the opposite, abstract only). Don't make teacher support the headline.
+- **Mostly immediate posttests of lower-order skills.** Little evidence on long-term or deeper learning either way.
+- Clark's studies are 2000–2012; Tokac's 2008–2016. Newer, larger-looking estimates (Wang 2022: 0.667) come from a smaller set of mostly small STEM studies, and that paper's own grade-level difference was not significant.
+- Wouters 2013: only the abstract was checked. Don't quote its numbers on screen unless the full text is read.
+
+## Script draft (v1)
+| # | Voiceover | On screen |
+|---|---|---|
+| 1 | Learning games make kids learn more. True, or hype? | Myth card: "Learning games = more learning?" |
+| 2 | Researchers pooled fifty-seven studies of students, from kindergarten to college. | 57 studies · ages 6–25, mostly 7th grade · Clark et al. 2016 |
+| 3 | Compared with regular lessons, game groups learned a bit more. Real, but modest. | Games vs. regular lessons: +0.33 SD (average) |
+| 4 | The catch: a single game session showed no clear benefit. | 1 session: +0.08 (no clear difference) |
+| 5 | Games played over several sessions beat regular lessons more clearly. | Several sessions: +0.44 · avg. 11 sessions over 38 days |
+| 6 | In the strictest, randomized studies, the edge got smaller. | Randomized studies only: +0.17 |
+| 7 | For elementary math games, another review found an even smaller boost. | Grades 1–6, math: +0.13 · Tokac et al. 2019 |
+| 8 | Try this: skip the one-off game day. Use the same learning game across several sessions. | Takeaway card: "Not once. Again and again." |
+| 9 | Follow Roarpal for more! | End card |
+Footnote: "Clark, Tanner-Smith & Killingsworth 2016, Review of Educational Research (meta-analysis, K–16) · Tokac, Novak & Thompson 2019, J. Computer Assisted Learning (PreK–12 math) · effects in standard deviations vs. typical non-game instruction".
+
+Notes for v2 / review:
+- "SD" on screen needs a one-time gloss, e.g. small caption "SD = standard deviation (effect size)". Keep the VO in words ("a bit more", "smaller"), not decimals.
+- "Real, but modest" (line 3) and "a bit more" are our characterization of g = 0.33; the paper itself says "approximately 0.3 standard deviations". Reviewers may change the adjective, but must not make it stronger.
+- Line 5: don't add "with the same total time". Clark's equal-time remark is about game vs. comparison groups within studies, not single vs. multiple sessions. What is supported: total play time showed no association with effect size, while one vs. several sessions did.
+- Possible v2 addition (one line, only if time allows): teacher support. Keep it hedged ("a few studies hint that...") because it rests on 4 studies.
+- No product mention, and no "games are the answer" ending. The payoff is how to use games, not whether to buy them.
