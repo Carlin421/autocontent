@@ -9,9 +9,9 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 | lg-03 | Compared with regular lessons, game groups learned a bit more. Real, but modest. | Compared with regular lessons, game groups learned *a *bit *more. Real, but *modest. | 4.181 |
 | lg-04 | The catch: a single game session showed no clear benefit. | The catch: a *single game session showed *no *clear benefit. | 2.688 |
 | lg-05 | Games played over several sessions beat regular lessons more clearly. | Games played over *several *sessions beat regular lessons more clearly. | 3.584 |
-| lg-06 | In the strictest, randomized studies, the edge got smaller. | In the strictest, *randomized studies, the edge got *smaller. | 2.752 |
-| lg-07 | For elementary math games, another review found an even smaller boost. | For *elementary *math games, another review found an even smaller boost. | 3.605 |
-| lg-08 | Try this: skip the one-off game day. Use the same learning game across several sessions. | Try this: skip the one-off game day. Use the same learning game across *several *sessions. | 4.459 |
+| lg-06 | In randomized studies, the edge got smaller. In the few strictest ones, it was about zero. | In randomized studies, the edge got *smaller. In the few *strictest ones, it was about *zero. | 4.693 |
+| lg-07 | For elementary math games, another review found a small boost, maybe close to zero. | For *elementary *math games, another review found a small boost, maybe close to *zero. | 4.437 |
+| lg-08 | Try this: treat games as a small extra. If you use one, plan more than one session. | Try this: treat games as a *small *extra. If you use one, plan *more *than *one session. | 4.309 |
 | lg-09 | Follow Roar pal for more! | Follow *Roarpal for more! | 1.237 |
 
 ## Regenerate

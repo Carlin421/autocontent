@@ -1,6 +1,6 @@
 # Post copy (ready to paste)
 
-Channel-level copy lives in `production/copy/channel-copy.md`. File: `production/renders/roarpal-05_spacing_v1_puck.mp4` (use the latest version in that folder).
+Channel-level copy lives in `production/copy/channel-copy.md`. File: `production/renders/roarpal-05_spacing_v2_puck.mp4` (use the latest version in that folder).
 
 ### YouTube Shorts
 **Title:**

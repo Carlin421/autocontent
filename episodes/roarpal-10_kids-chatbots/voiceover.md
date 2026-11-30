@@ -4,7 +4,7 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
-| kc-01 | When kids need help, who do they ask first: a grown-up, or A I? | When kids need help, who do they ask first: a *grown-up, or *AI? | 3.136 |
+| kc-01 | When kids need help, who would they ask first: a grown-up, or A I? | When kids need help, who *would they ask first: a *grown-up, or *AI? | 3.179 |
 | kc-02 | Common Sense Media surveyed over twelve hundred U.S. kids, ages nine to seventeen. | *Common *Sense *Media surveyed *1,204 U.S. kids, ages *9 to *17. | 5.013 |
 | kc-03 | Good news first: for health questions, seventy-three percent would ask a trusted adult first. | Good news first: for *health questions, *73% would ask a trusted adult first. | 4.608 |
 | kc-04 | For feelings and personal problems? Just five percent would pick a chatbot first. | For *feelings and personal problems? Just *5% would pick a chatbot first. | 3.989 |

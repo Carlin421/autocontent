@@ -1,6 +1,6 @@
 # Post copy (ready to paste)
 
-Channel-level copy lives in `production/copy/channel-copy.md`. File: `production/renders/roarpal-06_laptop-notes_v1_puck.mp4` (use the latest version in that folder).
+Channel-level copy lives in `production/copy/channel-copy.md`. File: `production/renders/roarpal-06_laptop-notes_v2_puck.mp4` (use the latest version in that folder).
 
 ### YouTube Shorts
 **Title:**
@@ -10,9 +10,9 @@ Pen beats laptop? The famous study didn't replicate 🦖 #Shorts
 
 **Description:**
 ```
-In 2014, a famous study (65 college students) found laptop note-takers did worse on big-idea questions. The headlines loved it.
+In 2014, a famous paper (three studies; the first with 65 college students) found laptop note-takers did worse on big-idea questions.
 
-In 2021, a team at Tufts redid the study with 142 students. Laptop notes were still longer and more word-for-word, but quiz scores showed no significant difference. Across 8 similar studies, the gap was near zero. Not "laptops win." Just no clear winner. (These studies tested a quiz right after a short lecture, with no review.)
+In 2021, a team at Tufts redid the study with 142 students. Laptop notes were still longer and more word-for-word, but quiz scores showed no significant difference. Across 8 similar studies, the gap was near zero. Not "laptops win." Just no clear winner. (These studies tested a quiz right after a short lecture, with no review. The original's week-later test, after students reviewed their notes, hasn't been redone.)
 
 Try this: after taking notes, close them and explain it back from memory.
 
@@ -32,9 +32,9 @@ Pen or laptop: what do your students use? 👇
 ```
 Pen beats laptop? The famous study didn't replicate 🦖
 
-In 2014, a famous study (65 college students) found laptop note-takers did worse on big-idea questions. The headlines loved it.
+In 2014, a famous paper (three studies; the first with 65 college students) found laptop note-takers did worse on big-idea questions.
 
-In 2021, a team at Tufts redid the study with 142 students. Laptop notes were still longer and more word-for-word, but quiz scores showed no significant difference. Across 8 similar studies, the gap was near zero. Not "laptops win." Just no clear winner. (These studies tested a quiz right after a short lecture, with no review.)
+In 2021, a team at Tufts redid the study with 142 students. Laptop notes were still longer and more word-for-word, but quiz scores showed no significant difference. Across 8 similar studies, the gap was near zero. Not "laptops win." Just no clear winner. (These studies tested a quiz right after a short lecture, with no review. The original's week-later test, after students reviewed their notes, hasn't been redone.)
 
 Try this: after taking notes, close them and explain it back from memory.
 

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | v1 rendered, review next |
+| Status | v2 (review fixes applied), waiting for the owner's check |
 | Series | AI & school |
-| Video | `production/renders/roarpal-10_kids-chatbots_v1_puck.mp4` |
+| Video | `production/renders/roarpal-10_kids-chatbots_v2_puck.mp4` |
 | Composition | `video/src/roarpal/eps/kids-chatbots.ts` on the episode engine (`video/src/roarpal/Engine.tsx`), id `roarpal-kids-chatbots-puck` |
 | Source | Common Sense Media (2026), AI Use by Tweens and Teens |
 
@@ -12,4 +12,4 @@
 - `script.md`: verified facts with quotes, caveats, script draft.
 - `voiceover.md`: TTS input, captions, regenerate command.
 - `post-copy.md`: YouTube, IG copy.
-- `reviews/`: independent reviews.
+- `reviews/`: v1 reviews (A, B) and the synthesis; v2 applies the fixes.

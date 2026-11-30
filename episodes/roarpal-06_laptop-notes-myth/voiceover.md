@@ -7,10 +7,10 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 | ln-01 | Handwritten notes beat laptops? You've probably heard it. Let's check the evidence. | Handwritten notes beat laptops? You've probably heard it. Let's *check the evidence. | 3.755 |
 | ln-02 | In twenty fourteen, sixty-five college students watched a TED talk, taking notes on laptops or by hand. | In *2014, *65 college students watched a TED talk, taking notes on laptops or by hand. | 5.995 |
 | ln-03 | Laptop notes were longer, and copied more of the speaker's exact words. | Laptop notes were *longer, and copied more of the speaker's *exact *words. | 3.733 |
-| ln-04 | And on the big-idea questions, the laptop group scored lower. The headlines loved it. | And on the big-idea questions, the laptop group scored *lower. The headlines loved it. | 4.352 |
+| ln-04 | And on the big-idea questions, the laptop group scored lower. | And on the big-idea questions, the laptop group scored *lower. | 2.901 |
 | ln-05 | In twenty twenty-one, a team at Tufts redid the study with one hundred forty-two students. | In *2021, a team at Tufts *redid the study with *142 students. | 4.672 |
 | ln-06 | Laptop notes were still longer and more word-for-word. But quiz scores? No real difference. | Laptop notes were still longer and more word-for-word. But quiz scores? *No *real *difference. | 4.779 |
-| ln-07 | Across eight similar studies, the gap was near zero. Not "laptops win." Just no clear winner. | Across *eight similar studies, the gap was *near *zero. Not "laptops win." Just no clear winner. | 5.12 |
+| ln-07 | Across eight similar studies, the gap was near zero. But nobody redid the original's week-later test. | Across *eight similar studies, the gap was *near *zero. But nobody redid the original's *week-later test. | 5.44 |
 | ln-08 | Try this: skip the pen-versus-laptop fight. After notes, close them and explain it from memory. | Try this: skip the pen-versus-laptop fight. After notes, *close *them and *explain it from memory. | 5.077 |
 | ln-09 | Follow Roar pal for more! | Follow *Roarpal for more! | 1.237 |
 

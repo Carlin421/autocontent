@@ -4,7 +4,7 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
-| sp-01 | Same lessons, same minutes. So why did kids remember almost three times more words? | Same lessons, same minutes. So why did kids remember almost *three *times more words? | 4.629 |
+| sp-01 | Same lessons, same minutes. So why did kids remember almost three times as many words? | Same lessons, same minutes. So why did kids remember almost *three *times *as *many words? | 4.736 |
 | sp-02 | Researchers worked with thirty-nine fifth graders in two Canadian classrooms. | Researchers worked with *39 *fifth *graders in two Canadian classrooms. | 3.925 |
 | sp-03 | Their teacher taught hard new words, like gregarious, and tacit. | Their teacher taught hard new words, like *"gregarious" and *"tacit." | 2.923 |
 | sp-04 | Some words were taught twice, back to back. | Some words were taught *twice, *back *to *back. | 1.749 |
