@@ -5,14 +5,14 @@ In captions, `*` before a word highlights it.
 
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
-| tg-01 | Does your teen use A I? Parents might be guessing low. | Does your teen use AI? Parents might be *guessing *low. | 2.603 |
-| tg-02 | Pew Research asked over fourteen hundred U.S. teens, ages thirteen to seventeen, and their parents. | *Pew *Research asked *1,458 U.S. teens, ages *13 to *17, and their parents. | 5.675 |
+| tg-01 | Does your teen use A I chatbots? Parents and teens answered differently. | Does your teen use AI chatbots? Parents and teens *answered *differently. | 3.435 |
+| tg-02 | Pew asked over fourteen hundred U.S. teens, ages thirteen to seventeen, and their parents. | *Pew asked *1,458 U.S. teens, ages *13 to *17, and their parents. | 5.141 |
 | tg-03 | About half of parents said their teen uses A I chatbots. | About *half of parents said their teen uses AI chatbots. | 2.816 |
-| tg-04 | Then they asked the teens. Sixty-four percent. | Then they asked the teens. *64 *percent. | 2.133 |
-| tg-05 | And almost three in ten parents weren't sure. | And almost *three *in *ten parents *weren't *sure. | 1.92 |
-| tg-06 | What are teens using it for? Mostly finding information, and schoolwork. | What are teens using it for? Mostly finding *information, and *schoolwork. | 3.584 |
+| tg-04 | Then they asked the teens. Sixty-four percent. Thirteen points higher. | Then they asked the teens. *64 *percent. *13 *points higher. | 3.243 |
+| tg-05 | Almost three in ten parents weren't sure. Only eighteen percent said no. | Almost *three *in *ten parents *weren't *sure. Only *18% said no. | 3.541 |
+| tg-06 | What do teens use it for? More than half have used it to find information, or for schoolwork. | What do teens use it for? *More *than *half have used it to find *information, or for *schoolwork. | 4.544 |
 | tg-07 | But about four in ten parents have never talked with their teen about it. | But about *four *in *ten parents have *never talked with their teen about it. | 3.392 |
-| tg-08 | Try tonight: ask your teen to show you how they use A I. Be curious, not judgy. | Try tonight: ask your teen to *show *you how they use AI. Be *curious, not judgy. | 4.203 |
+| tg-08 | Try tonight: ask your teen to show you how they use A I chatbots. Be curious, not judgy. | Try tonight: ask your teen to *show *you how they use AI chatbots. Be *curious, not judgy. | 4.757 |
 | tg-09 | Follow Roar pal for more! | Follow *Roarpal for more! | 1.237 |
 
 ## Source files (used by the build)

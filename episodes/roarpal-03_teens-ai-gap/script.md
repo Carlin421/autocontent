@@ -37,3 +37,7 @@ Caveats: self-reported; the 51% vs 64% compares parents' answers with teens' ans
 | 8 | Try tonight: ask your teen to show you how they use AI. Be curious, not judgy. | Takeaway card |
 | 9 | Follow Roarpal for more! | End card |
 Footnote: "Pew Research Center, 2026 · survey of U.S. teens 13–17 and their parents".
+
+## Script v2 (after review)
+Neutral hook ("Parents and teens answered differently"), the teen number is hidden until the payoff, adds "13 points higher" and the 18% "no", "more than half have used it to…", "AI chatbots" in the hook and tip. Exact lines: `voiceover.md`. Review synthesis: `reviews/v1_synthesis.md`.
+| Parents "no": 18% | "51% of parents say their teen uses chatbots, while 18% say they do not." (p. 20) |

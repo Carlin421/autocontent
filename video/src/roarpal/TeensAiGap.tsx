@@ -36,10 +36,10 @@ const CFG: Cfg[] = [
   {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 560, y: 1146, h: 360}, wipeFrom: [540, 1400]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/point', x: -10, y: 1110, h: 400}, wipeFrom: [250, 1250]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk-b', x: 620, y: 1060, h: 370}, wipeFrom: [760, 1300]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'b/head-surprised', x: 650, y: 1120, h: 300}, wipeFrom: [540, 900]},
-  {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/head-confused', x: 600, y: 1080, h: 330}, wipeFrom: [300, 1200]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'b/aha', x: 660, y: 1100, h: 330}, wipeFrom: [540, 900]},
+  {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/wonder', x: 650, y: 1100, h: 330}, wipeFrom: [300, 1200]},
   {bg: C.white, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/read', x: 40, y: 1080, h: 360}, wipeFrom: [760, 1300]},
-  {bg: C.lorange, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'b/head-thinking', x: 620, y: 1100, h: 320}, wipeFrom: [250, 1300]},
+  {bg: C.lorange, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'b/search', x: 640, y: 1100, h: 330}, wipeFrom: [250, 1300]},
   {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/wave', x: 300, y: 1030, h: 480, halo: true}, wipeFrom: [540, 1250]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk-b', x: 290, y: 1000, h: 520}, wipeFrom: [540, 1250]},
 ];
@@ -106,13 +106,13 @@ const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
     <div style={{position: 'absolute', top: 150, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
       <div style={{transform: `rotate(-2deg) scale(${squash})`, transformOrigin: 'top left', background: C.white, border: ink(7),
         borderRadius: 40, boxShadow: `0 14px 0 ${C.ink}`, padding: '30px 34px 40px'}}>
-        <div style={{fontSize: 54, color: C.sub, marginBottom: 14}}>"My teen uses AI chatbots"</div>
-        {row('Parents', '51%', C.lblue, -2)}
+        <div style={{fontSize: 54, color: C.sub, marginBottom: 14}}>Does your teen use AI chatbots?</div>
+        {row('Parents say', '51%', C.lblue, -2)}
         <div style={{height: 18}} />
-        {row('Teens', '64%', C.orange, 3)}
+        {row('Teens say', '??', C.orange, 3)}
       </div>
       <div style={{position: 'absolute', right: -20, bottom: -54, opacity: chip, transform: `rotate(4deg) scale(${0.8 + 0.2 * chip})`}}>
-        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>Same survey. Big gap 👀</div>
+        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>Same survey. Different answers 👀</div>
       </div>
     </div>
   );
@@ -246,7 +246,7 @@ const Bar: React.FC<{label: string; from: number; to: number; color: string; sta
 };
 
 // ---------- scene visuals ----------
-const Foot: React.FC<{text?: string}> = ({text = 'Pew Research Center, 2026 · U.S. teens 13–17 and their parents'}) => (
+const Foot: React.FC<{text?: string}> = ({text = 'Pew Research Center (report 2026, survey fall 2025) · U.S. teens 13–17 and their parents'}) => (
   <div style={{position: 'absolute', left: 70, right: 170, top: 1440, fontFamily: F, fontWeight: 600, fontSize: 34, lineHeight: 1.25, color: C.sub}}>{text}</div>
 );
 const Person: React.FC<{color: string; size?: number}> = ({color, size = 120}) => (
@@ -269,7 +269,9 @@ const HBar: React.FC<{label: string; pct: number; color: string; d: number; fram
   return <div style={{marginBottom: 40}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 54, color: C.ink, marginBottom: 12}}>{label}</div>
     <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
-      <div style={{height: 110, width: `${w * 0.78}%`, background: color, border: ink(6), borderRadius: 24, boxShadow: `0 8px 0 ${C.ink}`}} />
+      <div style={{width: 640, height: 110, background: C.white, border: ink(6), borderRadius: 24, boxShadow: `0 8px 0 ${C.ink}`, overflow: 'hidden'}}>
+        <div style={{height: '100%', width: `${w}%`, background: color, borderRight: w > 0.5 ? ink(6) : undefined}} />
+      </div>
       <div style={{fontFamily: F, fontWeight: 700, fontSize: 84, color: C.ink, whiteSpace: 'nowrap', opacity: fixed ? 1 : interpolate(frame, [d + 16, d + 24], [0, 1], clamp)}}>{pct}%</div>
     </div>
   </div>;
@@ -290,7 +292,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
           {Array.from({length: 4}).map((_, k) => <Pop key={k} delay={lead - 6 + 14 + Math.round(k * 4 + (k % 2) * 2)}>
             <div style={{display: 'flex', alignItems: 'flex-end'}}><Person color={C.lblue} size={56} /><Person color={C.orange} size={40} /></div></Pop>)}
         </div>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 32, color: C.sub, marginTop: 10}}>Survey: Sept–Oct 2025</div>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 32, color: C.sub, marginTop: 10}}>Surveyed Sept–Oct 2025 · report Feb 2026</div>
       </Pop>);
     case 2:
       return <>{at(600, <div style={{width: 840}}><HBar label="Parents say" pct={51} color={C.blue} d={8} frame={frame} /></div>)}<Foot /></>;
@@ -313,6 +315,8 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
         </div>
         <Pop delay={lead - 6 + 26}><div style={{fontFamily: F, fontWeight: 700, fontSize: 140, color: C.orange, lineHeight: 1, marginTop: 30}}>28%</div></Pop>
         <Pop delay={lead - 6 + 32}><div style={{fontFamily: F, fontWeight: 600, fontSize: 48, color: C.sub, width: 560}}>of parents: "not sure"</div></Pop>
+        <Pop delay={lead + Math.round(len * 0.55)} style={card({padding: '18px 28px', marginTop: 26, width: 440})}>
+          <div style={{fontFamily: F, fontWeight: 700, fontSize: 54, color: C.ink}}>18% said "no"</div></Pop>
       </div>)}<Foot /></>;
     }
     case 5: {
@@ -321,8 +325,8 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
         {items.map(([e, n, t], k) => <Pop key={t} delay={lead - 6 + 8 + k * 16} style={card({padding: '26px 32px', display: 'flex', alignItems: 'center', gap: 22})}>
           <span style={{fontSize: 80}}>{e}</span>
           <div><div style={{fontFamily: F, fontWeight: 700, fontSize: 84, color: C.blue, lineHeight: 1}}>{n}</div>
-            <div style={{fontFamily: F, fontWeight: 600, fontSize: 40, color: C.sub}}>{t}</div></div></Pop>)}
-        <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 600, fontSize: 34, color: C.sub}}>% of teens who have ever used chatbots to…</div></Pop>
+            <div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub}}>{t}</div></div></Pop>)}
+        <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 600, fontSize: 38, color: C.sub}}>% of all U.S. teens 13–17 who have ever used chatbots to…</div></Pop>
       </div>)}<Foot /></>;
     }
     case 6: { // 42% never talked
