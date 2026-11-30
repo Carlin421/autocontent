@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {ReceiptLottery, DURATION} from './ReceiptLottery';
 import {TONES} from './scripts';
 import {TestingEffect, teDuration} from './roarpal/TestingEffect';
+import {AiSixWeeks, aiDuration} from './roarpal/AiSixWeeks';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -22,5 +23,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={v} id={`roarpal-testing-effect-${v}`} component={TestingEffect} durationInFrames={teDuration(v)}
         fps={30} width={1080} height={1920} defaultProps={{voice: v}} />
     ))}
+    <Composition id="roarpal-ai-six-weeks-puck" component={AiSixWeeks} durationInFrames={aiDuration('puck')}
+      fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
   </>
 );
