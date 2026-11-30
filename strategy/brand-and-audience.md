@@ -132,3 +132,16 @@ Taken (.com and/or YouTube): Quizosaur, Brainosaur, Learnosaurus, Doodlesaur, Sc
 ## Mascot production checks (2026-11-30)
 - Turnaround sheet: `production/assets/mascot/refs/trex-turnaround.webp`. The head icon stays readable at 128 / 64 / 32 / 16 px (`trex-icon-size-test.png`).
 - Auto-trace to SVG (imagetracerjs): shapes and colours hold, but there are speckles, seams, jagged edges and a colour shift in the mouth, and the result is one flat layer (`trex-autotrace-test.png`). Fine for prototype motion (bounce, sway) only. **The production mascot needs a layered vector from an illustrator** (eyes, mouth, arms and tail on separate layers) for blinks, lip shapes and gestures.
+
+## Round 6: cute roar/rawr names (owner likes the Roarbro/Rawrbro vibe)
+Fully free (.com, play/get .com, .app, YouTube), no same-name product found for those searched:
+**Roarbean, Roarpal, Roarbu, Roarpuff, Roarbun, Roarbuddy, Rawrbu, Rawrlet, Rawrkin, Rawrbun** (plus Rawrbo from round 5).
+- Rawrbro: .com, play/get .com and .app free; YouTube @rawrbro taken (would need a handle variant).
+- Roarbro: .com and YouTube taken.
+- Taken: Rawrsome, Roarsome, TinyRoar, Dinobean, Dinopuff.
+
+Notes:
+- Prefer "roar" over "rawr" for a kids/education brand: "rawr" carries internet-slang baggage ("rawr XD" scene meme; flirty and fandom uses). "Roar" is the dictionary word teachers and parents will spell correctly.
+- "Bro" is gendered and slangy; "pal" or "buddy" keep the vibe and are inclusive.
+- "Bun" leans bunny, which the mascot work already moved away from.
+- Top picks: **Roarbean**, **Roarpal**, **Roarbu**, **Roarpuff** ("Puff" echoes "Puff, the Magic Dragon"; mild, positive).
