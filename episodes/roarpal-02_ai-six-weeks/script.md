@@ -35,3 +35,6 @@ Caveats to state on screen: time savings are **teachers' own estimates**; "six w
 | 8 | Try this week: pick one weekly task, like a worksheet, and let AI draft it first. You stay the teacher. | Takeaway card + mascot teacher |
 | 9 | Follow Roarpal for more! | End card |
 Footnote on scenes 3–5: "Teachers' own estimates · Gallup & Walton Family Foundation, 2025".
+
+## Script v2 (after review)
+Changes: "Gallup surveyed…" instead of "told us"; adds the weekly-user share (32%); "six weeks' worth of time" instead of "six weeks"; "three hours a week"; adds the AI-policy payoff (2.3 vs 1.7 h/week). Exact lines: `voiceover.md`. Review synthesis: `reviews/v1_synthesis.md`.

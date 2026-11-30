@@ -7,12 +7,12 @@ In captions, `*` before a word highlights it.
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
 | ai-01 | What would you do with six extra weeks every school year? | What would you do with *six *extra *weeks every school year? | 2.773 |
-| ai-02 | In a twenty twenty-five Gallup survey, over two thousand U.S. public school teachers told us how they use AI. | In a *2025 Gallup survey, over *2,000 U.S. public school teachers told us how they use AI. | 7.36 |
-| ai-03 | Teachers who use AI every week say it saves them about six hours a week. | Teachers who use AI *every *week say it saves them about *six *hours a week. | 4.501 |
-| ai-04 | Over a school year, that adds up to about six weeks. | Over a school year, that adds up to about *six *weeks. | 2.709 |
-| ai-05 | Teachers who only use it once a month? About three hours. | Teachers who only use it *once *a *month? About *three *hours. | 3.093 |
+| ai-02 | Gallup surveyed over two thousand U.S. public school teachers in twenty twenty-five. About one in three use A I every week. | Gallup surveyed over *2,000 U.S. public school teachers in *2025. About *one *in *three use AI *every *week. | 7.893 |
+| ai-03 | Those weekly users say it saves them about six hours a week. | Those weekly users say it saves them about *six *hours a week. | 3.413 |
+| ai-04 | Over a school year, that's about six weeks' worth of time. | Over a school year, that's about *six *weeks' worth of time. | 2.901 |
+| ai-05 | Teachers who only use it once a month? About three hours a week. | Teachers who only use it *once *a *month? About *three *hours a week. | 3.477 |
 | ai-06 | Where does the time go? Better feedback, lessons for each kid, and getting home to family. | Where does the time go? Better *feedback, lessons for *each *kid, and getting *home to family. | 4.821 |
-| ai-07 | But only one in five teachers work at a school with an A I policy. | But only *one *in *five teachers work at a school with an *AI *policy. | 3.797 |
+| ai-07 | Only one in five teachers work at a school with an A I policy. Those schools saved more time. | Only *one *in *five teachers work at a school with an *AI *policy. Those schools saved *more time. | 5.589 |
 | ai-08 | Try this week: pick one weekly task, like a worksheet, and let A I draft it first. You stay the teacher. | Try this week: pick *one weekly task, like a worksheet, and let AI *draft it first. *You stay the teacher. | 6.037 |
 | ai-09 | Follow Roar pal for more! | Follow *Roarpal for more! | 1.429 |
 

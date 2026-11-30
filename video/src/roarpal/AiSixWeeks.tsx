@@ -34,13 +34,13 @@ type Cfg = {
 // Mascot box: x,y = top-left, h = height (width auto). Safe area: x < 918 for key content, y < 1536.
 const CFG: Cfg[] = [
   {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 270, y: 1146, h: 360}, wipeFrom: [540, 1400]},
-  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/point', x: 40, y: 1080, h: 440}, wipeFrom: [250, 1250]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk-b', x: 40, y: 1080, h: 400}, wipeFrom: [200, 1300]},
-  {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/cheer', x: 580, y: 1110, h: 380}, wipeFrom: [760, 1350]},
+  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/point', x: -10, y: 1110, h: 400}, wipeFrom: [250, 1250]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk-b', x: 40, y: 1050, h: 370}, wipeFrom: [200, 1300]},
+  {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/cheer', x: 640, y: 1110, h: 320}, wipeFrom: [760, 1350]},
   {bg: C.white, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [330, 900]},
   {bg: C.lorange, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'talk-b', x: 40, y: 1130, h: 390}, wipeFrom: [200, 1330]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/wonder', x: 560, y: 1130, h: 390}, wipeFrom: [760, 1330]},
-  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'teacher', x: 300, y: 1030, h: 480, halo: true}, wipeFrom: [540, 1250]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/wonder', x: 620, y: 1060, h: 360}, wipeFrom: [760, 1330]},
+  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/teacher', x: 300, y: 1030, h: 480, halo: true}, wipeFrom: [540, 1250]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk-b', x: 290, y: 1000, h: 520}, wipeFrom: [540, 1250]},
 ];
 
@@ -48,7 +48,7 @@ const buildScenes = (voice: Voice) => {
   const lines = VOICES[voice];
   let t = 0;
   return lines.map((l, i) => {
-    const len = Math.ceil((l.dur + GAP + (i === lines.length - 1 ? 1.4 : 0)) * FPS);
+    const len = Math.ceil((l.dur + GAP + (i === lines.length - 1 ? 0.8 : 0)) * FPS);
     const s = {...l, from: t, len, cfg: CFG[i]};
     t += len;
     return s;
@@ -107,7 +107,7 @@ const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
         <div style={{fontSize: 60, color: C.sub, marginTop: 6}}>every school year</div>
       </div>
       <div style={{position: 'absolute', right: -20, bottom: -54, opacity: chip, transform: `rotate(4deg) scale(${0.8 + 0.2 * chip})`}}>
-        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>Teachers using AI said this 👀</div>
+        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>Weekly AI users' own estimate 👀</div>
       </div>
     </div>
   );
@@ -241,8 +241,8 @@ const Bar: React.FC<{label: string; from: number; to: number; color: string; sta
 };
 
 // ---------- scene visuals ----------
-const Foot: React.FC<{text?: string}> = ({text = "Teachers' own estimates · Gallup & Walton Family Foundation, 2025"}) => (
-  <div style={{position: 'absolute', left: 70, right: 170, top: 1515, fontFamily: F, fontWeight: 600, fontSize: 28, color: C.sub}}>{text}</div>
+const Foot: React.FC<{text?: string}> = ({text = "Teachers' own estimates, not weeks off · Gallup & Walton Family Foundation, 2025"}) => (
+  <div style={{position: 'absolute', left: 70, right: 170, top: 1440, fontFamily: F, fontWeight: 600, fontSize: 34, lineHeight: 1.25, color: C.sub}}>{text}</div>
 );
 const Person: React.FC<{color: string; size?: number}> = ({color, size = 120}) => (
   <svg width={size} height={size * 1.3} viewBox="0 0 100 130">
@@ -256,8 +256,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     <div style={{position: 'absolute', top, left, right}}>{child}</div>;
   switch (i) {
     case 0: { // a calendar page with a +6 WEEKS sticker
-      const st = spring({frame: frame - 30, fps: FPS, config: {damping: 9}});
-      return at(720, <div style={{display: 'flex', justifyContent: 'center'}}>
+      return at(810, <div style={{display: 'flex', justifyContent: 'center'}}>
         <Pop delay={lead - 6 + 6} style={{position: 'relative'}}>
           <div style={{...card({padding: 0, width: 440, overflow: 'hidden'})}}>
             <div style={{background: '#E5484D', height: 70, borderBottom: ink(5)}} />
@@ -265,21 +264,25 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
               {Array.from({length: 28}).map((_, k) => <div key={k} style={{height: 40, borderRadius: 8, background: k > 20 ? C.yellow : C.lblue, border: ink(3)}} />)}
             </div>
           </div>
-          <div style={{position: 'absolute', right: -90, top: -40, transform: `rotate(10deg) scale(${st})`, background: C.yellow, border: ink(6),
-            borderRadius: 999, padding: '14px 30px', fontFamily: F, fontWeight: 700, fontSize: 64, boxShadow: `0 8px 0 ${C.ink}`}}>+6 weeks</div>
         </Pop>
       </div>);
     }
-    case 1: // the survey
+    case 1: { // the survey, then the weekly-user share
+      const beat = Math.round(len * 0.5);
       return at(560, <Pop delay={lead - 6 + 2} style={card({padding: '36px 40px', marginLeft: 260})}>
         <div style={{display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 14}}>
           <Chip bg={C.lblue} delay={lead - 6 + 6}>Gallup 2025</Chip><Chip bg={C.lyellow} delay={lead - 6 + 12} rot={2}>Walton Family Foundation</Chip></div>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 140, color: C.blue, lineHeight: 1}}>2,232</div>
         <div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub, marginTop: 8}}>U.S. public school teachers</div>
         <div style={{display: 'flex', gap: 6, marginTop: 20}}>
-          {Array.from({length: 10}).map((_, k) => <Pop key={k} delay={lead - 6 + 16 + k * 3}><Person color={k % 2 ? C.orange : C.yellow} size={48} /></Pop>)}
+          {Array.from({length: 9}).map((_, k) => <Pop key={k} delay={lead - 6 + 16 + Math.round(k * 2.2 + (k % 3) * 1.5)}>
+            <Person color={k < 3 && frame > beat ? C.blue : (k < 3 ? C.yellow : C.grey)} size={52} /></Pop>)}
         </div>
+        <Pop delay={lead + beat}><div style={{display: 'flex', alignItems: 'baseline', gap: 16, marginTop: 18}}>
+          <span style={{fontFamily: F, fontWeight: 700, fontSize: 100, color: C.blue, lineHeight: 1}}>32%</span>
+          <span style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.ink}}>use AI every week</span></div></Pop>
       </Pop>);
+    }
     case 2: { // clock filling to 5.9 hours
       const p = interpolate(frame, [10, 50], [0, 5.9 / 12], {...clamp, easing: EASE_OUT});
       const ang = p * 2 * Math.PI;
@@ -303,18 +306,18 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     case 3: { // 37 school weeks; 6 of them light up
       return <>
         {at(520, <div>
-          <Chip bg={C.white}>📅 one school year ≈ 37 weeks</Chip>
+          <Chip bg={C.white}>one school year ≈ 37 weeks</Chip>
           <div style={{display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 12, marginTop: 26, width: 760}}>
             {Array.from({length: 37}).map((_, k) => {
-              const app = interpolate(frame + 4 - k * 0.5, [0, 6], [0, 1], clamp);
+              const app = interpolate(frame + 4 - 16 * Math.pow(k / 36, 0.7), [0, 6], [0, 1], clamp);
               const won = k >= 31;
-              const lit = won ? spring({frame: frame - 26 - (k - 31) * 4, fps: FPS, config: {damping: 10}}) : 0;
+              const lit = won ? spring({frame: frame - 26 - Math.round((k - 31) * 3.4 + ((k - 31) % 2) * 1.2), fps: FPS, config: {damping: 10}}) : 0;
               return <div key={k} style={{height: 70, borderRadius: 14, border: ink(4), opacity: app,
                 background: lit > 0.5 ? C.yellow : C.white, transform: `scale(${0.9 + 0.1 * app + 0.15 * lit * (1 - lit)})`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34}}>{lit > 0.5 ? '⭐' : ''}</div>;
             })}
           </div>
-          <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 700, fontSize: 90, color: C.ink, marginTop: 30}}>≈ <span style={{color: C.orange}}>6 weeks</span> back</div></Pop>
+          <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 700, fontSize: 74, color: C.ink, marginTop: 26, lineHeight: 1.1}}>≈ <span style={{color: C.orange}}>6 weeks' worth</span><br />of hours<br /><span style={{fontSize: 46, color: C.sub}}>(~220 hours a year)</span></div></Pop>
         </div>)}
         <Foot />
       </>;
@@ -326,7 +329,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 56, color: C.ink, marginBottom: 14}}>{label}</div>
           <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
             <div style={{height: 110, width: `${w * 100}%`, background: color, border: ink(6), borderRadius: 24, boxShadow: `0 8px 0 ${C.ink}`}} />
-            <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.ink, whiteSpace: 'nowrap', opacity: w > 0.05 ? 1 : 0}}>{(w * 8).toFixed(1)} h</div>
+            <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.ink, whiteSpace: 'nowrap', opacity: interpolate(frame, [d + 18, d + 26], [0, 1], clamp)}}>{hrs.toFixed(1)} h</div>
           </div>
         </div>;
       };
@@ -355,6 +358,11 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
         </div>
         <Pop delay={lead - 6 + 46}><div style={{fontFamily: F, fontWeight: 700, fontSize: 130, color: C.blue, marginTop: 20, lineHeight: 1}}>19%</div></Pop>
         <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub, width: 520}}>work at a school with an AI policy</div></Pop>
+        <Pop delay={lead + Math.round(len * 0.55)} style={card({padding: '22px 28px', marginTop: 30, width: 500})}>
+          <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: C.sub, marginBottom: 8}}>hours saved per week</div>
+          <div style={{fontFamily: F, fontWeight: 700, fontSize: 50, color: C.blue}}>With a policy: 2.3 h</div>
+          <div style={{fontFamily: F, fontWeight: 700, fontSize: 50, color: C.sub}}>Without: 1.7 h</div>
+        </Pop>
       </div>);
     }
     case 7:
@@ -411,7 +419,7 @@ export const AiSixWeeks: React.FC<{voice: Voice}> = ({voice}) => {
             <Visual i={i} len={s.len} lead={lead} />
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={s.cfg} />
             {s.cfg.mascot && <Mascot m={s.cfg.mascot} lead={lead} env={s.mouth} seed={i} />}
-            {i === 0 && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: C.white,
+            {i === 0 && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: '#F6C58B',
               borderTop: ink(7), boxShadow: `0 -6px 0 ${C.lblue}`}} />}
           </Wipe>
         </Sequence>

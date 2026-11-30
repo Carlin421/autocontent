@@ -10,7 +10,7 @@ _Last updated: 2026-11-30_
 - **Video #1 final:** `production/renders/roarpal-01_testing-effect_v7_puck.mp4` (Puck voice, mascot model B). Title, description and sources: `episodes/roarpal-01_testing-effect/script.md`. Heart version is the EXP-002 variant.
 - **Owner to do before publishing:** USPTO + TIPO trademark checks for Roarpal / 吼伴; buy roarpal.com; reserve @roarpal on YouTube, Instagram, TikTok and Threads; publish video #1; post the Heart version as a Trial Reel.
 - **Owner to do (mascot):** generate the model-B talking set, a reading pose and a peeking pose (`prompts/mascot-image-prompts.md`).
-- **Video #2 v1:** `production/renders/roarpal-02_ai-six-weeks_v1_puck.mp4`, in review. Folder: `episodes/roarpal-02_ai-six-weeks/`.
+- **Video #2 v2:** `production/renders/roarpal-02_ai-six-weeks_v2_puck.mp4`, review fixes applied (two reviewers: publish after small fixes). Folder: `episodes/roarpal-02_ai-six-weeks/`.
 - **Repo layout (owner, 2026-11-30):** shared with the team at `zanny1026/reelscontent`. Every video has its own folder in `episodes/` with script, voiceover text, post copy, Chinese recording script and reviews; reusable prompts are in `prompts/`. Commits are authored by the owner with no AI attribution.
 - **Next videos (plan):** Gallup teachers-and-AI (6 weeks a year), Pew parents underestimating teen AI use, an AI hands-on test (see `strategy/content-plan.md`).
 
