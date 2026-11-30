@@ -83,7 +83,7 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: CapCfg; h
       {words.map((raw, i) => {
         const hl = raw.startsWith('*');
         const w = raw.replace(/\*/g, '');
-        const start = (acc / total) * dur * FPS * 0.92;
+        const start = (acc / total) * dur * FPS * 0.8;
         acc += weights[i];
         const o = interpolate(frame - start, [0, 6], [0, 1], {...clamp, easing: EASE_OUT});
         return <span key={i} style={{display: 'inline-block', marginRight: LANG === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
@@ -236,8 +236,8 @@ const Phone: React.FC<{frame: number}> = ({frame}) => (
   </div>
 );
 // ---------- scene renderers ----------
-const Foot: React.FC<{text: string; left?: number; dark?: boolean}> = ({text, left = 70, dark}) => (
-  <div style={{position: 'absolute', left, right: 170, top: 1440, fontFamily: F, fontWeight: 600, fontSize: left > 70 ? 30 : 34, lineHeight: 1.25,
+const Foot: React.FC<{text: string; left?: number; right?: number; dark?: boolean}> = ({text, left = 70, right = 170, dark}) => (
+  <div style={{position: 'absolute', left, right, top: 1440, fontFamily: F, fontWeight: 600, fontSize: left > 70 || right > 170 ? 32 : 36, lineHeight: 1.25,
     color: dark ? C.lblue : C.sub}}>{text}</div>
 );
 const HBar: React.FC<{label: string; value: number; max: number; unit: string; color: string; d: number; frame: number; fixed?: boolean; dark?: boolean}> =
@@ -323,7 +323,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
           d={b.fixed ? 0 : 8 + k * 14} frame={frame} fixed={b.fixed} dark={dark} />)}
         {v.chip && <div style={{position: 'absolute', right: -60, top: -96, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
           background: C.yellow, border: ink(6), borderRadius: 999, padding: '10px 28px', fontFamily: F, fontWeight: 700, fontSize: 54, boxShadow: `0 8px 0 ${C.ink}`}}>{tx(v.chip)}</div>}
-        {v.note && <div style={{fontFamily: F, fontWeight: 600, fontSize: 40, color: subC}}>{tx(v.note)}</div>}
+        {v.note && <div style={{fontFamily: F, fontWeight: 700, fontSize: 44, color: subC, width: 640}}>{tx(v.note)}</div>}
       </div>);
     }
     case 'icons': {
@@ -360,10 +360,10 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
       const cell = Math.min(80, Math.floor(820 / v.days) - 8);
       return at(560, <div>
         <div style={{display: 'flex', gap: 8, marginLeft: 230, marginBottom: 10}}>
-          {Array.from({length: v.days}).map((_, d) => <div key={d} style={{width: cell, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 30, color: subC}}>{d + 1}</div>)}
+          {Array.from({length: v.days}).map((_, d) => <div key={d} style={{width: cell, textAlign: 'center', fontFamily: F, fontWeight: 700, fontSize: 38, color: subC}}>{d + 1}</div>)}
         </div>
         {v.rows.map((r, k) => <div key={k} style={{display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24}}>
-          <div style={{width: 222, fontFamily: F, fontWeight: 700, fontSize: 46, color: textC}}>{tx(r.label)}</div>
+          <div style={{width: 222, fontFamily: F, fontWeight: 700, fontSize: 50, lineHeight: 1.05, color: textC}}>{tx(r.label)}</div>
           {Array.from({length: v.days}).map((_, d) => {
             const on = r.marks.includes(d);
             const p = spring({frame: frame - (8 + k * 18 + d * 2.5), fps: FPS, config: {damping: 12}});
@@ -372,7 +372,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
               fontFamily: F, fontWeight: 700, fontSize: cell * 0.42, color: C.ink}}>{r.cellText?.[d] ?? ''}</div>;
           })}
         </div>)}
-        {v.dayLabel && <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: subC, marginLeft: 230}}>{tx(v.dayLabel)}</div>}
+        {v.dayLabel && <div style={{fontFamily: F, fontWeight: 700, fontSize: 42, color: subC, marginLeft: 230}}>{tx(v.dayLabel)}</div>}
         {v.note && <Pop delay={lead + Math.round(len * 0.5)}><div style={{...card({padding: '20px 28px', marginTop: 24, display: 'inline-block'}), fontFamily: F, fontWeight: 700, fontSize: 50}}>{tx(v.note)}</div></Pop>}
       </div>);
     }
@@ -384,7 +384,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
           <div style={{fontFamily: F, fontWeight: 600, fontSize: 40, color: C.sub, marginBottom: 8}}>{LANG === 'zh' ? '流行說法' : 'The claim'}</div>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 70, color: C.ink, lineHeight: 1.12}}>{tx(v.claim)}</div>
         </Pop>
-        <div style={{position: 'absolute', right: -10, bottom: -60, opacity: st, transform: `rotate(-10deg) scale(${1.6 - 0.6 * st})`,
+        <div style={{position: 'absolute', right: -10, bottom: -92, opacity: st, transform: `rotate(-10deg) scale(${1.6 - 0.6 * st})`,
           border: `10px solid ${C[v.stampColor ?? 'orange']}`, color: C[v.stampColor ?? 'orange'], borderRadius: 22, padding: '6px 26px',
           fontFamily: F, fontWeight: 700, fontSize: 76, background: 'rgba(255,255,255,0.85)'}}>{tx(v.stamp)}</div>
         </div>
@@ -470,7 +470,9 @@ export const EpisodeVideo: React.FC<{ep: Episode; lang: Lang}> = ({ep, lang}) =>
             <Visual s={cfg} len={s.len} lead={lead} />
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={cap}
               headline={cfg.v.type === 'headline' ? <Headline v={cfg.v} dur={s.dur} lead={lead} /> : undefined} />
-            {foot && <Foot text={tx(foot)} dark={dark} left={cfg.mascot && cfg.mascot.x < 300 && cfg.mascot.y + cfg.mascot.h > 1420 ? 380 : 70} />}
+            {foot && <Foot text={tx(foot)} dark={dark}
+              left={cfg.mascot && cfg.mascot.x < 300 && cfg.mascot.y + cfg.mascot.h > 1420 ? 380 : 70}
+              right={cfg.mascot && cfg.mascot.x >= 500 && cfg.mascot.y + cfg.mascot.h > 1420 ? 1080 - cfg.mascot.x + 10 : 170} />}
             {cfg.mascot && <Mascot m={cfg.mascot} lead={lead} env={s.mouth} seed={i} />}
             {i === 0 && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: '#F6C58B',
               borderTop: ink(7), boxShadow: `0 -6px 0 ${C.lblue}`}} />}

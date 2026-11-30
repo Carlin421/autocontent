@@ -18,7 +18,7 @@ export const spacing: Episode = {
       v: {type: 'timeline', days: 8, dayLabel: 'day', rows: [{label: 'Back to back', color: 'blue', marks: [0], cellText: {0: '×2'}}, {label: 'Spread out', color: 'orange', marks: [0, 7]}], note: 'Same learning time'}},
     {bg: 'lorange', mascot: {pose: 'b/write', x: 640, y: 1110, h: 330},
       v: {type: 'cards', items: [{emoji: '📅', big: '5 weeks', text: 'later'}, {emoji: '✏️', text: 'Write what each word means'}], left: 70}},
-    {bg: 'bg', mascot: {pose: 'b/cheer', x: 660, y: 1150, h: 300},
+    {bg: 'bg', mascot: {pose: 'b/aha', x: 660, y: 1150, h: 300},
       v: {type: 'bars', max: 100, bars: [{label: 'Back to back', value: 7.5, color: 'blue'}, {label: 'Spread out', value: 20.8, color: 'orange'}], chip: 'almost 3×', note: 'Still, most words were forgotten.'}},
     {bg: 'yellow', mascot: {pose: 'b/wave', x: 300, y: 1030, h: 480, halo: true},
       v: {type: 'steps', size: 84, items: [{n: '1.', text: 'Learn the words'}, {text: 'this week.'}, {n: '2.', text: 'Review them', color: 'blue'}, {text: 'next week.', color: 'blue'}]}},
