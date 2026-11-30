@@ -1,0 +1,39 @@
+# Project State
+
+_Last updated: 2026-11-30_
+
+## Confirmed decisions
+- Market: English-language, global audience.
+- Positioning (X): "Data proves what you didn't know" — every video is built on one surprising, sourced number or fact.
+- No face on camera. Voice cloning of the owner's voice is acceptable later (not set up yet).
+- Avoid or stay neutral on sensitive topics (politics / cross-strait, medical advice, investment advice).
+- Primary platform: YouTube Shorts; cross-post to Instagram Reels (use Trial Reels for A/B tests). TikTok depends on account-region reach.
+- No automatic public publishing. The owner publishes manually.
+
+## Experiment arms (pending first production run)
+1. Fresh data: newly released reports and studies.
+2. Asia information gap: facts that are well known in Chinese, Japanese, or Korean sources but rarely covered in English.
+3. AI hands-on tests: real experiments, not AI news.
+
+## Progress
+- Remotion pipeline works in the cloud container (`video/`).
+- Tone samples rendered: `production/renders/receipt-lottery_{neutral,bold,playful}.mp4` plus `tone-comparison.mp4`.
+  Same facts, visuals, and timing; only the copy differs.
+
+## Open questions for the owner
+- Preferred tone (A neutral / B bold / C playful), or keep testing all three.
+- Visual style feedback.
+- Channel and account setup (YouTube channel, Instagram professional account).
+- Monthly tool budget (suggested cap: US$50; ElevenLabs about US$22/month for voice cloning).
+
+## Known limits
+- The container cannot reach YouTube, TikTok, Instagram, Threads, Google Trends, or HuggingFace.
+- No TTS, image-generation, or video-generation API keys.
+- Renders currently have no music, sound effects, or voice.
+
+## How to render
+```bash
+cd video && npm install
+npx remotion render src/index.ts receipt-neutral ../production/renders/receipt-lottery_neutral.mp4 \
+  --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+```
