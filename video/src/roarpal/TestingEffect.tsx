@@ -68,7 +68,7 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: Cfg}> = (
   const total = weights.reduce((a, b) => a + b, 0);
   let acc = 0;
   return (
-    <div style={{position: 'absolute', top: cfg.capPos === 'top' ? 150 : 830, left: 70, right: 170, fontFamily: F, fontWeight: 700,
+    <div style={{position: 'absolute', top: cfg.capPos === 'top' ? 185 : 830, left: 70, right: 170, fontFamily: F, fontWeight: 700,
       fontSize: 66, lineHeight: 1.18, color: cfg.capColor}}>
       {words.map((raw, i) => {
         const hl = raw.startsWith('*');
@@ -94,7 +94,7 @@ const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
   const whyAt = dur * FPS * 0.74;
   const why = spring({frame: frame - whyAt, fps: FPS, config: {damping: 10, mass: 0.6}});
   return (
-    <div style={{position: 'absolute', top: 120, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
+    <div style={{position: 'absolute', top: 150, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
       <div style={{transform: `rotate(-2deg) scale(${squash})`, transformOrigin: 'top left', background: C.white, border: ink(7),
         borderRadius: 40, boxShadow: `0 14px 0 ${C.ink}`, padding: '30px 34px 40px'}}>
         <div style={{fontSize: 60, color: C.sub}}>Reading it</div>
@@ -138,11 +138,13 @@ const TalkOverlay: React.FC<{open: number; blink: boolean}> = ({open, blink}) =>
 
 const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; lineId: string; seed: number}> = ({m, lead, lineId, seed}) => {
   const frame = useCurrentFrame();
-  const enter = spring({frame: frame - lead + 2, fps: FPS, config: {damping: 13, mass: 0.7}});
+  const enter = spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
   const env = (MOUTH as Record<string, number[]>)[lineId] || [];
   const k = frame - lead;
   const raw = m.pose === 'talk' && k >= 0 && k < env.length ? env[k] : 0;
-  const open = raw < 0.12 ? 0 : Math.min(1, raw);
+  // shaped envelope: gamma lift plus per-frame variation so loud stretches don't freeze in one open shape
+  const shaped = raw < 0.08 ? 0 : Math.pow((raw - 0.08) / 0.92, 0.7);
+  const open = Math.min(1, shaped * (0.72 + 0.28 * Math.abs(Math.sin(k * 1.3))) * 1.2);
   const blink = m.pose === 'talk' && (frame + seed * 37) % 96 < 4;
   const bob = Math.sin((frame + seed * 11) / 9) * 6 - open * 8;
   const isTalk = m.pose === 'talk';
@@ -218,7 +220,7 @@ const Bar: React.FC<{label: string; from: number; to: number; color: string; sta
         <div style={{width: '100%', height: (v / 100) * H, background: dim ? C.grey : color, border: ink(6), borderRadius: 26,
           boxShadow: `0 10px 0 ${C.ink}`}} />
       </div>
-      <div style={{fontFamily: F, fontWeight: 600, fontSize: 42, color: C.ink, textAlign: 'center', lineHeight: 1.1}}>{label}</div>
+      <div style={{fontFamily: F, fontWeight: 700, fontSize: 56, color: C.ink, textAlign: 'center', lineHeight: 1.1}}>{label}</div>
     </div>
   );
 };
@@ -231,33 +233,37 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
   switch (i) {
     case 0:
       return at(700, <div style={{display: 'flex', justifyContent: 'space-around', alignItems: 'flex-end', transform: 'scale(0.78)', transformOrigin: 'top center'}}>
-        <Stack n={14} color={C.blue} label="×14" delay={lead + 4} />
-        <Pop delay={lead + 30} style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.orange, marginBottom: 260}}>VS</Pop>
-        <Stack n={3} color={C.orange} label="×3" delay={lead + 36} />
+        <Stack n={14} color={C.blue} label="×14" delay={lead - 6 + 4} />
+        <Pop delay={lead - 6 + 30} style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.orange, marginBottom: 260}}>VS</Pop>
+        <Stack n={3} color={C.orange} label="×3" delay={lead - 6 + 36} />
       </div>);
     case 1: { // 180 students as dots
-      return at(560, <Pop delay={lead + 2} style={card({padding: '36px 40px'})}>
+      return at(560, <Pop delay={lead - 6 + 2} style={card({padding: '36px 40px'})}>
         <div style={{display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 18}}>
-          <Chip bg={C.lblue} delay={lead + 4}>2006</Chip><Chip bg={C.lyellow} delay={lead + 10} rot={2}>Psychological Science</Chip></div>
+          <Chip bg={C.lblue} delay={lead - 6 + 4}>2006</Chip><Chip bg={C.lyellow} delay={lead - 6 + 10} rot={2}>Psychological Science</Chip></div>
         <div style={{display: 'flex', alignItems: 'baseline', gap: 18}}>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.blue, lineHeight: 1}}>180</div>
           <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub}}>college students</div>
         </div>
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(20, 1fr)', gap: 7, marginTop: 20, width: 700}}>
           {Array.from({length: 180}).map((_, k) => {
-            const p = interpolate(frame - 14 - (k % 20) * 0.6 - Math.floor(k / 20) * 2, [0, 6], [0, 1], clamp);
-            return <div key={k} style={{width: 26, height: 26, borderRadius: 13, background: k % 3 ? C.orange : C.yellow,
+            const p = interpolate(frame - 4 - (k % 20) * 0.4 - Math.floor(k / 20) * 1.2, [0, 6], [0, 1], clamp);
+            // students split into the two groups: left half A (blue), right half B (orange)
+            const split = interpolate(frame - 50 - (k % 20) * 0.8, [0, 8], [0, 1], clamp);
+            const isA = k % 20 < 10;
+            const col = split > 0.5 ? (isA ? C.blue : C.orange) : C.yellow;
+            return <div key={k} style={{width: 26, height: 26, borderRadius: 13, background: col, marginLeft: k % 20 === 10 ? 24 * split : 0,
               border: ink(3), transform: `scale(${p})`}} />;
           })}
         </div>
       </Pop>);
     }
     case 2: // Group A: full-width blue band
-      return at(560, <Pop delay={lead + 2} style={card({padding: '34px 40px', background: C.lblue, width: 520})}>
+      return at(560, <Pop delay={lead - 6 + 2} style={card({padding: '34px 40px', background: C.lblue, width: 520})}>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.dblue}}>Group A</div>
         <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, marginBottom: 20}}>reread, reread…</div>
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12}}>
-          {Array.from({length: 14}).map((_, k) => <Pop key={k} delay={lead + 8 + k * 4}><Book color={C.blue} w={200} /></Pop>)}
+          {Array.from({length: 14}).map((_, k) => <Pop key={k} delay={lead - 6 + 8 + k * 4}><Book color={C.blue} w={200} /></Pop>)}
         </div>
       </Pop>);
     case 3: // Group A shrinks up, Group B slides in
@@ -267,10 +273,10 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
           <div style={{display: 'flex', gap: 6}}>{Array.from({length: 14}).map((_, k) => <div key={k} style={{width: 34, height: 52, background: C.blue, border: ink(3), borderRadius: 6}} />)}</div>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 44, color: C.ink}}>×14</div>
         </div>)}
-        {at(720, <Pop delay={lead + 4} style={card({padding: '30px 36px', background: C.lorange})}>
+        {at(720, <Pop delay={lead - 6 + 4} style={card({padding: '30px 36px', background: C.lorange})}>
           <div style={{display: 'flex', alignItems: 'center', gap: 24}}>
             <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.ink}}>B</div>
-            <div style={{display: 'flex', gap: 10}}>{Array.from({length: 3}).map((_, k) => <Pop key={k} delay={lead + 10 + k * 6}><Book color={C.orange} w={130} /></Pop>)}</div>
+            <div style={{display: 'flex', gap: 10}}>{Array.from({length: 3}).map((_, k) => <Pop key={k} delay={lead - 6 + 10 + k * 6}><Book color={C.orange} w={130} /></Pop>)}</div>
             <div style={{fontFamily: F, fontWeight: 700, fontSize: 50}}>×3</div>
           </div>
           <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, margin: '18px 0'}}>then write down everything you remember</div>
@@ -288,12 +294,12 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <Chip bg={C.lblue}>⏱ 5 minutes later</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
-          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead + 8} rider={{pose: 'sit', h: 220, delay: lead + 32}} />
-          <Bar label="B · recalled" from={0} to={71} color={C.orange} start={lead + 12} />
+          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'sit', h: 220, delay: lead - 6 + 32}} />
+          <Bar label="B · recalled" from={0} to={71} color={C.orange} start={lead - 6 + 12} />
         </div>
       </div>, 70, 70);
     case 5: {
-      const swap = lead + 30;
+      const swap = lead - 6 + 30;
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <Chip bg={C.white}>📅 1 week later</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
@@ -320,14 +326,14 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     }
     case 7:
       return at(330, <div>
-        <Pop delay={lead + 4}><div style={{fontFamily: F, fontWeight: 700, fontSize: 92, color: C.ink, lineHeight: 1.1}}>A quiz game isn’t a break from learning.</div></Pop>
-        <Pop delay={lead + 44}><div style={{fontFamily: F, fontWeight: 700, fontSize: 140, color: C.blue, marginTop: 30, lineHeight: 1}}>It IS learning.</div></Pop>
+        <Pop delay={lead - 6 + 4}><div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.ink, lineHeight: 1.05}}>Close the book.</div></Pop>
+        <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.blue, marginTop: 20, lineHeight: 1.05}}>Try to remember.</div></Pop>
       </div>);
     case 8:
-      return at(520, <Pop delay={lead + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
+      return at(520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
         <Chip bg={C.yellow}>your learning pal</Chip>
-        <div style={{fontFamily: F, fontWeight: 500, fontSize: 30, color: C.lblue, marginTop: 14}}>Source: Roediger &amp; Karpicke (2006), Psychological Science</div>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: C.lblue, marginTop: 14, textAlign: 'center'}}>Source: Roediger &amp; Karpicke (2006),<br />Psychological Science</div>
       </Pop>);
     default:
       return null;
@@ -375,8 +381,8 @@ export const TestingEffect: React.FC = () => (
     {SCENES.map((s) => <Sequence key={`vo-${s.id}`} from={s.from} durationInFrames={s.len}><Audio src={staticFile(`vo/${s.id}.wav`)} /></Sequence>)}
     <Audio src={staticFile('sfx/beat.wav')} loop volume={(f) => interpolate(f, [0, 10, TE_DURATION - 20, TE_DURATION], [0, 0.09, 0.09, 0], clamp)} />
     {SCENES.slice(1).map((s) => sfx('whoosh', s.from - WIPE, 0.35))}
-    {sfx('ding', SCENES[5].from + 30 + 24, 0.6)}
-    {sfx('thud', SCENES[5].from + 30 + 18, 0.5)}
+    {sfx('ding', SCENES[5].from + 24 + 24, 0.6)}
+    {sfx('thud', SCENES[5].from + 24 + 18, 0.5)}
     <Progress />
   </AbsoluteFill>
 );

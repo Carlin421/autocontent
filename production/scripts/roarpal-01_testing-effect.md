@@ -1,7 +1,7 @@
 # Roarpal #1: Reading it 14 times lost to reading it 3 times
 
 - Series: A (learning science). Audience: US teachers and parents. Tone: playful. Mascot: Roarpal dino.
-- Render: `production/renders/roarpal-01_testing-effect_v2.mp4` (41 s, 1080x1920, -14 LUFS). Composition: `video/src/roarpal/TestingEffect.tsx`.
+- Render: `production/renders/roarpal-01_testing-effect_v3.mp4` (41 s, 1080x1920, -14 LUFS). Composition: `video/src/roarpal/TestingEffect.tsx`.
 - Voice: Kokoro `am_michael`, speed 1.08 (placeholder until the owner picks a voice).
 
 ## Facts (verified against the original PDF)
@@ -17,6 +17,10 @@ Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. *Psychologica
 **Title:** Reading it 14 times lost to reading it 3 times 🦖
 
 **Description:**
-In a 2006 study, college students who read a passage once (about 3 times) and then practiced recalling it remembered 61% a week later. Students who just reread it (about 14 times) remembered 40%. Pulling information out of memory is what makes it stick: retrieval practice.
+In a 2006 study, college students who read a passage once (about 3 times) and then practiced recalling it remembered 61% a week later. Students who just reread it (about 14 times) remembered 40%. Pulling information out of memory is what makes it stick: retrieval practice. Next time, close the book and try to remember it.
 
 Source: Roediger & Karpicke (2006), "Test-Enhanced Learning", Psychological Science 17(3), 249–255. https://doi.org/10.1111/j.1467-9280.2006.01693.x
+
+## Versions
+- v2: first full cut (varied layouts, talking mascot, hook headline). Reviewed by Sonnet + Fable: `reviews/2026-11-30_roarpal-01_v2_*.md`.
+- v3: fixes from `reviews/2026-11-30_roarpal-01_v2_synthesis.md` (new ending line, bigger labels and source, students split into groups, livelier mouth, earlier scene entrances, -1.5 dBTP limit). Open: canonical mascot model, voice choice.
