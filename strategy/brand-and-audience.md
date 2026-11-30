@@ -170,4 +170,4 @@ Notes:
 ## Decisions (2026-11-30, owner)
 - Brand: **Roarpal / 吼伴**, tagline "your learning pal".
 - Official mascot: **model B** (snout, pointier spikes, glossy eyes); the owner first chose A, then switched to B the same day. Comparison: `production/assets/mascot/refs/model-A-vs-B.png`. Shared image source: `zanny1026/linkedu_game/docs/design/mascot/`. Needed poses: `production/assets/mascot/PROMPTS.md`.
-- Voice: owner comparing Kokoro **am_puck** vs **af_heart** on video #1.
+- Voice: default **am_puck** (character fit); **af_heart** tested as a variant in `experiments/EXP-002_voice-puck-vs-heart.md`.
