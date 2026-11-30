@@ -145,3 +145,15 @@ Notes:
 - "Bro" is gendered and slangy; "pal" or "buddy" keep the vibe and are inclusive.
 - "Bun" leans bunny, which the mascot work already moved away from.
 - Top picks: **Roarbean**, **Roarpal**, **Roarbu**, **Roarpuff** ("Puff" echoes "Puff, the Magic Dragon"; mild, positive).
+
+## Chinese names (owner: the brand must also work in Chinese for Taiwan)
+| English | Chinese | Pinyin | Fit |
+|---|---|---|---|
+| **Roarbean** | **吼吼豆** | hǒu hǒu dòu | Same meaning (roar + bean) and same cuteness in both languages; 豆豆 is affectionate. Best fit |
+| Roarpal | 吼伴 | hǒu bàn | Pun on 夥伴 (huǒ bàn, partner); clever, less cute |
+| Roarbu | 吼寶 | hǒu bǎo | "bu" ≈ 寶 (baby/treasure); cute |
+| Roarpuff | 吼泡芙 | hǒu pào fú | Cream puff; cute but long |
+| Rawrbo | 肉包 | ròu bāo | Sound pun only (meat bun); no dinosaur meaning |
+- Web search: no existing brand or character named 吼吼豆, 吼寶 or 吼伴 (Paw Patrol sells a generic "吼吼恐龍夥伴組" toy set).
+- Note: a single 「吼～」 in Taiwanese Mandarin is an annoyed interjection; doubled 「吼吼」 reads as a cute roar.
+- To do: check the Chinese name in Taiwan's trademark search (TIPO, twtmsearch.tipo.gov.tw) as well as the English name at USPTO.
