@@ -17,7 +17,7 @@ Our own hands-on test, not a study. It shows teachers what a general AI chatbot 
 - Save the HTML exactly as returned, plus screenshots of the chat and of every question while playing.
 
 ## How we grade it (decided before seeing the result)
-Reference: Common Core 3.NF.A.3d: "Compare two fractions with the same numerator or the same denominator by reasoning about their size… Record the results of comparisons with the symbols >, =, or <, and justify the conclusions, e.g., by using a visual fraction model." Grade 3 limits denominators to 2, 3, 4, 6 and 8 (3.NF, footnote).
+Reference: Common Core 3.NF.A.3d: "Compare two fractions with the same numerator or the same denominator by reasoning about their size… Record the results of comparisons with the symbols >, =, or <, and justify the conclusions, e.g., by using a visual fraction model." Grade 3 limits denominators: "Grade 3 expectations in this domain are limited to fractions with denominators 2, 3, 4, 6, and 8." (3.NF footnote). Verified 2026-11-30 against the official PDF: https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf (p. 24).
 
 | Check | Pass if |
 |---|---|
