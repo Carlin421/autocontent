@@ -46,3 +46,17 @@ Source: the owner's LinkEdu Game design canvas (private Claude artifact "LinkEdu
 - Option 1 (recommended if clear): channel = **LinkEdu**, bio "How kids learn — proven with data." This builds the product brand before launch.
 - Option 2: content brand plus endorsement, e.g. "Recess Lab by LinkEdu", if the name has conflicts.
 - **Check before committing:** a Hong Kong study-abroad consultancy already trades as "LINKEDU" (founded 2015). Check the USPTO trademark search and handle availability on YouTube and Instagram. Possible confusion with "LinkedIn Learning" is worth a look too. This is not legal advice.
+
+## Name check results (2026-11-30)
+| Item | Result |
+|---|---|
+| YouTube `@linkedu` | **Taken**: channel created 2007-02-20, appears to have no public videos (dormant) |
+| YouTube `@linkedugame`, `@linkeduhq`, `@linkedu_game`, `@linkedu.game` | Returned 404 (likely available; confirm when creating) |
+| Instagram | Could not check (Instagram requires login) |
+| `linkedu.com` | Registered since 2003-08-29 (owner hidden) |
+| `linkedugame.com`, `linkedu.app` | Not registered per RDAP (available to buy) |
+| US trademark "LinkEdu" | **Not checked directly.** The USPTO search needs a browser, and the third-party mirror blocks automated access (not bypassed). Web search found no US "LinkEdu" registration, but found **LINKEDED** (LinkedEd Inc), application filed 2024-11-22, pending |
+| Other uses of the name | LINKEDU (Hong Kong study-abroad consultancy, 2015); two App Store apps named "LinkEdu" (KTCS Corp, Korea, microlearning; a student campus app by an individual developer) |
+
+**Assessment:** "LinkEdu" alone is crowded and only weakly distinctive (Link + Edu). "LinkEdu Game" with the handle `@linkedugame` is more distinctive and consistent across platforms.
+**Owner to do:** search https://tmsearch.uspto.gov for "linkedu", "link edu" and "linked ed" in classes 9 (software), 41 (education) and 42 (SaaS); then reserve `@linkedugame` on YouTube, Instagram and TikTok. Before investing heavily in the US, consult a trademark attorney. (This is not legal advice.)
