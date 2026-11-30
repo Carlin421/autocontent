@@ -15,13 +15,20 @@ _Last updated: 2026-11-30_
 2. Asia information gap: facts that are well known in Chinese, Japanese, or Korean sources but rarely covered in English.
 3. AI hands-on tests: real experiments, not AI news.
 
+## Owner feedback (2026-11-30)
+- Prefers tone C (playful); wants question hooks such as "Do you know why?".
+- Likes the current visual style (dark background, yellow accents, bold condensed type); wants more signature animation.
+- Wants an AI review step: done with an independent subagent and `reviews/RUBRIC.md`.
+
 ## Progress
 - Remotion pipeline works in the cloud container (`video/`).
 - Tone samples rendered: `production/renders/receipt-lottery_{neutral,bold,playful}.mp4` plus `tone-comparison.mp4`.
   Same facts, visuals, and timing; only the copy differs.
+- Playful v3 (`production/renders/receipt-lottery_playful_v3.mp4`): question hook, placeholder SFX and beat, richer motion, revised after one independent review.
+  Notes and a draft description: `production/scripts/receipt-lottery.md`.
+- Review workflow: `reviews/RUBRIC.md` plus one review file per video in `reviews/`. Limit: two revision rounds.
 
 ## Open questions for the owner
-- Preferred tone (A neutral / B bold / C playful), or keep testing all three.
 - Visual style feedback.
 - Channel and account setup (YouTube channel, Instagram professional account).
 - Monthly tool budget (suggested cap: US$50; ElevenLabs about US$22/month for voice cloning).
@@ -29,7 +36,7 @@ _Last updated: 2026-11-30_
 ## Known limits
 - The container cannot reach YouTube, TikTok, Instagram, Threads, Google Trends, or HuggingFace.
 - No TTS, image-generation, or video-generation API keys.
-- Renders currently have no music, sound effects, or voice.
+- Audio is a synthesized placeholder (`tools/make_sfx.py`); a licensed music track and a voice are still needed.
 
 ## How to render
 ```bash

@@ -16,7 +16,7 @@ export const TONES: ToneScript[] = [
   {
     id: 'neutral',
     label: 'A · Neutral / curious',
-    hook: 'In Taiwan, every receipt is a lottery ticket.',
+    hook: 'In Taiwan, every receipt is a *lottery* *ticket.*',
     ticket: 'Each one has a number. Draws happen every two months.',
     prize: 'Top prize',
     riceBall: 'One winning receipt was for a rice ball.',
@@ -27,7 +27,7 @@ export const TONES: ToneScript[] = [
   {
     id: 'bold',
     label: 'B · Bold / opinionated',
-    hook: 'Taiwan turned paying taxes into a lottery. It’s genius.',
+    hook: 'Taiwan turned paying taxes into a *lottery.* It’s *genius.*',
     ticket: 'Every receipt is a ticket. A new draw every two months.',
     prize: 'Top prize',
     riceBall: 'Someone won it buying a rice ball.',
@@ -38,12 +38,12 @@ export const TONES: ToneScript[] = [
   {
     id: 'playful',
     label: 'C · Playful',
-    hook: 'Why people in Taiwan never throw away receipts:',
-    ticket: 'Every receipt is a lottery ticket. New draw every two months.',
+    hook: 'In Taiwan, one receipt can be worth *US$300,000.*|Do you know *why?*',
+    ticket: 'Every receipt is a *lottery* *ticket.* New draw every *two* *months.*',
     prize: 'Jackpot',
-    riceBall: 'Someone hit it with… a rice ball.',
-    twist: 'Plot twist: it’s secretly a tax trick.',
-    mechanism: 'You want the prize → you ask for a receipt → the shop can’t hide sales.',
+    riceBall: 'Someone hit it with… a *rice* *ball.*',
+    twist: 'Plot twist: it’s a *tax* *tool.* Since *1951.*',
+    mechanism: 'Here’s how it *works:*',
     outro: 'Go check your wallet. Oh wait — you’re not in Taiwan.',
   },
 ];
@@ -53,5 +53,6 @@ export const FACTS = {
   prizeUsd: '≈ US$300,000',
   riceBallNtd: 'NT$27',
   riceBallUsd: 'less than US$1',
-  sources: 'Sources: Taipei Times (2011, 2025); FamilyMart Taiwan winner report',
+  multiple: '370,000x what they paid',
+  sources: 'Sources in description',
 };
