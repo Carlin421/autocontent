@@ -4,7 +4,7 @@ Channel-level copy (bio, banner, posting notes) lives in `production/copy/channe
 
 ## Video #1: Reading it 14 times lost to reading it 3 times
 
-File: `production/renders/roarpal-01_testing-effect_v7_puck.mp4`
+File: `production/renders/roarpal-01_testing-effect_v8_puck.mp4`
 
 ### YouTube Shorts
 **Title** (max 100 characters):
@@ -53,7 +53,7 @@ Source: Roediger & Karpicke (2006), Psychological Science.
 Cover: upload `cover-roarpal-01.png`. Turn on "Share to Facebook" only if you want it there.
 
 ### Instagram Trial Reel (Heart version, EXP-002)
-Same caption and cover. File: `production/renders/roarpal-01_testing-effect_v7_heart.mp4`.
+Same caption and cover. File: `production/renders/roarpal-01_testing-effect_v8_heart.mp4`.
 If Trial Reels isn't available yet, post it a few days later in the same time slot.
 
 ### Threads (optional, text post)

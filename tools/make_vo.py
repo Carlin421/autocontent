@@ -1,7 +1,7 @@
 """Generate a full voiceover set for a video with Kokoro, plus durations and mouth envelopes.
 
 Usage (run with the Kokoro venv python):
-  python tools/make_vo.py --model-dir DIR --voice am_puck --speed 1.08 \
+  python tools/make_vo.py --model-dir DIR --voice am_puck --speed 1.25 \
       --lines video/src/roarpal/te-lines.json --texts video/src/roarpal/te-texts.json \
       --out-audio video/public/vo/puck --out-json video/src/roarpal/te-puck.json
 

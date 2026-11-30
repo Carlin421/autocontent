@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | final (v7), ready to post |
+| Status | final (v8: faster pacing, all poses model B), ready to post |
 | Linear | ZAN-24 (review), ZAN-28 (posting), ZAN-31 (Chinese version) |
-| Final video | `production/renders/roarpal-01_testing-effect_v7_puck.mp4` (Heart voice variant: `..._v7_heart.mp4`) |
+| Final video | `production/renders/roarpal-01_testing-effect_v8_puck.mp4` (Heart voice variant: `..._v8_heart.mp4`) |
 | Cover | `production/assets/brand/cover-roarpal-01.png` |
 | Composition | `video/src/roarpal/TestingEffect.tsx` (ids `roarpal-testing-effect-puck` / `-heart`) |
 | Source | Roediger & Karpicke (2006), Psychological Science 17(3), 249–255 |

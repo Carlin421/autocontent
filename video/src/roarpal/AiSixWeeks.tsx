@@ -22,7 +22,7 @@ const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const FPS = 30;
-const GAP = 0.3;
+const GAP = 0.15;
 const WIPE = 10; // frames of circle wipe overlapping the previous scene
 
 type Pose = string; // file under public/mascot/ without .png (model B lives in b/ plus our own B poses)

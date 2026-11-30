@@ -24,7 +24,7 @@ const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const FPS = 30;
-const GAP = 0.3;
+const GAP = 0.15;
 const WIPE = 10; // frames of circle wipe overlapping the previous scene
 
 type Pose = string; // file under public/mascot/ without .png (model B lives in b/ plus our own B poses)
@@ -36,13 +36,13 @@ type Cfg = {
 // Mascot box: x,y = top-left, h = height (width auto). Safe area: x < 918 for key content, y < 1536.
 const CFG: Cfg[] = [
   {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 270, y: 1146, h: 360}, wipeFrom: [540, 1400]},
-  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'scientist', x: 60, y: 1050, h: 470}, wipeFrom: [250, 1250]},
+  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/scientist', x: 60, y: 1050, h: 470}, wipeFrom: [250, 1250]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/search', x: 520, y: 1110, h: 410}, wipeFrom: [760, 1300]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'write', x: 40, y: 1130, h: 400}, wipeFrom: [200, 1350]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'b/write', x: 40, y: 1130, h: 400}, wipeFrom: [200, 1350]},
   {bg: C.white, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [330, 900]},
   {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [700, 900]},
-  {bg: C.lorange, capPos: 'mid', capColor: C.ink, capHl: C.blue, mascot: {pose: 'aha', x: 560, y: 1190, h: 330}, wipeFrom: [720, 1350]},
-  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'grad', x: 290, y: 1020, h: 500, halo: true}, wipeFrom: [540, 1250]},
+  {bg: C.lorange, capPos: 'mid', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/aha', x: 560, y: 1190, h: 330}, wipeFrom: [720, 1350]},
+  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/grad', x: 290, y: 1020, h: 500, halo: true}, wipeFrom: [540, 1250]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk-b', x: 290, y: 1000, h: 520}, wipeFrom: [540, 1250]},
 ];
 
@@ -313,7 +313,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <Chip bg={C.lblue}>⏱ 5 minutes later</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
-          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'sit', h: 230, delay: lead - 6 + 32}} />
+          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'b/sit', h: 230, delay: lead - 6 + 32}} />
           <Bar label="B · recalled" from={0} to={71} color={C.orange} start={lead - 6 + 12} />
         </div>
       </div>, 70, 70);

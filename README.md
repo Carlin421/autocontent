@@ -32,7 +32,7 @@ Upcoming topics: `strategy/video-calendar.md`.
 ## How a video is made
 1. **Research**: pick one surprising finding, read the original paper or report, and quote it in `script.md`. Never use a number you can't point to.
 2. **Script**: 8–10 short lines; hook first, a "try this" near the end, "Follow Roarpal" last.
-3. **Voiceover**: Kokoro-82M local TTS (Apache-2.0), voice `am_puck`, speed 1.08. See any `voiceover.md` for the command.
+3. **Voiceover**: Kokoro-82M local TTS (Apache-2.0), voice `am_puck`, **speed 1.25**, 0.15 s between lines (the owner wants fast pacing). See any `voiceover.md` for the command.
 4. **Build**: copy the previous composition, change the per-scene layout (`CFG`), headline and visuals; register it in `video/src/Root.tsx`.
 5. **Render**: `tools/render.sh <composition-id> production/renders/<file>.mp4` (1080×1920, 30 fps, -14 LUFS).
 6. **Review**: two different AI reviewers with `prompts/review-prompt.md`, then a synthesis; at most two fix rounds.

@@ -7,10 +7,10 @@ _Last updated: 2026-11-30_
 - **Chinese version** (Taiwan): separate account; the owner records the Chinese narration; captions in the jf open 粉圓 font (`video/public/fonts/huninn.ttf`, OFL). Recording script for #1: `episodes/roarpal-01_testing-effect/zh-recording-script.md`.
 
 ## Status (2026-11-30)
-- **Video #1 final:** `production/renders/roarpal-01_testing-effect_v7_puck.mp4` (Puck voice, mascot model B). Title, description and sources: `episodes/roarpal-01_testing-effect/script.md`. Heart version is the EXP-002 variant.
+- **Video #1 final:** `production/renders/roarpal-01_testing-effect_v8_puck.mp4` (Puck voice, faster pacing, all mascot poses model B). Title, description and sources: `episodes/roarpal-01_testing-effect/script.md`. Heart version is the EXP-002 variant.
 - **Owner to do before publishing:** USPTO + TIPO trademark checks for Roarpal / 吼伴; buy roarpal.com; reserve @roarpal on YouTube, Instagram, TikTok and Threads; publish video #1; post the Heart version as a Trial Reel.
 - **Owner to do (mascot):** generate the model-B talking set, a reading pose and a peeking pose (`prompts/mascot-image-prompts.md`).
-- **Video #2 v2:** `production/renders/roarpal-02_ai-six-weeks_v2_puck.mp4`, review fixes applied (two reviewers: publish after small fixes). Folder: `episodes/roarpal-02_ai-six-weeks/`.
+- **Video #2 v2:** `production/renders/roarpal-02_ai-six-weeks_v3_puck.mp4` (v2 + faster pacing), review fixes applied (two reviewers: publish after small fixes). Folder: `episodes/roarpal-02_ai-six-weeks/`.
 - **Repo layout (owner, 2026-11-30):** shared with the team at `zanny1026/reelscontent`. Every video has its own folder in `episodes/` with script, voiceover text, post copy, Chinese recording script and reviews; reusable prompts are in `prompts/`. Commits are authored by the owner with no AI attribution.
 - **Next videos (plan):** Gallup teachers-and-AI (6 weeks a year), Pew parents underestimating teen AI use, an AI hands-on test (see `strategy/content-plan.md`).
 
@@ -24,6 +24,7 @@ _Last updated: 2026-11-30_
 - Plan: `strategy/content-plan.md`. The receipt-lottery video is now a pipeline pilot, not on-strategy content.
 
 ## Confirmed decisions
+- Pacing (owner, 2026-11-30): faster narration for every video. Kokoro speed 1.25 (was 1.08), 0.15 s between lines (was 0.3). #1 re-rendered as v8, #2 as v3.
 - Market: English-language, global audience.
 - Positioning (X): "Data proves what you didn't know" — every video is built on one surprising, sourced number or fact.
 - No face on camera. Voice cloning of the owner's voice is acceptable later (not set up yet).

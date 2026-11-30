@@ -17,7 +17,7 @@
 ## Steps
 1. Research: find one surprising fact; read the original source; quote it in `script.md`.
 2. Script: 8–10 lines, hook in line 1, a try-this action near the end, "Follow Roarpal" last.
-3. Voiceover: write `<prefix>-lines.json` (captions) and `<prefix>-texts.json` (spoken text), run `tools/make_vo.py`.
+3. Voiceover: write `<prefix>-lines.json` (captions) and `<prefix>-texts.json` (spoken text), run `tools/make_vo.py` with `--voice am_puck --speed 1.25` (fast pacing is the house style).
 4. Build: copy the latest composition in `video/src/roarpal/`, change CFG (layout per scene), Headline and Visual.
 5. Render: `tools/render.sh <composition-id> production/renders/<file>.mp4` (normalizes to -14 LUFS).
 6. Review with two models, synthesize, fix (max two rounds).

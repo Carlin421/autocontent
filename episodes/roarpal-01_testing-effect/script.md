@@ -2,7 +2,7 @@
 
 - Series: A (learning science). Audience: US teachers and parents. Tone: playful. Mascot: Roarpal dino.
 - Render: `production/renders/roarpal-01_testing-effect_v7_{puck,heart}.mp4` (39–40 s, 1080x1920, -14 LUFS). Composition: `video/src/roarpal/TestingEffect.tsx`.
-- Voice: Kokoro `am_michael`, speed 1.08 (placeholder until the owner picks a voice).
+- Voice: Kokoro `am_puck`, speed 1.25 since v8 (earlier: speed 1.08; `am_michael` was the first placeholder).
 
 ## Facts (verified against the original PDF)
 Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. *Psychological Science*, 17(3), 249–255. Experiment 2:
@@ -28,3 +28,5 @@ Source: Roediger & Karpicke (2006), "Test-Enhanced Learning", Psychological Scie
 - v5: switched to mascot model B (shared folder + our B poses); white outline on all mascot images (shared README guidance for dark backgrounds); no lip-sync until a B talking set exists.
 - v6: model-B talking base (`video/public/mascot/talk-base-b.png`, from the owner's front-view closed-smile image); the outro dino now lip-syncs and blinks.
 - v7: hook mascot = model-B peek over a desk edge.
+
+- v8: faster pacing (speed 1.25, 0.15 s gaps) and all mascot poses switched to model B (scientist, write, aha, grad, sit).
