@@ -6,20 +6,32 @@ import '@fontsource/fredoka/500.css';
 import '@fontsource/fredoka/600.css';
 import '@fontsource/fredoka/700.css';
 import {
-  AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, Easing, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
 import PUCK from './te-puck.json';
 import HEART from './te-heart.json';
 import MICHAEL from './te-michael.json';
+import ZH from './te-zh.json';
 
-export type Voice = 'puck' | 'heart' | 'michael';
-const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: number[]}[]> = {puck: PUCK, heart: HEART, michael: MICHAEL};
+export type Voice = 'puck' | 'heart' | 'michael' | 'zh';
+const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: number[]}[]> = {puck: PUCK, heart: HEART, michael: MICHAEL, zh: ZH};
+
+// Chinese version (Taiwan): same visuals, Chinese captions and on-screen text in jf open 粉圓 (Huninn, OFL).
+// Fredoka has no CJK glyphs, so Chinese characters fall back to Huninn while digits stay in Fredoka.
+// The composition sets LANG before its children render; t(en, zh) picks the string.
+let LANG: 'en' | 'zh' = 'en';
+const t = (en: string, zh: string) => (LANG === 'zh' ? zh : en);
+if (typeof document !== 'undefined') {
+  const handle = delayRender('Huninn font');
+  const face = new FontFace('Huninn', `url(${staticFile('fonts/huninn.ttf')})`);
+  face.load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
+}
 
 const C = {
   ink: '#1D1B3A', sub: '#3D3A5C', blue: '#2B5CFF', dblue: '#1F47CC', orange: '#FF7A1A', face: '#FF8101',
   yellow: '#FFD84D', lyellow: '#FFE9A8', lblue: '#E8EEFF', lorange: '#FFE9D6', bg: '#F1F5FF', white: '#FFFFFF', grey: '#B9BCCB',
 };
-const F = 'Fredoka, sans-serif';
+const F = 'Fredoka, Huninn, sans-serif';
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -84,7 +96,7 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: Cfg}> = (
         const start = (acc / total) * dur * FPS * 0.92;
         acc += weights[i];
         const o = interpolate(frame - start, [0, 6], [0, 1], {...clamp, easing: EASE_OUT});
-        return <span key={i} style={{display: 'inline-block', marginRight: '0.26em', opacity: 0.2 + 0.8 * o,
+        return <span key={i} style={{display: 'inline-block', marginRight: LANG === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
           transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{w}</span>;
       })}
     </div>
@@ -105,13 +117,19 @@ const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
     <div style={{position: 'absolute', top: 150, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
       <div style={{transform: `rotate(-2deg) scale(${squash})`, transformOrigin: 'top left', background: C.white, border: ink(7),
         borderRadius: 40, boxShadow: `0 14px 0 ${C.ink}`, padding: '30px 34px 40px'}}>
+        {LANG === 'zh' ? <>
+          <div style={{fontSize: 64, color: C.sub}}>同一篇文章</div>
+          <div style={{fontSize: 130, lineHeight: 1.2, display: 'flex', alignItems: 'center'}}>讀{pill('14次', C.blue, C.white, -3)}</div>
+          <div style={{fontSize: 130, lineHeight: 1.2, display: 'flex', alignItems: 'center'}}>輸給{pill('3次', C.orange, C.ink, 3)}</div>
+        </> : <>
         <div style={{fontSize: 60, color: C.sub}}>Reading it</div>
         <div style={{fontSize: 150, lineHeight: 1.15, display: 'flex', alignItems: 'center'}}>{pill('14×', C.blue, C.white, -3)}<span style={{marginLeft: 16}}>LOST</span></div>
         <div style={{fontSize: 60, color: C.sub, marginTop: 10, display: 'flex', alignItems: 'center'}}>to reading it
           <span style={{fontSize: 150, color: C.ink, lineHeight: 1.15}}>{pill('3×', C.orange, C.ink, 3)}</span></div>
+        </>}
       </div>
       <div style={{position: 'absolute', right: -20, bottom: -54, opacity: why, transform: `rotate(4deg) scale(${0.8 + 0.2 * why})`}}>
-        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 52, boxShadow: `0 7px 0 ${C.ink}`}}>Do you know why?</div>
+        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 52, boxShadow: `0 7px 0 ${C.ink}`}}>{t('Do you know why?', '你知道為什麼嗎？')}</div>
       </div>
     </div>
   );
@@ -259,10 +277,10 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     case 1: { // 180 students as dots
       return at(560, <Pop delay={lead - 6 + 2} style={card({padding: '36px 40px'})}>
         <div style={{display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 18}}>
-          <Chip bg={C.lblue} delay={lead - 6 + 4}>2006</Chip><Chip bg={C.lyellow} delay={lead - 6 + 10} rot={2}>Psychological Science</Chip></div>
+          <Chip bg={C.lblue} delay={lead - 6 + 4}>2006</Chip><Chip bg={C.lyellow} delay={lead - 6 + 10} rot={2}>{t('Psychological Science', '《心理科學》期刊')}</Chip></div>
         <div style={{display: 'flex', alignItems: 'baseline', gap: 18}}>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.blue, lineHeight: 1}}>180</div>
-          <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub}}>college students</div>
+          <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub}}>{t('college students', '位大學生')}</div>
         </div>
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(20, 1fr)', gap: 7, marginTop: 20, width: 700}}>
           {Array.from({length: 180}).map((_, k) => {
@@ -279,8 +297,8 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     }
     case 2: // Group A: full-width blue band
       return at(560, <Pop delay={lead - 6 + 2} style={card({padding: '34px 40px', background: C.lblue, width: 520})}>
-        <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.dblue}}>Group A</div>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, marginBottom: 20}}>reread, reread…</div>
+        <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.dblue}}>{t('Group A', 'A 組')}</div>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, marginBottom: 20}}>{t('reread, reread…', '重讀、重讀……')}</div>
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12}}>
           {Array.from({length: 14}).map((_, k) => <Pop key={k} delay={lead - 6 + 8 + k * 4}><Book color={C.blue} w={200} /></Pop>)}
         </div>
@@ -298,7 +316,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
             <div style={{display: 'flex', gap: 10}}>{Array.from({length: 3}).map((_, k) => <Pop key={k} delay={lead - 6 + 10 + k * 6}><Book color={C.orange} w={130} /></Pop>)}</div>
             <div style={{fontFamily: F, fontWeight: 700, fontSize: 50}}>×3</div>
           </div>
-          <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, margin: '18px 0'}}>then write down everything you remember</div>
+          <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, margin: '18px 0'}}>{t('then write down everything you remember', '然後把記得的全部寫下來')}</div>
           <svg width="760" height="150" viewBox="0 0 760 150">
             <rect x="4" y="4" width="752" height="142" rx="20" fill={C.white} stroke={C.ink} strokeWidth="5" />
             {[40, 75, 110].map((y, k) => {
@@ -311,19 +329,19 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       </>;
     case 4:
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Chip bg={C.lblue}>⏱ 5 minutes later</Chip>
+        <Chip bg={C.lblue}>{t('⏱ 5 minutes later', '⏱ 5 分鐘後')}</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
-          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'b/sit', h: 230, delay: lead - 6 + 32}} />
-          <Bar label="B · recalled" from={0} to={71} color={C.orange} start={lead - 6 + 12} />
+          <Bar label={t('A · reread', 'A · 重讀')} from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'b/sit', h: 230, delay: lead - 6 + 32}} />
+          <Bar label={t('B · recalled', 'B · 回想')} from={0} to={71} color={C.orange} start={lead - 6 + 12} />
         </div>
       </div>, 70, 70);
     case 5: {
       const swap = lead - 6 + 30;
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Chip bg={C.white}>📅 1 week later</Chip>
+        <Chip bg={C.white}>{t('📅 1 week later', '📅 一週後')}</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
-          <Bar label="A · reread" from={83} to={40} color={C.blue} start={swap} dim rider={{pose: 'b/pencil-drop', h: 210, delay: swap + 18}} />
-          <Bar label="B · recalled" from={71} to={61} color={C.orange} start={swap} win />
+          <Bar label={t('A · reread', 'A · 重讀')} from={83} to={40} color={C.blue} start={swap} dim rider={{pose: 'b/pencil-drop', h: 210, delay: swap + 18}} />
+          <Bar label={t('B · recalled', 'B · 回想')} from={71} to={61} color={C.orange} start={swap} win />
         </div>
       </div>, 70, 70);
     }
@@ -338,21 +356,23 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
           <g transform={`translate(${470 + out * 200} ${250 - out * 70}) scale(${0.5 + 0.5 * out}) rotate(${out * 25})`} opacity={out}>
             <path d="M0 -50l14 30 32 3-24 22 7 32-29-17-29 17 7-32-24-22 32-3z" fill={C.yellow} stroke={C.ink} strokeWidth="7" strokeLinejoin="round" />
           </g>
-          <text x="560" y="350" fontFamily="Fredoka" fontWeight="700" fontSize="64" fill={C.blue} opacity={out}>OUT!</text>
+          <text x={LANG === 'zh' ? 470 : 560} y="350" fontFamily={F} fontWeight="700" fontSize="64" fill={C.blue} opacity={out}>{t('OUT!', '拉出來！')}</text>
         </svg>
-        <Chip bg={C.blue} color={C.white} delay={lead + Math.max(40, len - 80)}>retrieval practice</Chip>
+        <Chip bg={C.blue} color={C.white} delay={lead + Math.max(40, len - 80)}>{t('retrieval practice', '提取練習')}</Chip>
       </div>);
     }
     case 7:
       return at(330, <div>
-        <Pop delay={lead - 6 + 4}><div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.ink, lineHeight: 1.05}}>Close the book.</div></Pop>
-        <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.blue, marginTop: 20, lineHeight: 1.05}}>Try to remember.</div></Pop>
+        <Pop delay={lead - 6 + 4}><div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.ink, lineHeight: 1.05}}>{t('Close the book.', '把書闔上。')}</div></Pop>
+        <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.blue, marginTop: 20, lineHeight: 1.05}}>{t('Try to remember.', '試著回想。')}</div></Pop>
       </div>);
     case 8:
       return at(520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
-        <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
-        <Chip bg={C.yellow}>your learning pal</Chip>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: C.lblue, marginTop: 14, textAlign: 'center'}}>Source: Roediger &amp; Karpicke (2006),<br />Psychological Science</div>
+        {LANG === 'zh'
+          ? <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1}}>吼<span style={{color: C.yellow}}>伴</span></div>
+          : <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>}
+        <Chip bg={C.yellow}>{t('your learning pal', '你的學習夥伴')}</Chip>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: C.lblue, marginTop: 14, textAlign: 'center'}}>{t('Source: Roediger & Karpicke (2006),', '資料來源：Roediger & Karpicke（2006），')}<br />{t('Psychological Science', '《心理科學》期刊')}</div>
       </Pop>);
     default:
       return null;
@@ -383,6 +403,7 @@ const sfx = (name: string, at: number, volume = 0.5) => (
 );
 
 export const TestingEffect: React.FC<{voice: Voice}> = ({voice}) => {
+  LANG = voice === 'zh' ? 'zh' : 'en';
   const SCENES = buildScenes(voice);
   const TE_DURATION = teDuration(voice);
   return (

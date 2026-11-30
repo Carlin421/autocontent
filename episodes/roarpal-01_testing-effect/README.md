@@ -16,3 +16,11 @@
 - `zh-recording-script.md`: Chinese recording lines.
 - `EXP-002_voice-puck-vs-heart.md`: voice A/B test.
 - `reviews/`: Sonnet and Fable reviews of v2 and the synthesis.
+
+## Chinese version (Taiwan)
+- Composition: `roarpal-testing-effect-zh` (same file, `voice: 'zh'`): Chinese captions and on-screen text in jf open 粉圓.
+- Captions: `video/src/roarpal/te-zh-lines.json` (spaces split the word-by-word reveal; they are not shown).
+- **Current audio is a placeholder** (Kokoro `zm_yunxi`, mainland accent) so timing and mouth movement can be checked: `production/renders/roarpal-01_testing-effect_zh_placeholder-voice.mp4`. Do not post it.
+- When the owner's recording arrives:
+  `python tools/split_recording.py <recording> --lines video/src/roarpal/te-zh-lines.json --out-audio video/public/vo/zh --out-json video/src/roarpal/te-zh.json`
+  then `tools/render.sh roarpal-testing-effect-zh production/renders/roarpal-01_testing-effect_zh_v1.mp4`.

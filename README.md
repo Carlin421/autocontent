@@ -16,7 +16,7 @@ Every video is built from one verified, sourced fact. Scripts, voiceover text, p
 | `production/assets/` | Brand images (avatar, banner, covers, carousel) and mascot source images. |
 | `production/renders/` | Finished videos. |
 | `video/` | Remotion (React) project that renders the videos. One composition per episode in `video/src/roarpal/`. |
-| `tools/` | Voiceover (`make_vo.py`), render + loudness (`render.sh`), sound effects, name checks. |
+| `tools/` | Voiceover (`make_vo.py`), owner recordings → per-line audio (`split_recording.py`), render + loudness (`render.sh`), sound effects, name checks. |
 | `knowledge/` | Motion design standards used in reviews. |
 | `project-state.md` | Running log of decisions, status and open questions. |
 
@@ -25,7 +25,8 @@ Every video is built from one verified, sourced fact. Scripts, voiceover text, p
 | # | Topic | Status |
 |---|---|---|
 | 01 | [Reading it 14× lost to reading it 3×](episodes/roarpal-01_testing-effect/) (retrieval practice) | final |
-| 02 | [Teachers using AI weekly get ~6 weeks a year back](episodes/roarpal-02_ai-six-weeks/) (Gallup 2025) | in review |
+| 02 | [Teachers using AI weekly get ~6 weeks a year back](episodes/roarpal-02_ai-six-weeks/) (Gallup 2025) | reviewed, ready for owner check |
+| 03 | [Parents think ~half of teens use AI chatbots; teens say 64%](episodes/roarpal-03_teens-ai-gap/) (Pew 2026) | v1, review next |
 
 Upcoming topics: `strategy/video-calendar.md`.
 

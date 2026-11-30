@@ -4,6 +4,7 @@ import {ReceiptLottery, DURATION} from './ReceiptLottery';
 import {TONES} from './scripts';
 import {TestingEffect, teDuration} from './roarpal/TestingEffect';
 import {AiSixWeeks, aiDuration} from './roarpal/AiSixWeeks';
+import {TeensAiGap, tgDuration} from './roarpal/TeensAiGap';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -19,11 +20,13 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{tone: t}}
       />
     ))}
-    {(['puck', 'heart', 'michael'] as const).map((v) => (
+    {(['puck', 'heart', 'michael', 'zh'] as const).map((v) => (
       <Composition key={v} id={`roarpal-testing-effect-${v}`} component={TestingEffect} durationInFrames={teDuration(v)}
         fps={30} width={1080} height={1920} defaultProps={{voice: v}} />
     ))}
     <Composition id="roarpal-ai-six-weeks-puck" component={AiSixWeeks} durationInFrames={aiDuration('puck')}
+      fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
+    <Composition id="roarpal-teens-ai-gap-puck" component={TeensAiGap} durationInFrames={tgDuration('puck')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
   </>
 );

@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--model-dir', required=True)
 ap.add_argument('--voice', required=True)
 ap.add_argument('--speed', type=float, default=1.0)
+ap.add_argument('--lang', default='en-us', help="en-us, or cmn for a Mandarin placeholder track")
 ap.add_argument('--lines', required=True)
 ap.add_argument('--texts', required=True)
 ap.add_argument('--out-audio', required=True)
@@ -29,7 +30,7 @@ texts = json.load(open(a.texts))
 os.makedirs(a.out_audio, exist_ok=True)
 out = []
 for l in lines:
-    samples, sr = k.create(texts[l['id']], voice=a.voice, speed=a.speed, lang='en-us')
+    samples, sr = k.create(texts[l['id']], voice=a.voice, speed=a.speed, lang=a.lang)
     path = os.path.join(a.out_audio, f"{l['id']}.wav")
     sf.write(path, samples, sr)
     hop = sr // 30
