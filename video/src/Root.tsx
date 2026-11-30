@@ -5,6 +5,8 @@ import {TONES} from './scripts';
 import {TestingEffect, teDuration} from './roarpal/TestingEffect';
 import {AiSixWeeks, aiDuration} from './roarpal/AiSixWeeks';
 import {TeensAiGap, tgDuration} from './roarpal/TeensAiGap';
+import {EpisodeVideo, episodeDuration} from './roarpal/Engine';
+import {engineTest} from './roarpal/eps/_engine-test';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -32,5 +34,7 @@ export const RemotionRoot: React.FC = () => (
       fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
     <Composition id="roarpal-teens-ai-gap-zh" component={TeensAiGap} durationInFrames={tgDuration('zh')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
+    <Composition id="engine-test" component={EpisodeVideo} durationInFrames={episodeDuration(engineTest, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: engineTest, lang: 'en' as const}} />
   </>
 );
