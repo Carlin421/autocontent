@@ -19,6 +19,7 @@ The reviewer must not be the agent that produced the video. The reviewer gets th
 9. Audience fit: does it make sense to a non-Taiwanese English speaker?
 10. Factual accuracy: is every claim supported by the cited sources? Flag overstatements.
 11. Brand alignment: does it fit the channel brief?
+12. Motion craft: judged against `knowledge/motion/video-motion-standards.md` (lead per scene, easing, no `scale(0)`, restrained springs, non-uniform stagger, accents synced to impact, clean scene changes).
 
 ## Output
 - A score table.

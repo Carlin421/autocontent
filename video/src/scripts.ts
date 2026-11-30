@@ -38,9 +38,9 @@ export const TONES: ToneScript[] = [
   {
     id: 'playful',
     label: 'C · Playful',
-    hook: 'In Taiwan, one receipt can be worth *US$300,000.*|Do you know *why?*',
-    ticket: 'Every receipt is a *lottery* *ticket.* New draw every *two* *months.*',
-    prize: 'Jackpot',
+    hook: 'In Taiwan, one receipt = *US$300,000.*|Do you know *why?*',
+    ticket: 'Almost every store receipt is a *lottery* *ticket.*',
+    prize: 'Top prize',
     riceBall: 'Someone hit it with… a *rice* *ball.*',
     twist: 'Plot twist: it’s a *tax* *tool.* Since *1951.*',
     mechanism: 'Here’s how it *works:*',

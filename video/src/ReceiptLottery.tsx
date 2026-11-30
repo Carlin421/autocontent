@@ -18,14 +18,21 @@ const EMOJI = '"Noto Color Emoji", sans-serif';
 
 // Scene timing in frames (30fps)
 const S = {
-  hook: [0, 90], ticket: [90, 195], prize: [195, 315], rice: [315, 450],
-  twist: [450, 510], mech: [510, 615], outro: [615, 720],
+  hook: [0, 90], ticket: [90, 165], prize: [165, 285], rice: [285, 420],
+  twist: [420, 480], mech: [480, 555], outro: [555, 660],
 } as const;
-export const DURATION = 720;
+export const DURATION = 660;
 
-const STAMP_AT = S.ticket[0] + 40;
-const PRIZE_LAND = S.prize[0] + 70;
-const BAR_SHOOT = S.rice[0] + 75;
+// Easing (video-motion-standards.md §3)
+const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
+const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
+
+// Accents land on the lead's impact frame (§7)
+const STAMP_START = 40; // relative to ticket scene
+const STAMP_AT = S.ticket[0] + STAMP_START + 6; // stamp spring settles ~6 frames after it starts
+const PRIZE_SETTLE = 75; // last slot digit settles (relative to prize scene)
+const PRIZE_LAND = S.prize[0] + PRIZE_SETTLE;
+const BAR_SHOOT = S.rice[0] + 80; // WON bar reaches full width
 const IMPACTS = [STAMP_AT, PRIZE_LAND, BAR_SHOOT];
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -41,17 +48,24 @@ const Words: React.FC<{text: string; delay: number; size: number; color: string}
   const frame = useCurrentFrame();
   return (
     <div style={{fontFamily: HEAD, fontSize: size, lineHeight: 1.08, color, textTransform: 'uppercase'}}>
-      {text.split(' ').map((raw, i) => {
-        const hl = raw.startsWith('*');
-        const w = raw.replace(/\*/g, '');
-        const o = interpolate(frame - delay - i * 3, [0, 6], [0, 1], clamp);
-        const pop = hl ? spring({frame: frame - delay - i * 3, fps: 30, config: {damping: 9}}) : o;
-        return (
-          <span key={i} style={{display: 'inline-block', marginRight: '0.25em', opacity: o,
-            transform: `translateY(${(1 - o) * 24}px) scale(${hl ? 0.7 + 0.3 * pop : 1})`,
-            color: hl ? C.accent : undefined}}>{w}</span>
-        );
-      })}
+      {(() => {
+        // Non-uniform stagger (§6): filler words flow 2 frames apart; a highlighted word waits one extra beat.
+        let t = delay;
+        return text.split(' ').map((raw, i) => {
+          const hl = raw.startsWith('*');
+          const w = raw.replace(/\*/g, '');
+          if (hl && i > 0 && !text.split(' ')[i - 1].startsWith('*')) t += 5;
+          const start = t;
+          t += hl ? 3 : 2;
+          const o = interpolate(frame - start, [0, 9], [0, 1], {...clamp, easing: EASE_OUT});
+          const pop = hl ? spring({frame: frame - start, fps: 30, config: {damping: 14, mass: 0.6}}) : 1;
+          return (
+            <span key={i} style={{display: 'inline-block', marginRight: '0.25em', opacity: o,
+              transform: `translateY(${(1 - o) * 20}px) scale(${hl ? 0.9 + 0.1 * pop : 1})`,
+              color: hl ? C.accent : undefined}}>{w}</span>
+          );
+        });
+      })()}
     </div>
   );
 };
@@ -131,9 +145,9 @@ const PaperBits: React.FC<{count: number; seed: string; mode: 'rain' | 'burst'; 
 
 const Receipt: React.FC<{stamp?: boolean; top?: number}> = ({stamp, top = 700}) => {
   const frame = useCurrentFrame();
-  const p = useIn(4);
+  const p = useIn(0);
   const scan = stamp ? interpolate(frame, [8, 30], [0, 100], clamp) : 0;
-  const stampP = stamp ? spring({frame: frame - 40, fps: 30, config: {damping: 11}}) : 0;
+  const stampP = stamp ? spring({frame: frame - STAMP_START, fps: 30, config: {damping: 13}}) : 0;
   return (
     <div style={{position: 'absolute', left: 190, width: 700, top: top + (1 - p) * 1000,
       transform: `rotate(${-4 + p * 2}deg) scale(1.08)`, background: C.paper, color: C.ink, fontFamily: BODY,
@@ -160,7 +174,7 @@ const Receipt: React.FC<{stamp?: boolean; top?: number}> = ({stamp, top = 700}) 
 const Chip: React.FC<{text: string; delay: number; top: number}> = ({text, delay, top}) => {
   const p = useIn(delay, 10);
   return <div style={{position: 'absolute', top, left: 0, width: 960, textAlign: 'center'}}>
-    <span style={{display: 'inline-block', transform: `scale(${p})`, background: C.panel, border: `3px solid ${C.accent}`,
+    <span style={{display: 'inline-block', opacity: p, background: C.panel, border: `3px solid ${C.accent}`,
       color: C.white, fontFamily: BODY, fontWeight: 700, fontSize: 44, padding: '14px 30px', borderRadius: 999}}>{text}</span>
   </div>;
 };
@@ -178,10 +192,12 @@ const SlotNumber: React.FC = () => {
         const target = Number(ch);
         const land = 30 + digitIndex++ * 5;
         const spins = 3;
-        const pos = interpolate(frame, [8, land + 10], [0, spins * 10 + target], {...clamp, easing: Easing.out(Easing.cubic)});
+        const roll = (f: number) => interpolate(f, [8, land + 10], [0, spins * 10 + target], {...clamp, easing: EASE_OUT});
+        const pos = roll(frame);
+        const blur = Math.min(10, Math.abs(roll(frame + 1) - pos) * 6); // reads as a spin, not as glitchy digits
         return (
           <span key={i} style={{display: 'inline-block', width: '0.5em', textAlign: 'center', height: H, overflow: 'hidden'}}>
-            <span style={{display: 'block', transform: `translateY(${-pos * H}px)`}}>
+            <span style={{display: 'block', transform: `translateY(${-pos * H}px)`, filter: `blur(${blur}px)`}}>
               {Array.from({length: (spins + 1) * 10}).map((_, k) => <div key={k} style={{height: H}}>{k % 10}</div>)}
             </span>
           </span>
@@ -202,7 +218,7 @@ const Confetti: React.FC<{at: number; count?: number}> = ({at, count = 80}) => {
       const ang = r('a') * Math.PI * 2;
       const v = 10 + r('v') * 26;
       const x = 540 + Math.cos(ang) * v * t;
-      const y = 820 + Math.sin(ang) * v * t + 0.9 * t * t;
+      const y = 880 + Math.sin(ang) * v * t + 0.9 * t * t;
       return <div key={i} style={{position: 'absolute', left: x, top: y, width: 18, height: 30, background: colors[i % colors.length],
         transform: `rotate(${t * (r('s') - 0.5) * 40}deg)`, opacity: interpolate(t, [0, 45], [1, 0], clamp)}} />;
     })}
@@ -210,13 +226,13 @@ const Confetti: React.FC<{at: number; count?: number}> = ({at, count = 80}) => {
 };
 
 const Prize: React.FC = () => {
-  const usd = useIn(72, 10);
+  const usd = useIn(PRIZE_SETTLE + 3, 14);
   return (
     <>
-      <div style={{position: 'absolute', top: 720, width: '100%'}}><SlotNumber /></div>
-      <div style={{position: 'absolute', top: 930, width: '100%', textAlign: 'center', fontFamily: BODY, fontWeight: 700,
-        fontSize: 76, color: C.white, transform: `scale(${usd})`}}>{FACTS.prizeUsd}</div>
-      <Confetti at={70} />
+      <div style={{position: 'absolute', top: 800, width: '100%'}}><SlotNumber /></div>
+      <div style={{position: 'absolute', top: 1000, width: '100%', textAlign: 'center', fontFamily: BODY, fontWeight: 700,
+        fontSize: 76, color: C.white, opacity: usd, transform: `scale(${0.92 + 0.08 * usd})`}}>{FACTS.prizeUsd}</div>
+      <Confetti at={PRIZE_SETTLE} />
     </>
   );
 };
@@ -228,8 +244,8 @@ const RiceBall: React.FC = () => {
   const riceTop = interpolate(frame, [55, 70], [640, 470], clamp);
   const bars = interpolate(frame, [60, 68], [0, 1], clamp);
   const priceOut = interpolate(frame, [48, 56], [1, 0], clamp);
-  const won = interpolate(frame, [70, 82], [0, 1], {...clamp, easing: Easing.out(Easing.exp)});
-  const mult = useIn(88, 9);
+  const won = interpolate(frame, [68, 80], [0, 1], {...clamp, easing: EASE_OUT});
+  const mult = useIn(88, 14);
   return (
     <>
       <div style={{position: 'absolute', top: riceTop - (1 - drop) * 700, width: '100%', textAlign: 'center', transform: `scale(${shrink})`}}>
@@ -250,7 +266,7 @@ const RiceBall: React.FC = () => {
         <div style={{fontSize: 48}}>NT$10,000,000</div>
       </div>
       <div style={{position: 'absolute', top: 1310, left: 70, right: 180, textAlign: 'center', fontFamily: HEAD, fontSize: 92, lineHeight: 1.05,
-        color: C.green, transform: `scale(${mult})`}}>{FACTS.multiple.toUpperCase()}</div>
+        color: C.green, opacity: mult, transform: `scale(${0.92 + 0.08 * mult})`}}>{FACTS.multiple.toUpperCase()}</div>
     </>
   );
 };
@@ -264,6 +280,13 @@ const Glitch: React.FC<{children: React.ReactNode}> = ({children}) => {
     {g !== 0 && <AbsoluteFill style={{transform: `translateX(${g}px)`, opacity: 0.5, filter: 'hue-rotate(120deg)'}}>{children}</AbsoluteFill>}
     <AbsoluteFill style={{transform: `translateX(${-g / 2}px)`}}>{children}</AbsoluteFill>
   </AbsoluteFill>;
+};
+
+const Year: React.FC = () => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [12, 24], [0, 1], {...clamp, easing: EASE_OUT});
+  return <div style={{position: 'absolute', top: 960, left: 70, right: 180, textAlign: 'center', fontFamily: HEAD,
+    fontSize: 300, color: C.accent, opacity: 0.18 * o}}>1951</div>;
 };
 
 const FLOW = [
@@ -282,11 +305,11 @@ const Flow: React.FC = () => {
       <div style={{position: 'absolute', left: 145, top: FLOW_TOP + BOX / 2, width: 6, height: 3 * (BOX + GAP), background: '#2c313b'}} />
       <div style={{position: 'absolute', left: 145, top: FLOW_TOP + BOX / 2, width: 6, height: dotPos * (BOX + GAP), background: C.accent}} />
       {FLOW.map((f, i) => {
-        const appear = spring({frame: frame - i * 3, fps: 30, config: {damping: 200}});
+        const appear = interpolate(frame, [0, 8], [0, 1], {...clamp, easing: EASE_OUT});
         const lit = frame >= 8 + i * STEP;
         return (
           <div key={f.text} style={{position: 'absolute', left: 90, right: 180, top: FLOW_TOP + i * (BOX + GAP), height: BOX,
-            opacity: appear, transform: `translateX(${(1 - appear) * -80}px) scale(${lit ? 1.03 : 1})`,
+            opacity: appear, transform: `translateY(${(1 - appear) * 16}px) scale(${lit ? 1.03 : 1})`,
             display: 'flex', alignItems: 'center', gap: 34, background: i === 3 && lit ? C.accent : C.panel,
             border: `4px solid ${lit ? C.accent : '#2c313b'}`, borderRadius: 26, padding: '0 34px',
             color: i === 3 && lit ? C.ink : C.white, fontFamily: BODY, fontWeight: 700, fontSize: 50}}>
@@ -301,11 +324,11 @@ const Flow: React.FC = () => {
 };
 
 const Outro: React.FC<{text: string}> = ({text}) => {
-  const w = useIn(0, 9);
+  const w = useIn(0, 14);
   return <>
     <Caption text={text} size={104} top={330} />
     <PaperBits count={14} seed="out" mode="burst" originY={1080} />
-    <div style={{position: 'absolute', top: 980, left: 0, width: 960, width: '100%', textAlign: 'center', fontFamily: EMOJI, fontSize: 200, transform: `scale(${w})`}}>👛</div>
+    <div style={{position: 'absolute', top: 980, left: 0, width: 960, textAlign: 'center', fontFamily: EMOJI, fontSize: 200, opacity: w, transform: `scale(${0.92 + 0.08 * w})`}}>👛</div>
     <div style={{position: 'absolute', top: 1360, left: 70, right: 180, fontFamily: BODY, fontSize: 34, color: C.muted, textAlign: 'center'}}>{FACTS.sources} ↓</div>
   </>;
 };
@@ -326,26 +349,33 @@ const Sound: React.FC = () => {
     {sfx('whoosh', 2)}{sfx('pop', 42)}
     {sfx('whoosh', S.ticket[0])}{sfx('thud', STAMP_AT, 0.9)}
     <Sequence from={PRIZE_LAND - 45} durationInFrames={50}><Audio src={staticFile('sfx/riser.wav')} volume={0.5} /></Sequence>{sfx('whoosh', S.prize[0])}{ticks}{sfx('ding', PRIZE_LAND, 0.7)}
-    {sfx('pop', S.rice[0] + 8)}{sfx('whoosh', BAR_SHOOT - 6)}{sfx('ding', S.rice[0] + 88, 0.5)}
+    {sfx('pop', S.rice[0] + 8)}{sfx('whoosh', S.rice[0] + 66)}{sfx('ding', S.rice[0] + 88, 0.5)}
     {sfx('whoosh', S.twist[0], 0.8)}
     {FLOW.map((_, i) => sfx('pop', S.mech[0] + 8 + i * STEP, 0.5))}
     {sfx('whoosh', S.outro[0])}{sfx('pop', S.outro[0] + 8)}
   </>;
 };
 
+// Exits are simpler than entrances (§9): everything leaves together in 6 frames, with a light blur to mask the cut (§10).
+const SceneExit: React.FC<{len: number; children: React.ReactNode}> = ({len, children}) => {
+  const frame = useCurrentFrame();
+  const x = interpolate(frame, [len - 6, len], [0, 1], {...clamp, easing: EASE_IN_OUT});
+  return <AbsoluteFill style={{opacity: 1 - x, filter: x > 0 ? `blur(${x * 8}px)` : undefined, transform: `scale(${1 - 0.02 * x})`}}>{children}</AbsoluteFill>;
+};
+
 export const ReceiptLottery: React.FC<{tone: ToneScript}> = ({tone}) => {
   const seq = (k: keyof typeof S, node: React.ReactNode) => (
-    <Sequence from={S[k][0]} durationInFrames={S[k][1] - S[k][0]}>{node}</Sequence>
+    <Sequence from={S[k][0]} durationInFrames={S[k][1] - S[k][0]}><SceneExit len={S[k][1] - S[k][0]}>{node}</SceneExit></Sequence>
   );
   return (
     <AbsoluteFill style={{background: C.bg}}>
       <Background />
       <Camera>
-        {seq('hook', <><PaperBits count={9} seed="rain" mode="rain" /><Caption text={tone.hook} size={tone.hook.includes('|') ? 86 : 104} top={180} /><Receipt top={tone.hook.includes('|') ? 960 : 700} /></>)}
-        {seq('ticket', <><Caption text={tone.ticket} size={84} /><Receipt stamp /><Chip text="🗓  Draw every 2 months" delay={60} top={1400} /></>)}
+        {seq('hook', <><Caption text={tone.hook} size={tone.hook.includes('|') ? 86 : 104} top={180} /><Receipt top={tone.hook.includes('|') ? 960 : 700} /></>)}
+        {seq('ticket', <><Caption text={tone.ticket} size={84} /><Receipt stamp /><Chip text="🗓  Draw every 2 months" delay={50} top={1400} /></>)}
         {seq('prize', <><Caption text={tone.prize} size={110} color={C.muted} /><Prize /></>)}
         {seq('rice', <><Caption text={tone.riceBall} size={96} /><RiceBall /></>)}
-        {seq('twist', <Glitch><Caption text={tone.twist} size={124} top={640} /></Glitch>)}
+        {seq('twist', <Glitch><Caption text={tone.twist} size={124} top={420} /><Year /></Glitch>)}
         {seq('mech', <><Caption text={tone.mechanism} size={84} top={220} /><Flow /></>)}
         {seq('outro', <Outro text={tone.outro} />)}
       </Camera>

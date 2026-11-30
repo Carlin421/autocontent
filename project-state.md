@@ -27,8 +27,16 @@ _Last updated: 2026-11-30_
 - Playful v3 (`production/renders/receipt-lottery_playful_v3.mp4`): question hook, placeholder SFX and beat, richer motion, revised after one independent review.
   Notes and a draft description: `production/scripts/receipt-lottery.md`.
 - Review workflow: `reviews/RUBRIC.md` plus one review file per video in `reviews/`. Limit: two revision rounds.
+  The owner chose Claude-only review (no Codex / OpenAI key). Current setup: two independent reviewers on different
+  Claude models (Sonnet and Fable), then a synthesis that separates consensus, single-reviewer points, and disagreements.
+- Motion standards: `knowledge/motion/video-motion-standards.md`, adapted from Emil Kowalski's skills
+  (vendored, MIT, `tools/vendor/emil-skills/`). Rubric dimension 12 = motion craft.
+- Playful v4 (`production/renders/receipt-lottery_playful_v4.mp4`, 22 s, -14.6 LUFS): review synthesis plus motion pass.
+- Render with `tools/render.sh <composition> <out.mp4>` (Remotion render plus loudness normalisation).
 
 ## Open questions for the owner
+- Ending: keep the "you're not in Taiwan" joke, or end on a loop or a question (reviewers disagree).
+- Voiceover: needs a TTS provider (for example ElevenLabs) plus network access, or the owner's own recording.
 - Visual style feedback.
 - Channel and account setup (YouTube channel, Instagram professional account).
 - Monthly tool budget (suggested cap: US$50; ElevenLabs about US$22/month for voice cloning).
