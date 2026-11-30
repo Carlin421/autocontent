@@ -122,3 +122,13 @@ Taken (.com and/or YouTube): Quizosaur, Brainosaur, Learnosaurus, Doodlesaur, Sc
 | Pipsaur, Bopsaur, Inkysaur | — | backups |
 
 - Caveat: the "-saur" ending echoes Pokémon's Bulbasaur line, though it is a generic Greek root ("lizard"). Pipsaur and Bopsaur sound the most Pokémon-like.
+
+## Round 5: short coined names, no pen link (owner: it doesn't need to relate to "pen")
+- Of 43 bouncy 4–7 letter coinages (Blooket/Gimkit style), only **Rawrbo**, **Rawrbi** and **Rawrbit** are fully free (.com, play/get .com, .app, YouTube). No same-name product found for Rawrbo.
+- .com taken but other channels free: Gloobo, Dinobo (play/get/.app/YouTube); Jumbi, Bonkly.
+- Avoid: **Jumbi** ("jumbie" is a malevolent spirit in Caribbean folklore), **Bonkly** ("bonk" is UK/AU slang for sex), **Gimbo** (too close to Gimkit), **Rawrbi** (could be heard as "rabbi"), **Rawrbit** (sounds like "rabbit").
+- **Recommendation: Rawrbo** ("ROAR-bo"), usable as both the brand and the mascot's name, like Duolingo and Duo.
+
+## Mascot production checks (2026-11-30)
+- Turnaround sheet: `production/assets/mascot/refs/trex-turnaround.webp`. The head icon stays readable at 128 / 64 / 32 / 16 px (`trex-icon-size-test.png`).
+- Auto-trace to SVG (imagetracerjs): shapes and colours hold, but there are speckles, seams, jagged edges and a colour shift in the mouth, and the result is one flat layer (`trex-autotrace-test.png`). Fine for prototype motion (bounce, sway) only. **The production mascot needs a layered vector from an illustrator** (eyes, mouth, arms and tail on separate layers) for blinks, lip shapes and gestures.
