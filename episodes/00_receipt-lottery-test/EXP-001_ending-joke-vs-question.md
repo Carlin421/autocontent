@@ -8,4 +8,4 @@
 - **Target metrics:** comments per 1,000 views (primary); completion rate and shares (guardrails).
 - **How to run:** Instagram Trial Reels (shown to non-followers only), or the same slot on two consecutive days on YouTube Shorts. One pair is a single data point; repeat the ending test on later videos before drawing a conclusion.
 - **Results / interpretation / limitations / next:** pending publication.
-- **Origin:** reviewer disagreement in `reviews/2026-11-30_receipt-lottery_playful_v3_synthesis.md`; the owner asked to try the question ending.
+- **Origin:** reviewer disagreement in `reviews/playful_v3_synthesis.md`; the owner asked to try the question ending.

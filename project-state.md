@@ -4,12 +4,14 @@ _Last updated: 2026-11-30_
 
 ## Growth stance (owner, 2026-11-30)
 - Early goal: **maximum exposure and traffic**. Post often, on every short-video platform, and test fast.
-- **Chinese version** (Taiwan): separate account; the owner records the Chinese narration; captions in the jf open 粉圓 font (`video/public/fonts/huninn.ttf`, OFL). Recording script for #1: `production/scripts/zh/roarpal-01_zh_錄音稿.md`.
+- **Chinese version** (Taiwan): separate account; the owner records the Chinese narration; captions in the jf open 粉圓 font (`video/public/fonts/huninn.ttf`, OFL). Recording script for #1: `episodes/roarpal-01_testing-effect/zh-recording-script.md`.
 
 ## Status (2026-11-30)
-- **Video #1 final:** `production/renders/roarpal-01_testing-effect_v7_puck.mp4` (Puck voice, mascot model B). Title, description and sources: `production/scripts/roarpal-01_testing-effect.md`. Heart version is the EXP-002 variant.
+- **Video #1 final:** `production/renders/roarpal-01_testing-effect_v7_puck.mp4` (Puck voice, mascot model B). Title, description and sources: `episodes/roarpal-01_testing-effect/script.md`. Heart version is the EXP-002 variant.
 - **Owner to do before publishing:** USPTO + TIPO trademark checks for Roarpal / 吼伴; buy roarpal.com; reserve @roarpal on YouTube, Instagram, TikTok and Threads; publish video #1; post the Heart version as a Trial Reel.
-- **Owner to do (mascot):** generate the model-B talking set, a reading pose and a peeking pose (`production/assets/mascot/PROMPTS.md`).
+- **Owner to do (mascot):** generate the model-B talking set, a reading pose and a peeking pose (`prompts/mascot-image-prompts.md`).
+- **Video #2 v1:** `production/renders/roarpal-02_ai-six-weeks_v1_puck.mp4`, in review. Folder: `episodes/roarpal-02_ai-six-weeks/`.
+- **Repo layout (owner, 2026-11-30):** shared with the team at `zanny1026/reelscontent`. Every video has its own folder in `episodes/` with script, voiceover text, post copy, Chinese recording script and reviews; reusable prompts are in `prompts/`. Commits are authored by the owner with no AI attribution.
 - **Next videos (plan):** Gallup teachers-and-AI (6 weeks a year), Pew parents underestimating teen AI use, an AI hands-on test (see `strategy/content-plan.md`).
 
 ## Brand (2026-11-30)
@@ -37,21 +39,21 @@ _Last updated: 2026-11-30_
 ## Owner feedback (2026-11-30)
 - Prefers tone C (playful); wants question hooks such as "Do you know why?".
 - Likes the current visual style (dark background, yellow accents, bold condensed type); wants more signature animation.
-- Wants an AI review step: done with an independent subagent and `reviews/RUBRIC.md`.
+- Wants an AI review step: done with an independent subagent and `prompts/review-rubric.md`.
 
 ## Progress
 - Remotion pipeline works in the cloud container (`video/`).
 - Tone samples rendered: `production/renders/receipt-lottery_{neutral,bold,playful}.mp4` plus `tone-comparison.mp4`.
   Same facts, visuals, and timing; only the copy differs.
 - Playful v3 (`production/renders/receipt-lottery_playful_v3.mp4`): question hook, placeholder SFX and beat, richer motion, revised after one independent review.
-  Notes and a draft description: `production/scripts/receipt-lottery.md`.
-- Review workflow: `reviews/RUBRIC.md` plus one review file per video in `reviews/`. Limit: two revision rounds.
-  The owner chose Claude-only review (no Codex / OpenAI key). Current setup: two independent reviewers on different
-  Claude models (Sonnet and Fable), then a synthesis that separates consensus, single-reviewer points, and disagreements.
+  Notes and a draft description: `episodes/00_receipt-lottery-test/script.md`.
+- Review workflow: `prompts/review-rubric.md` plus one reviews/ folder per episode in `episodes/`. Limit: two revision rounds.
+  The owner chose a single-provider review (no Codex / OpenAI key). Current setup: two independent reviewers on different
+  AI models (Sonnet and Fable), then a synthesis that separates consensus, single-reviewer points, and disagreements.
 - Motion standards: `knowledge/motion/video-motion-standards.md`, adapted from Emil Kowalski's skills
   (vendored, MIT, `tools/vendor/emil-skills/`). Rubric dimension 12 = motion craft.
 - Playful v4 (`production/renders/receipt-lottery_playful_v4.mp4`, 22 s, -14.6 LUFS): review synthesis plus motion pass.
-- Question-ending variant rendered for an A/B test: `experiments/EXP-001_ending-joke-vs-question.md`.
+- Question-ending variant rendered for an A/B test: `episodes/00_receipt-lottery-test/EXP-001_ending-joke-vs-question.md`.
 - Render with `tools/render.sh <composition> <out.mp4>` (Remotion render plus loudness normalisation).
 
 ## Open questions for the owner

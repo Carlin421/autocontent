@@ -3,8 +3,11 @@
 The reviewer must not be the agent that produced the video. The reviewer gets the rendered file, the facts and sources, and the channel brief, but not the producer's reasoning.
 
 ## Channel brief
-- English-language, global audience. Faceless short-form (YouTube Shorts and Instagram Reels).
-- Positioning: "Data proves what you didn't know." Every video is built on one surprising, sourced fact.
+- Roarpal / 吼伴 ("your learning pal"): an orange baby dinosaur mascot explains learning science and AI-in-school research.
+- English version for the US (teachers first, parents second). A Taiwan Chinese version uses the same visuals with the owner's own narration.
+- Faceless short-form (YouTube Shorts and Instagram Reels), 30–45 seconds, 1080×1920.
+- Every video is built on one surprising, sourced fact, with an action the viewer can try. No hype, no invented numbers.
+- Soft sell: no product promotion inside the videos.
 - Avoid or stay neutral on politics, medical advice, and investment advice.
 
 ## Score each dimension 1–5 and give concrete evidence (timestamp + what is on screen)
@@ -16,7 +19,7 @@ The reviewer must not be the agent that produced the video. The reviewer gets th
 6. Visual quality: legibility, safe zones (YouTube/IG UI covers roughly the bottom 20% and the right 15%), motion, polish.
 7. Audio: does the sound support the pacing?
 8. Emotional impact: surprise, delight, or share-worthiness.
-9. Audience fit: does it make sense to a non-Taiwanese English speaker?
+9. Audience fit: does it make sense to a US teacher or parent?
 10. Factual accuracy: is every claim supported by the cited sources? Flag overstatements.
 11. Brand alignment: does it fit the channel brief?
 12. Motion craft: judged against `knowledge/motion/video-motion-standards.md` (lead per scene, easing, no `scale(0)`, restrained springs, non-uniform stagger, accents synced to impact, clean scene changes).

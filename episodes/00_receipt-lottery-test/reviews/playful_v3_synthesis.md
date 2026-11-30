@@ -1,6 +1,6 @@
 # Review synthesis: receipt-lottery_playful_v3
 
-Reviewers: Claude Sonnet (`..._v3_sonnet.md`) and Claude Fable (`..._v3_fable.md`), run independently with the same rubric and no access to each other's work.
+Reviewers: Sonnet (`..._v3_sonnet.md`) and Fable (`..._v3_fable.md`), run independently with the same rubric and no access to each other's work.
 Synthesis written by the producer agent. Disagreements are passed to the owner rather than decided here.
 
 ## Both reviewers agree (high confidence)

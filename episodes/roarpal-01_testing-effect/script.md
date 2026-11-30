@@ -22,8 +22,8 @@ In a 2006 study, college students who read a passage once (about 3 times) and th
 Source: Roediger & Karpicke (2006), "Test-Enhanced Learning", Psychological Science 17(3), 249–255. https://doi.org/10.1111/j.1467-9280.2006.01693.x
 
 ## Versions
-- v2: first full cut (varied layouts, talking mascot, hook headline). Reviewed by Sonnet + Fable: `reviews/2026-11-30_roarpal-01_v2_*.md`.
-- v3: fixes from `reviews/2026-11-30_roarpal-01_v2_synthesis.md` (new ending line, bigger labels and source, students split into groups, livelier mouth, earlier scene entrances, -1.5 dBTP limit). Open: canonical mascot model, voice choice.
+- v2: first full cut (varied layouts, talking mascot, hook headline). Reviewed by Sonnet + Fable: `reviews/v2_*.md`.
+- v3: fixes from `reviews/v2_synthesis.md` (new ending line, bigger labels and source, students split into groups, livelier mouth, earlier scene entrances, -1.5 dBTP limit). Open: canonical mascot model, voice choice.
 - v4: model A poses only (B poses swapped out until regenerated); two voice versions, Kokoro am_puck and af_heart (`tools/make_vo.py`).
 - v5: switched to mascot model B (shared folder + our B poses); white outline on all mascot images (shared README guidance for dark backgrounds); no lip-sync until a B talking set exists.
 - v6: model-B talking base (`video/public/mascot/talk-base-b.png`, from the owner's front-view closed-smile image); the outro dino now lip-syncs and blinks.

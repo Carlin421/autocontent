@@ -1,7 +1,7 @@
 # Brand and Audience (2026-11-30)
 
 ## Visual identity: follow LinkEdu Game
-Source: the owner's LinkEdu Game design canvas (private Claude artifact "LinkEdu Game 介面方向"), files `C-Components`, `Logo3`, `A-Game`.
+Source: the owner's LinkEdu Game design canvas (private design canvas "LinkEdu Game 介面方向"), files `C-Components`, `Logo3`, `A-Game`.
 - **Type:** Fredoka 500/600/700 (rounded and friendly). For video, use `@fontsource/fredoka`.
 - **Colours:**
 
@@ -169,6 +169,6 @@ Notes:
 
 ## Decisions (2026-11-30, owner)
 - Brand: **Roarpal / 吼伴**, tagline "your learning pal".
-- Official mascot: **model B** (snout, pointier spikes, glossy eyes); the owner first chose A, then switched to B the same day. Comparison: `production/assets/mascot/refs/model-A-vs-B.png`. Shared image source: `zanny1026/linkedu_game/docs/design/mascot/`. Needed poses: `production/assets/mascot/PROMPTS.md`.
-- Voice: default **am_puck** (character fit); **af_heart** tested as a variant in `experiments/EXP-002_voice-puck-vs-heart.md`.
+- Official mascot: **model B** (snout, pointier spikes, glossy eyes); the owner first chose A, then switched to B the same day. Comparison: `production/assets/mascot/refs/model-A-vs-B.png`. Shared image source: `zanny1026/linkedu_game/docs/design/mascot/`. Needed poses: `prompts/mascot-image-prompts.md`.
+- Voice: default **am_puck** (character fit); **af_heart** tested as a variant in `episodes/roarpal-01_testing-effect/EXP-002_voice-puck-vs-heart.md`.
 - Avatar: **head-happy on light background (#E8EEFF)**, `production/assets/brand/avatar-light-1080.png` (owner choice; extra padding so the IG circle crop keeps the spikes).

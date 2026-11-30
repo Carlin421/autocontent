@@ -22,7 +22,7 @@ Sources:
 ## Version history
 - v1: three tones (A neutral, B bold, C playful); only the copy differs.
 - v2: C tone with a question hook, sound effects, and more motion.
-- v3: fixes from the independent review `reviews/2026-11-30_receipt-lottery_playful_v2.md`:
+- v3: fixes from the independent review `reviews/playful_v2.md`:
   accurate hook ("one receipt can be worth US$300,000"), receipt total now matches the NT$27 story,
   middle section cut from 8 s to 5.5 s with "Since 1951" on screen, all text inside the safe zones,
   sources moved to the description, "370,000x what they paid" instead of "return",

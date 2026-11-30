@@ -306,15 +306,15 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
           <Chip bg={C.white}>📅 one school year ≈ 37 weeks</Chip>
           <div style={{display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 12, marginTop: 26, width: 760}}>
             {Array.from({length: 37}).map((_, k) => {
-              const app = interpolate(frame - 4 - k * 0.8, [0, 6], [0, 1], clamp);
+              const app = interpolate(frame + 4 - k * 0.5, [0, 6], [0, 1], clamp);
               const won = k >= 31;
-              const lit = won ? spring({frame: frame - 50 - (k - 31) * 5, fps: FPS, config: {damping: 10}}) : 0;
+              const lit = won ? spring({frame: frame - 26 - (k - 31) * 4, fps: FPS, config: {damping: 10}}) : 0;
               return <div key={k} style={{height: 70, borderRadius: 14, border: ink(4), opacity: app,
                 background: lit > 0.5 ? C.yellow : C.white, transform: `scale(${0.9 + 0.1 * app + 0.15 * lit * (1 - lit)})`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34}}>{lit > 0.5 ? '⭐' : ''}</div>;
             })}
           </div>
-          <Pop delay={lead - 6 + 86}><div style={{fontFamily: F, fontWeight: 700, fontSize: 90, color: C.ink, marginTop: 30}}>≈ <span style={{color: C.orange}}>6 weeks</span> back</div></Pop>
+          <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 700, fontSize: 90, color: C.ink, marginTop: 30}}>≈ <span style={{color: C.orange}}>6 weeks</span> back</div></Pop>
         </div>)}
         <Foot />
       </>;
@@ -417,10 +417,10 @@ export const AiSixWeeks: React.FC<{voice: Voice}> = ({voice}) => {
         </Sequence>
       );
     })}
-    {SCENES.map((s) => <Sequence key={`vo-${s.id}`} from={s.from} durationInFrames={s.len}><Audio src={staticFile(`vo/${voice}/${s.id}.wav`)} /></Sequence>)}
+    {SCENES.map((s) => <Sequence key={`vo-${s.id}`} from={s.from} durationInFrames={s.len}><Audio src={staticFile(`vo/ai-${voice}/${s.id}.wav`)} /></Sequence>)}
     <Audio src={staticFile('sfx/beat.wav')} loop volume={(f) => interpolate(f, [0, 10, TE_DURATION - 20, TE_DURATION], [0, 0.09, 0.09, 0], clamp)} />
     {SCENES.slice(1).map((s) => sfx('whoosh', s.from - WIPE, 0.35))}
-    {sfx('ding', SCENES[3].from + 50, 0.5)}
+    {sfx('ding', SCENES[3].from + 30, 0.5)}
     {sfx('ding', SCENES[6].from + 40, 0.4)}
     <Progress total={TE_DURATION} />
   </AbsoluteFill>
