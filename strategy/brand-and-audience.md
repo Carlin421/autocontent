@@ -89,3 +89,21 @@ Tool: `tools/namecheck2.sh` (.com, play<name>.com, get<name>.com, <name>.app, Yo
 | Classaroo | taken | free | free | free | none | mascot; .com taken |
 | Hoorayo | taken | free | free | free | none | joy/celebration; hooray/hurray spelling ambiguity |
 | ChalkBop, LessonFizz, HoorayBop, Recessaroo | free | free | free | free | none | backups |
+
+## Mascot direction (2026-11-30, owner)
+- Explored with the owner's image-generation tool: kangaroo (too generic), dragon (baby/cool/evolution; the fused version was cluttered), dinosaur (T-rex / triceratops / raptor).
+- **Owner's favourite: dopey baby T-rex with tiny arms and an oversized yellow pencil** (`production/assets/mascot/refs/trex-pencil-favorite.webp`). Triceratops "okay"; raptor "very ugly"; the simplified dragon felt familiar.
+- Story hook: arms too short to hold the pencil, but it never gives up → a growth-mindset message teachers recognise.
+- Risks: do not name it "Rex" and avoid an anxious personality (Toy Story's Rex); avoid Barney and the Chrome dino.
+- Next: refine (tinier arms, a consistent face, varied pencil gags), then a turnaround sheet and an icon; then vectorise for Remotion.
+
+## Brand names for a dinosaur mascot (checked 2026-11-30)
+All four domain types and the YouTube handle are free; web search found no same-name product:
+| Name | Notes |
+|---|---|
+| **Lessonsaurus** | clearest meaning; a real dinosaur "Lessemsaurus" exists (harmless) |
+| **Pencilsaur** | matches the pencil gag; works as brand or mascot name |
+| **Brainysaur** | "smart dino" |
+| Smartosaurus, Classosaurus, Studysaur, Rawrbit | also fully free (Rawrbit: short, "rawr" + "bit") |
+Taken (.com and/or YouTube): Quizosaur, Brainosaur, Learnosaurus, Doodlesaur, Scribblesaurus, TinyRex, TinyArms, Chompy, Stompy.
+"Lessonaroo" no longer fits if the mascot is a dinosaur.
