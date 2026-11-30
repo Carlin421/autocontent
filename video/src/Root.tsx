@@ -30,5 +30,7 @@ export const RemotionRoot: React.FC = () => (
       fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
     <Composition id="roarpal-teens-ai-gap-puck" component={TeensAiGap} durationInFrames={tgDuration('puck')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
+    <Composition id="roarpal-teens-ai-gap-zh" component={TeensAiGap} durationInFrames={tgDuration('zh')}
+      fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
   </>
 );

@@ -21,6 +21,13 @@ const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: nu
 // The composition sets LANG before its children render; t(en, zh) picks the string.
 let LANG: 'en' | 'zh' = 'en';
 const t = (en: string, zh: string) => (LANG === 'zh' ? zh : en);
+// 吼伴 always carries its zhuyin (ㄏㄡˇ ㄅㄢˋ) so viewers know how to read the name.
+const ZHUYIN: Record<string, string> = {'吼': 'ㄏㄡˇ', '伴': 'ㄅㄢˋ'};
+const withZhuyin = (text: string, rtSize = '0.32em'): React.ReactNode => {
+  const i = text.indexOf('吼伴');
+  if (i < 0) return text;
+  return <>{text.slice(0, i)}{['吼', '伴'].map((ch) => <ruby key={ch} style={{rubyPosition: 'over'}}>{ch}<rt style={{fontSize: rtSize, letterSpacing: 0}}>{ZHUYIN[ch]}</rt></ruby>)}{text.slice(i + 2)}</>;
+};
 if (typeof document !== 'undefined') {
   const handle = delayRender('Huninn font');
   const face = new FontFace('Huninn', `url(${staticFile('fonts/huninn.ttf')})`);
@@ -97,7 +104,7 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: Cfg}> = (
         acc += weights[i];
         const o = interpolate(frame - start, [0, 6], [0, 1], {...clamp, easing: EASE_OUT});
         return <span key={i} style={{display: 'inline-block', marginRight: LANG === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
-          transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{w}</span>;
+          transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{withZhuyin(w, '0.38em')}</span>;
       })}
     </div>
   );
@@ -367,10 +374,12 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
         <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 700, fontSize: 120, color: C.blue, marginTop: 20, lineHeight: 1.05}}>{t('Try to remember.', '試著回想。')}</div></Pop>
       </div>);
     case 8:
-      return at(520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
+      return at(LANG === 'zh' ? 400 : 520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: LANG === 'zh' ? 14 : 22}}>
         {LANG === 'zh'
           ? <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
-              <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1}}>吼<span style={{color: C.yellow}}>伴</span></div>
+              <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1.3}}>
+                <ruby style={{rubyPosition: 'over'}}>吼<rt style={{fontSize: 46, color: C.lblue}}>ㄏㄡˇ</rt></ruby>
+                <ruby style={{rubyPosition: 'over', color: C.yellow}}>伴<rt style={{fontSize: 46, color: C.lblue}}>ㄅㄢˋ</rt></ruby></div>
               <div style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
             </div>
           : <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>}

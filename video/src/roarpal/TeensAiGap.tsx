@@ -6,18 +6,36 @@ import '@fontsource/fredoka/500.css';
 import '@fontsource/fredoka/600.css';
 import '@fontsource/fredoka/700.css';
 import {
-  AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, Easing, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
 import PUCK from './tg-puck.json';
+import ZH from './tg-zh.json';
 
-export type Voice = 'puck';
-const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: number[]}[]> = {puck: PUCK};
+export type Voice = 'puck' | 'zh';
+const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: number[]}[]> = {puck: PUCK, zh: ZH};
+
+// Chinese version (Taiwan): Chinese captions and on-screen text; CJK glyphs fall back to jf open 粉圓 (Huninn, OFL).
+let LANG: 'en' | 'zh' = 'en';
+const t = (en: string, zh: string) => (LANG === 'zh' ? zh : en);
+// 吼伴 always carries its zhuyin (ㄏㄡˇ ㄅㄢˋ) so viewers know how to read the name.
+const ZHUYIN: Record<string, string> = {'吼': 'ㄏㄡˇ', '伴': 'ㄅㄢˋ'};
+const withZhuyin = (text: string, rtSize = '0.32em'): React.ReactNode => {
+  const i = text.indexOf('吼伴');
+  if (i < 0) return text;
+  return <>{text.slice(0, i)}{['吼', '伴'].map((ch) => <ruby key={ch} style={{rubyPosition: 'over'}}>{ch}<rt style={{fontSize: rtSize, letterSpacing: 0}}>{ZHUYIN[ch]}</rt></ruby>)}{text.slice(i + 2)}</>;
+};
+if (typeof document !== 'undefined') {
+  const handle = delayRender('Huninn font');
+  const face = new FontFace('Huninn', `url(${staticFile('fonts/huninn.ttf')})`);
+  face.load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
+}
+
 
 const C = {
   ink: '#1D1B3A', sub: '#3D3A5C', blue: '#2B5CFF', dblue: '#1F47CC', orange: '#FF7A1A', face: '#FF8101',
   yellow: '#FFD84D', lyellow: '#FFE9A8', lblue: '#E8EEFF', lorange: '#FFE9D6', bg: '#F1F5FF', white: '#FFFFFF', grey: '#B9BCCB',
 };
-const F = 'Fredoka, sans-serif';
+const F = 'Fredoka, Huninn, sans-serif';
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -82,8 +100,8 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: Cfg}> = (
         const start = (acc / total) * dur * FPS * 0.92;
         acc += weights[i];
         const o = interpolate(frame - start, [0, 6], [0, 1], {...clamp, easing: EASE_OUT});
-        return <span key={i} style={{display: 'inline-block', marginRight: '0.26em', opacity: 0.2 + 0.8 * o,
-          transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{w}</span>;
+        return <span key={i} style={{display: 'inline-block', marginRight: LANG === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
+          transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{withZhuyin(w, '0.38em')}</span>;
       })}
     </div>
   );
@@ -106,13 +124,13 @@ const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
     <div style={{position: 'absolute', top: 150, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
       <div style={{transform: `rotate(-2deg) scale(${squash})`, transformOrigin: 'top left', background: C.white, border: ink(7),
         borderRadius: 40, boxShadow: `0 14px 0 ${C.ink}`, padding: '30px 34px 40px'}}>
-        <div style={{fontSize: 54, color: C.sub, marginBottom: 14}}>Does your teen use AI chatbots?</div>
-        {row('Parents say', '51%', C.lblue, -2)}
+        <div style={{fontSize: 54, color: C.sub, marginBottom: 14}}>{t('Does your teen use AI chatbots?', '你家青少年有在用 AI 聊天機器人嗎？')}</div>
+        {row(t('Parents say', '家長說'), '51%', C.lblue, -2)}
         <div style={{height: 18}} />
-        {row('Teens say', '??', C.orange, 3)}
+        {row(t('Teens say', '孩子說'), '??', C.orange, 3)}
       </div>
       <div style={{position: 'absolute', right: -20, bottom: -54, opacity: chip, transform: `rotate(4deg) scale(${0.8 + 0.2 * chip})`}}>
-        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>Same survey. Different answers 👀</div>
+        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>{t('Same survey. Different answers 👀', '同一份調查，答案不一樣 👀')}</div>
       </div>
     </div>
   );
@@ -246,7 +264,7 @@ const Bar: React.FC<{label: string; from: number; to: number; color: string; sta
 };
 
 // ---------- scene visuals ----------
-const Foot: React.FC<{text?: string}> = ({text = 'Pew Research Center (report 2026, survey fall 2025) · U.S. teens 13–17 and their parents'}) => (
+const Foot: React.FC<{text?: string}> = ({text = t('Pew Research Center (report 2026, survey fall 2025) · U.S. teens 13–17 and their parents', 'Pew 研究中心（2026 報告，2025 秋季調查）・美國 13–17 歲青少年與家長')}) => (
   <div style={{position: 'absolute', left: 70, right: 170, top: 1440, fontFamily: F, fontWeight: 600, fontSize: 34, lineHeight: 1.25, color: C.sub}}>{text}</div>
 );
 const Person: React.FC<{color: string; size?: number}> = ({color, size = 120}) => (
@@ -285,24 +303,24 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       return at(800, <div style={{display: 'flex', justifyContent: 'flex-start', paddingLeft: 60}}><Pop delay={4}><Phone frame={frame} /></Pop></div>);
     case 1: // the survey
       return at(540, <Pop delay={lead - 6 + 2} style={card({padding: '36px 40px', marginLeft: 270})}>
-        <Chip bg={C.lblue} delay={lead - 6 + 6}>Pew Research Center</Chip>
+        <Chip bg={C.lblue} delay={lead - 6 + 6}>{t('Pew Research Center', 'Pew 研究中心')}</Chip>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 140, color: C.blue, lineHeight: 1, marginTop: 16}}>1,458</div>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, marginTop: 8}}>U.S. teens (13–17)<br />+ one parent each</div>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub, marginTop: 8}}>{t('U.S. teens (13–17)', '位美國青少年（13–17 歲）')}<br />{t('+ one parent each', '＋每人一位家長')}</div>
         <div style={{display: 'flex', alignItems: 'flex-end', gap: 4, marginTop: 20}}>
           {Array.from({length: 4}).map((_, k) => <Pop key={k} delay={lead - 6 + 14 + Math.round(k * 4 + (k % 2) * 2)}>
             <div style={{display: 'flex', alignItems: 'flex-end'}}><Person color={C.lblue} size={56} /><Person color={C.orange} size={40} /></div></Pop>)}
         </div>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 32, color: C.sub, marginTop: 10}}>Surveyed Sept–Oct 2025 · report Feb 2026</div>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 32, color: C.sub, marginTop: 10}}>{t('Surveyed Sept–Oct 2025 · report Feb 2026', '調查：2025 年 9–10 月・報告：2026 年 2 月')}</div>
       </Pop>);
     case 2:
-      return <>{at(600, <div style={{width: 840}}><HBar label="Parents say" pct={51} color={C.blue} d={8} frame={frame} /></div>)}<Foot /></>;
+      return <>{at(600, <div style={{width: 840}}><HBar label={t('Parents say', '家長說')} pct={51} color={C.blue} d={8} frame={frame} /></div>)}<Foot /></>;
     case 3: {
       const chip = spring({frame: frame - 34, fps: FPS, config: {damping: 9}});
       return <>{at(600, <div style={{width: 840, position: 'relative'}}>
-        <HBar label="Parents say" pct={51} color={C.blue} d={0} frame={frame} fixed />
-        <HBar label="Teens say" pct={64} color={C.orange} d={6} frame={frame} />
+        <HBar label={t('Parents say', '家長說')} pct={51} color={C.blue} d={0} frame={frame} fixed />
+        <HBar label={t('Teens say', '孩子說')} pct={64} color={C.orange} d={6} frame={frame} />
         <div style={{position: 'absolute', right: 30, top: -40, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
-          background: C.yellow, border: ink(6), borderRadius: 999, padding: '10px 28px', fontFamily: F, fontWeight: 700, fontSize: 56, boxShadow: `0 8px 0 ${C.ink}`}}>+13 points</div>
+          background: C.yellow, border: ink(6), borderRadius: 999, padding: '10px 28px', fontFamily: F, fontWeight: 700, fontSize: 56, boxShadow: `0 8px 0 ${C.ink}`}}>{t('+13 points', '+13 個百分點')}</div>
       </div>)}<Foot /></>;
     }
     case 4: { // parents not sure
@@ -314,19 +332,19 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
                 transform: `rotate(${Math.sin((frame + k * 11) / 7) * 10}deg)`}}>?</div>}</div></Pop>)}
         </div>
         <Pop delay={lead - 6 + 26}><div style={{fontFamily: F, fontWeight: 700, fontSize: 140, color: C.orange, lineHeight: 1, marginTop: 30}}>28%</div></Pop>
-        <Pop delay={lead - 6 + 32}><div style={{fontFamily: F, fontWeight: 600, fontSize: 48, color: C.sub, width: 560}}>of parents: "not sure"</div></Pop>
+        <Pop delay={lead - 6 + 32}><div style={{fontFamily: F, fontWeight: 600, fontSize: 48, color: C.sub, width: 560}}>{t('of parents: "not sure"', '的家長：「不確定」')}</div></Pop>
         <Pop delay={lead + Math.round(len * 0.55)} style={card({padding: '18px 28px', marginTop: 26, width: 440})}>
-          <div style={{fontFamily: F, fontWeight: 700, fontSize: 54, color: C.ink}}>18% said "no"</div></Pop>
+          <div style={{fontFamily: F, fontWeight: 700, fontSize: 54, color: C.ink}}>{t('18% said "no"', '18% 說「沒有」')}</div></Pop>
       </div>)}<Foot /></>;
     }
     case 5: {
-      const items: [string, string, string][] = [['🔎', '57%', 'search for information'], ['📚', '54%', 'help with schoolwork']];
+      const items: [string, string, string][] = [['🔎', '57%', t('search for information', '查資料')], ['📚', '54%', t('help with schoolwork', '寫作業')]];
       return <>{at(560, <div style={{display: 'flex', flexDirection: 'column', gap: 34, marginLeft: 290}}>
         {items.map(([e, n, t], k) => <Pop key={t} delay={lead - 6 + 8 + k * 16} style={card({padding: '26px 32px', display: 'flex', alignItems: 'center', gap: 22})}>
           <span style={{fontSize: 80}}>{e}</span>
           <div><div style={{fontFamily: F, fontWeight: 700, fontSize: 84, color: C.blue, lineHeight: 1}}>{n}</div>
             <div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub}}>{t}</div></div></Pop>)}
-        <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 600, fontSize: 38, color: C.sub}}>% of all U.S. teens 13–17 who have ever used chatbots to…</div></Pop>
+        <Pop delay={lead - 6 + 40}><div style={{fontFamily: F, fontWeight: 600, fontSize: 38, color: C.sub}}>{t('% of all U.S. teens 13–17 who have ever used chatbots to…', '美國 13–17 歲青少年中，曾用聊天機器人做這件事的比例')}</div></Pop>
       </div>)}<Foot /></>;
     }
     case 6: { // 42% never talked
@@ -338,20 +356,27 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
           <Pop delay={lead - 6 + 8}><Person color={C.orange} size={110} /></Pop>
         </div>
         <Pop delay={lead - 6 + 24}><div style={{fontFamily: F, fontWeight: 700, fontSize: 140, color: C.orange, lineHeight: 1, marginTop: 30}}>42%</div></Pop>
-        <Pop delay={lead - 6 + 30}><div style={{fontFamily: F, fontWeight: 600, fontSize: 48, color: C.sub, width: 520}}>of parents don't talk with their teen about chatbots</div></Pop>
+        <Pop delay={lead - 6 + 30}><div style={{fontFamily: F, fontWeight: 600, fontSize: 48, color: C.sub, width: 520}}>{t("of parents don't talk with their teen about chatbots", '的家長不跟孩子聊聊天機器人')}</div></Pop>
       </div>)}<Foot /></>;
     }
     case 7:
       return at(250, <div>
-        {[['1.', 'Ask: "Show me how', C.ink], ['', 'you use AI?"', C.ink], ['2.', 'Be curious,', C.blue], ['', 'not judgy.', C.blue]].map(([n, t, c], k) =>
-          <Pop key={t} delay={lead - 6 + 4 + Math.floor(k / 2) * 36 + (k % 2) * 6}><div style={{fontFamily: F, fontWeight: 700, fontSize: 88, color: c, lineHeight: 1.12, marginBottom: k % 2 ? 26 : 0}}>
-            <span style={{color: C.orange, display: 'inline-block', width: 80}}>{n}</span>{t}</div></Pop>)}
+        {[['1.', t('Ask: "Show me how', '問孩子：「示範'), C.ink], ['', t('you use AI?"', '給我看好嗎？」'), C.ink], ['2.', t('Be curious,', '保持好奇，'), C.blue], ['', t('not judgy.', '不要批判。'), C.blue]].map(([n, txt, c], k) =>
+          <Pop key={txt} delay={lead - 6 + 4 + Math.floor(k / 2) * 36 + (k % 2) * 6}><div style={{fontFamily: F, fontWeight: 700, fontSize: 88, color: c, lineHeight: 1.12, marginBottom: k % 2 ? 26 : 0}}>
+            <span style={{color: C.orange, display: 'inline-block', width: 80}}>{n}</span>{txt}</div></Pop>)}
       </div>);
     case 8:
-      return at(520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
-        <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
-        <Chip bg={C.yellow}>your learning pal</Chip>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 34, color: C.lblue, marginTop: 14, textAlign: 'center'}}>Source: Pew Research Center (2026),<br />How Teens Use and View AI</div>
+      return at(LANG === 'zh' ? 400 : 520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: LANG === 'zh' ? 14 : 22}}>
+        {LANG === 'zh'
+          ? <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+              <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1.3}}>
+                <ruby style={{rubyPosition: 'over'}}>吼<rt style={{fontSize: 46, color: C.lblue}}>ㄏㄡˇ</rt></ruby>
+                <ruby style={{rubyPosition: 'over', color: C.yellow}}>伴<rt style={{fontSize: 46, color: C.lblue}}>ㄅㄢˋ</rt></ruby></div>
+              <div style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
+            </div>
+          : <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>}
+        <Chip bg={C.yellow}>{t('your learning pal', '你的學習夥伴')}</Chip>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 34, color: C.lblue, marginTop: 14, textAlign: 'center'}}>{t('Source: Pew Research Center (2026),', '資料來源：Pew 研究中心（2026），')}<br />How Teens Use and View AI</div>
       </Pop>);
     default:
       return null;
@@ -382,6 +407,7 @@ const sfx = (name: string, at: number, volume = 0.5) => (
 );
 
 export const TeensAiGap: React.FC<{voice: Voice}> = ({voice}) => {
+  LANG = voice === 'zh' ? 'zh' : 'en';
   const SCENES = buildScenes(voice);
   const TE_DURATION = tgDuration(voice);
   return (
