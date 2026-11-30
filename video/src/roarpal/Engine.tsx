@@ -55,7 +55,7 @@ export type Visual =
   | {type: 'icons'; n: number; hi: number; hiColor?: Color; big: L; sub: L; extra?: L}
   | {type: 'cards'; items: {emoji: string; big?: L; text: L}[]; note?: L; left?: number}
   | {type: 'steps'; items: {n?: string; text: L; color?: Color}[]; top?: number; size?: number}
-  | {type: 'timeline'; days: number; rows: {label: L; color: Color; marks: number[]}[]; note?: L; dayLabel?: L}
+  | {type: 'timeline'; days: number; rows: {label: L; color: Color; marks: number[]; cellText?: Record<number, string>}[]; note?: L; dayLabel?: L}
   | {type: 'myth'; claim: L; stamp: L; stampColor?: Color; note?: L}
   | {type: 'end'; source: L[]}
   | {type: 'none'};
@@ -236,8 +236,9 @@ const Phone: React.FC<{frame: number}> = ({frame}) => (
   </div>
 );
 // ---------- scene renderers ----------
-const Foot: React.FC<{text: string}> = ({text}) => (
-  <div style={{position: 'absolute', left: 70, right: 170, top: 1440, fontFamily: F, fontWeight: 600, fontSize: 34, lineHeight: 1.25, color: C.sub}}>{text}</div>
+const Foot: React.FC<{text: string; left?: number; dark?: boolean}> = ({text, left = 70, dark}) => (
+  <div style={{position: 'absolute', left, right: 170, top: 1440, fontFamily: F, fontWeight: 600, fontSize: left > 70 ? 30 : 34, lineHeight: 1.25,
+    color: dark ? C.lblue : C.sub}}>{text}</div>
 );
 const HBar: React.FC<{label: string; value: number; max: number; unit: string; color: string; d: number; frame: number; fixed?: boolean; dark?: boolean}> =
   ({label, value, max, unit, color, d, frame, fixed, dark}) => {
@@ -320,7 +321,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
       return at(560, <div style={{width: 860, position: 'relative'}}>
         {v.bars.map((b, k) => <HBar key={k} label={tx(b.label)} value={b.value} max={v.max} unit={tx(b.unit ?? '%')} color={C[b.color]}
           d={b.fixed ? 0 : 8 + k * 14} frame={frame} fixed={b.fixed} dark={dark} />)}
-        {v.chip && <div style={{position: 'absolute', right: 0, top: -50, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
+        {v.chip && <div style={{position: 'absolute', right: -60, top: -96, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
           background: C.yellow, border: ink(6), borderRadius: 999, padding: '10px 28px', fontFamily: F, fontWeight: 700, fontSize: 54, boxShadow: `0 8px 0 ${C.ink}`}}>{tx(v.chip)}</div>}
         {v.note && <div style={{fontFamily: F, fontWeight: 600, fontSize: 40, color: subC}}>{tx(v.note)}</div>}
       </div>);
@@ -347,12 +348,14 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
             <div style={{fontFamily: F, fontWeight: it.big ? 600 : 700, fontSize: it.big ? 44 : 52, color: it.big ? C.sub : C.ink}}>{tx(it.text)}</div></div></Pop>)}
         {v.note && <Pop delay={D + 40}><div style={{fontFamily: F, fontWeight: 600, fontSize: 38, color: subC}}>{tx(v.note)}</div></Pop>}
       </div>);
-    case 'steps':
+    case 'steps': {
+      const step = Math.max(8, Math.min(26, Math.floor((len - 24) / v.items.length)));
       return at(v.top ?? 250, <div>
-        {v.items.map((it, k) => <Pop key={k} delay={D + 4 + k * 26 + (k % 2) * 4}><div style={{fontFamily: F, fontWeight: 700, fontSize: v.size ?? 90,
+        {v.items.map((it, k) => <Pop key={k} delay={D + 4 + k * step + (k % 2) * 3}><div style={{fontFamily: F, fontWeight: 700, fontSize: v.size ?? 90,
           color: C[it.color ?? 'ink'], lineHeight: 1.14, marginBottom: 16}}>
           {it.n && <span style={{color: C.orange, display: 'inline-block', minWidth: 80}}>{it.n}</span>}{tx(it.text)}</div></Pop>)}
       </div>);
+    }
     case 'timeline': {
       const cell = Math.min(80, Math.floor(820 / v.days) - 8);
       return at(560, <div>
@@ -365,7 +368,8 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
             const on = r.marks.includes(d);
             const p = spring({frame: frame - (8 + k * 18 + d * 2.5), fps: FPS, config: {damping: 12}});
             return <div key={d} style={{width: cell, height: cell, borderRadius: 14, border: ink(4), background: on ? C[r.color] : C.white,
-              transform: `scale(${on ? 0.6 + 0.4 * p : 1})`, opacity: on ? p : 1}} />;
+              transform: `scale(${on ? 0.6 + 0.4 * p : 1})`, opacity: on ? p : 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontFamily: F, fontWeight: 700, fontSize: cell * 0.42, color: C.ink}}>{r.cellText?.[d] ?? ''}</div>;
           })}
         </div>)}
         {v.dayLabel && <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: subC, marginLeft: 230}}>{tx(v.dayLabel)}</div>}
@@ -466,7 +470,7 @@ export const EpisodeVideo: React.FC<{ep: Episode; lang: Lang}> = ({ep, lang}) =>
             <Visual s={cfg} len={s.len} lead={lead} />
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={cap}
               headline={cfg.v.type === 'headline' ? <Headline v={cfg.v} dur={s.dur} lead={lead} /> : undefined} />
-            {foot && <Foot text={tx(foot)} />}
+            {foot && <Foot text={tx(foot)} dark={dark} left={cfg.mascot && cfg.mascot.x < 300 && cfg.mascot.y + cfg.mascot.h > 1420 ? 380 : 70} />}
             {cfg.mascot && <Mascot m={cfg.mascot} lead={lead} env={s.mouth} seed={i} />}
             {i === 0 && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: '#F6C58B',
               borderTop: ink(7), boxShadow: `0 -6px 0 ${C.lblue}`}} />}

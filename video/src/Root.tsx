@@ -7,6 +7,12 @@ import {AiSixWeeks, aiDuration} from './roarpal/AiSixWeeks';
 import {TeensAiGap, tgDuration} from './roarpal/TeensAiGap';
 import {EpisodeVideo, episodeDuration} from './roarpal/Engine';
 import {engineTest} from './roarpal/eps/_engine-test';
+import {kidsChatbots} from './roarpal/eps/kids-chatbots';
+import {spacing} from './roarpal/eps/spacing';
+import {interleaving} from './roarpal/eps/interleaving';
+import {laptopNotes} from './roarpal/eps/laptop-notes';
+import {pretesting} from './roarpal/eps/pretesting';
+import {learningGames} from './roarpal/eps/learning-games';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -36,5 +42,17 @@ export const RemotionRoot: React.FC = () => (
       fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
     <Composition id="engine-test" component={EpisodeVideo} durationInFrames={episodeDuration(engineTest, 'en')}
       fps={30} width={1080} height={1920} defaultProps={{ep: engineTest, lang: 'en' as const}} />
+    <Composition id="roarpal-kids-chatbots-puck" component={EpisodeVideo} durationInFrames={episodeDuration(kidsChatbots, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: kidsChatbots, lang: 'en' as const}} />
+    <Composition id="roarpal-spacing-puck" component={EpisodeVideo} durationInFrames={episodeDuration(spacing, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: spacing, lang: 'en' as const}} />
+    <Composition id="roarpal-interleaving-puck" component={EpisodeVideo} durationInFrames={episodeDuration(interleaving, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: interleaving, lang: 'en' as const}} />
+    <Composition id="roarpal-laptop-notes-puck" component={EpisodeVideo} durationInFrames={episodeDuration(laptopNotes, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: laptopNotes, lang: 'en' as const}} />
+    <Composition id="roarpal-pretesting-puck" component={EpisodeVideo} durationInFrames={episodeDuration(pretesting, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: pretesting, lang: 'en' as const}} />
+    <Composition id="roarpal-learning-games-puck" component={EpisodeVideo} durationInFrames={episodeDuration(learningGames, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: learningGames, lang: 'en' as const}} />
   </>
 );
