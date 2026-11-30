@@ -369,7 +369,10 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     case 8:
       return at(520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
         {LANG === 'zh'
-          ? <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1}}>吼<span style={{color: C.yellow}}>伴</span></div>
+          ? <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+              <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1}}>吼<span style={{color: C.yellow}}>伴</span></div>
+              <div style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
+            </div>
           : <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>}
         <Chip bg={C.yellow}>{t('your learning pal', '你的學習夥伴')}</Chip>
         <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: C.lblue, marginTop: 14, textAlign: 'center'}}>{t('Source: Roediger & Karpicke (2006),', '資料來源：Roediger & Karpicke（2006），')}<br />{t('Psychological Science', '《心理科學》期刊')}</div>

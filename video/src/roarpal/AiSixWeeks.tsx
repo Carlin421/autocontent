@@ -6,18 +6,28 @@ import '@fontsource/fredoka/500.css';
 import '@fontsource/fredoka/600.css';
 import '@fontsource/fredoka/700.css';
 import {
-  AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, Easing, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
 import PUCK from './ai-puck.json';
+import ZH from './ai-zh.json';
 
-export type Voice = 'puck';
-const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: number[]}[]> = {puck: PUCK};
+export type Voice = 'puck' | 'zh';
+const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: number[]}[]> = {puck: PUCK, zh: ZH};
+
+// Chinese version (Taiwan): Chinese captions and on-screen text; CJK glyphs fall back to jf open 粉圓 (Huninn, OFL).
+let LANG: 'en' | 'zh' = 'en';
+const t = (en: string, zh: string) => (LANG === 'zh' ? zh : en);
+if (typeof document !== 'undefined') {
+  const handle = delayRender('Huninn font');
+  const face = new FontFace('Huninn', `url(${staticFile('fonts/huninn.ttf')})`);
+  face.load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
+}
 
 const C = {
   ink: '#1D1B3A', sub: '#3D3A5C', blue: '#2B5CFF', dblue: '#1F47CC', orange: '#FF7A1A', face: '#FF8101',
   yellow: '#FFD84D', lyellow: '#FFE9A8', lblue: '#E8EEFF', lorange: '#FFE9D6', bg: '#F1F5FF', white: '#FFFFFF', grey: '#B9BCCB',
 };
-const F = 'Fredoka, sans-serif';
+const F = 'Fredoka, Huninn, sans-serif';
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -82,7 +92,7 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: Cfg}> = (
         const start = (acc / total) * dur * FPS * 0.92;
         acc += weights[i];
         const o = interpolate(frame - start, [0, 6], [0, 1], {...clamp, easing: EASE_OUT});
-        return <span key={i} style={{display: 'inline-block', marginRight: '0.26em', opacity: 0.2 + 0.8 * o,
+        return <span key={i} style={{display: 'inline-block', marginRight: LANG === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
           transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{w}</span>;
       })}
     </div>
@@ -99,15 +109,15 @@ const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
     <div style={{position: 'absolute', top: 150, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
       <div style={{transform: `rotate(-2deg) scale(${squash})`, transformOrigin: 'top left', background: C.white, border: ink(7),
         borderRadius: 40, boxShadow: `0 14px 0 ${C.ink}`, padding: '30px 34px 40px'}}>
-        <div style={{fontSize: 60, color: C.sub}}>What would you do with</div>
+        <div style={{fontSize: 60, color: C.sub}}>{t('What would you do with', '每個學年')}</div>
         <div style={{fontSize: 140, lineHeight: 1.12, marginTop: 8}}>
           <span style={{display: 'inline-block', background: C.orange, border: ink(6), borderRadius: 28, padding: '0 26px',
-            boxShadow: `0 8px 0 ${C.ink}`, transform: 'rotate(-3deg)'}}>6 EXTRA</span></div>
-        <div style={{fontSize: 140, lineHeight: 1.12}}>WEEKS?</div>
-        <div style={{fontSize: 60, color: C.sub, marginTop: 6}}>every school year</div>
+            boxShadow: `0 8px 0 ${C.ink}`, transform: 'rotate(-3deg)'}}>{t('6 EXTRA', '多出 6 週')}</span></div>
+        <div style={{fontSize: LANG === 'zh' ? 112 : 140, lineHeight: 1.12}}>{t('WEEKS?', '你會做什麼？')}</div>
+        <div style={{fontSize: 60, color: C.sub, marginTop: 6}}>{t('every school year', '')}</div>
       </div>
       <div style={{position: 'absolute', right: -20, bottom: -54, opacity: chip, transform: `rotate(4deg) scale(${0.8 + 0.2 * chip})`}}>
-        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>Weekly AI users' own estimate 👀</div>
+        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>{t("Weekly AI users' own estimate 👀", '每週用 AI 的老師自己估的 👀')}</div>
       </div>
     </div>
   );
@@ -241,7 +251,7 @@ const Bar: React.FC<{label: string; from: number; to: number; color: string; sta
 };
 
 // ---------- scene visuals ----------
-const Foot: React.FC<{text?: string}> = ({text = "Teachers' own estimates, not weeks off · Gallup & Walton Family Foundation, 2025"}) => (
+const Foot: React.FC<{text?: string}> = ({text = t("Teachers' own estimates, not weeks off · Gallup & Walton Family Foundation, 2025", '老師自己估的時間，不是放假・蓋洛普與沃爾頓家族基金會，2025')}) => (
   <div style={{position: 'absolute', left: 70, right: 170, top: 1440, fontFamily: F, fontWeight: 600, fontSize: 34, lineHeight: 1.25, color: C.sub}}>{text}</div>
 );
 const Person: React.FC<{color: string; size?: number}> = ({color, size = 120}) => (
@@ -271,16 +281,16 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       const beat = Math.round(len * 0.5);
       return at(560, <Pop delay={lead - 6 + 2} style={card({padding: '36px 40px', marginLeft: 260})}>
         <div style={{display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 14}}>
-          <Chip bg={C.lblue} delay={lead - 6 + 6}>Gallup 2025</Chip><Chip bg={C.lyellow} delay={lead - 6 + 12} rot={2}>Walton Family Foundation</Chip></div>
+          <Chip bg={C.lblue} delay={lead - 6 + 6}>{t('Gallup 2025', '蓋洛普 2025')}</Chip><Chip bg={C.lyellow} delay={lead - 6 + 12} rot={2}>{t('Walton Family Foundation', '沃爾頓家族基金會')}</Chip></div>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 140, color: C.blue, lineHeight: 1}}>2,232</div>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub, marginTop: 8}}>U.S. public school teachers</div>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub, marginTop: 8}}>{t('U.S. public school teachers', '位美國公立學校老師')}</div>
         <div style={{display: 'flex', gap: 6, marginTop: 20}}>
           {Array.from({length: 9}).map((_, k) => <Pop key={k} delay={lead - 6 + 16 + Math.round(k * 2.2 + (k % 3) * 1.5)}>
             <Person color={k < 3 && frame > beat ? C.blue : (k < 3 ? C.yellow : C.grey)} size={52} /></Pop>)}
         </div>
         <Pop delay={lead + beat}><div style={{display: 'flex', alignItems: 'baseline', gap: 16, marginTop: 18}}>
           <span style={{fontFamily: F, fontWeight: 700, fontSize: 100, color: C.blue, lineHeight: 1}}>32%</span>
-          <span style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.ink}}>use AI every week</span></div></Pop>
+          <span style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.ink}}>{t('use AI every week', '每週都用 AI')}</span></div></Pop>
       </Pop>);
     }
     case 2: { // clock filling to 5.9 hours
@@ -297,8 +307,8 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
             <line x1="200" y1="200" x2={200 + 120 * Math.sin(ang)} y2={200 - 120 * Math.cos(ang)} stroke={C.ink} strokeWidth="14" strokeLinecap="round" />
             <circle cx="200" cy="200" r="14" fill={C.ink} />
           </svg>
-          <Pop delay={lead - 6 + 50}><div style={{fontFamily: F, fontWeight: 700, fontSize: 110, color: C.ink, lineHeight: 1}}>≈ 5.9 h</div></Pop>
-          <Pop delay={lead - 6 + 56}><div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub}}>saved every week</div></Pop>
+          <Pop delay={lead - 6 + 50}><div style={{fontFamily: F, fontWeight: 700, fontSize: 110, color: C.ink, lineHeight: 1}}>≈ 5.9 {t('h', '小時')}</div></Pop>
+          <Pop delay={lead - 6 + 56}><div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub}}>{t('saved every week', '每週省下')}</div></Pop>
         </div>)}
         <Foot />
       </>;
@@ -306,7 +316,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     case 3: { // 37 school weeks; 6 of them light up
       return <>
         {at(520, <div>
-          <Chip bg={C.white}>one school year ≈ 37 weeks</Chip>
+          <Chip bg={C.white}>{t('one school year ≈ 37 weeks', '一個學年 ≈ 37 週')}</Chip>
           <div style={{display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 12, marginTop: 26, width: 760}}>
             {Array.from({length: 37}).map((_, k) => {
               const app = interpolate(frame + 4 - 16 * Math.pow(k / 36, 0.7), [0, 6], [0, 1], clamp);
@@ -317,7 +327,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34}}>{lit > 0.5 ? '⭐' : ''}</div>;
             })}
           </div>
-          <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 700, fontSize: 74, color: C.ink, marginTop: 26, lineHeight: 1.1}}>≈ <span style={{color: C.orange}}>6 weeks' worth</span><br />of hours<br /><span style={{fontSize: 46, color: C.sub}}>(~220 hours a year)</span></div></Pop>
+          <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 700, fontSize: 74, color: C.ink, marginTop: 26, lineHeight: 1.1}}>≈ <span style={{color: C.orange}}>{t("6 weeks' worth", '6 週份的')}</span><br />{t('of hours', '工作時間')}<br /><span style={{fontSize: 46, color: C.sub}}>{t('(~220 hours a year)', '（一年約 220 小時）')}</span></div></Pop>
         </div>)}
         <Foot />
       </>;
@@ -329,21 +339,21 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 56, color: C.ink, marginBottom: 14}}>{label}</div>
           <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
             <div style={{height: 110, width: `${w * 100}%`, background: color, border: ink(6), borderRadius: 24, boxShadow: `0 8px 0 ${C.ink}`}} />
-            <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.ink, whiteSpace: 'nowrap', opacity: interpolate(frame, [d + 18, d + 26], [0, 1], clamp)}}>{hrs.toFixed(1)} h</div>
+            <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.ink, whiteSpace: 'nowrap', opacity: interpolate(frame, [d + 18, d + 26], [0, 1], clamp)}}>{hrs.toFixed(1)} {t('h', '小時')}</div>
           </div>
         </div>;
       };
       return <>
         {at(560, <div style={{width: 820}}>
-          {row('Use AI every week', 5.9, C.blue, 8)}
-          {row('Once a month', 2.9, C.orange, 30)}
-          <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub}}>hours saved per week</div>
+          {row(t('Use AI every week', '每週都用 AI'), 5.9, C.blue, 8)}
+          {row(t('Once a month', '一個月用一次'), 2.9, C.orange, 30)}
+          <div style={{fontFamily: F, fontWeight: 600, fontSize: 44, color: C.sub}}>{t('hours saved per week', '每週省下的小時數')}</div>
         </div>)}
         <Foot />
       </>;
     }
     case 5: { // where the time goes
-      const items: [string, string][] = [['📝', 'Better feedback'], ['🧩', 'Lessons for each kid'], ['🏡', 'Home to family']];
+      const items: [string, string][] = [['📝', t('Better feedback', '更仔細的回饋')], ['🧩', t('Lessons for each kid', '每個孩子的教材')], ['🏡', t('Home to family', '早點回家陪家人')]];
       return at(560, <div style={{display: 'flex', flexDirection: 'column', gap: 30, marginLeft: 300}}>
         {items.map(([e, t], k) => <Pop key={t} delay={lead - 6 + 10 + k * 18} style={card({padding: '26px 34px', display: 'flex', alignItems: 'center', gap: 24})}>
           <span style={{fontSize: 80}}>{e}</span><span style={{fontFamily: F, fontWeight: 700, fontSize: 54}}>{t}</span></Pop>)}
@@ -357,25 +367,30 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
             <div style={{transform: k === 0 ? `scale(${1 + 0.12 * lit})` : undefined}}><Person color={k === 0 && lit > 0.5 ? C.yellow : C.grey} size={140} /></div></Pop>)}
         </div>
         <Pop delay={lead - 6 + 46}><div style={{fontFamily: F, fontWeight: 700, fontSize: 130, color: C.blue, marginTop: 20, lineHeight: 1}}>19%</div></Pop>
-        <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub, width: 520}}>work at a school with an AI policy</div></Pop>
+        <Pop delay={lead - 6 + 52}><div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: C.sub, width: 520}}>{t('work at a school with an AI policy', '的老師，學校有 AI 使用規範')}</div></Pop>
         <Pop delay={lead + Math.round(len * 0.55)} style={card({padding: '22px 28px', marginTop: 30, width: 500})}>
-          <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: C.sub, marginBottom: 8}}>hours saved per week</div>
-          <div style={{fontFamily: F, fontWeight: 700, fontSize: 50, color: C.blue}}>With a policy: 2.3 h</div>
-          <div style={{fontFamily: F, fontWeight: 700, fontSize: 50, color: C.sub}}>Without: 1.7 h</div>
+          <div style={{fontFamily: F, fontWeight: 600, fontSize: 36, color: C.sub, marginBottom: 8}}>{t('hours saved per week', '每位老師每週省下')}</div>
+          <div style={{fontFamily: F, fontWeight: 700, fontSize: 50, color: C.blue}}>{t('With a policy: 2.3 h', '有規範：2.3 小時')}</div>
+          <div style={{fontFamily: F, fontWeight: 700, fontSize: 50, color: C.sub}}>{t('Without: 1.7 h', '沒有規範：1.7 小時')}</div>
         </Pop>
       </div>);
     }
     case 7:
       return at(250, <div>
-        {[['1.', 'Pick one weekly task.', C.ink], ['2.', 'Let AI draft it.', C.ink], ['3.', 'You stay the teacher.', C.blue]].map(([n, t, c], k) =>
-          <Pop key={t} delay={lead - 6 + 4 + k * 30}><div style={{fontFamily: F, fontWeight: 700, fontSize: 92, color: c, lineHeight: 1.15, marginBottom: 14}}>
-            <span style={{color: C.orange}}>{n}</span> {t}</div></Pop>)}
+        {[['1.', t('Pick one weekly task.', '挑一件每週的工作。'), C.ink], ['2.', t('Let AI draft it.', '讓 AI 打草稿。'), C.ink], ['3.', t('You stay the teacher.', '老師，還是你。'), C.blue]].map(([n, txt, c], k) =>
+          <Pop key={txt} delay={lead - 6 + 4 + k * 30}><div style={{fontFamily: F, fontWeight: 700, fontSize: 92, color: c, lineHeight: 1.15, marginBottom: 14}}>
+            <span style={{color: C.orange}}>{n}</span> {txt}</div></Pop>)}
       </div>);
     case 8:
       return at(520, <Pop delay={lead - 6 + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
-        <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
-        <Chip bg={C.yellow}>your learning pal</Chip>
-        <div style={{fontFamily: F, fontWeight: 600, fontSize: 34, color: C.lblue, marginTop: 14, textAlign: 'center'}}>Source: Gallup &amp; Walton Family Foundation (2025),<br />Teaching for Tomorrow</div>
+        {LANG === 'zh'
+          ? <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+              <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1}}>吼<span style={{color: C.yellow}}>伴</span></div>
+              <div style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
+            </div>
+          : <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>}
+        <Chip bg={C.yellow}>{t('your learning pal', '你的學習夥伴')}</Chip>
+        <div style={{fontFamily: F, fontWeight: 600, fontSize: 34, color: C.lblue, marginTop: 14, textAlign: 'center'}}>{t('Source: Gallup & Walton Family Foundation (2025),', '資料來源：蓋洛普與沃爾頓家族基金會（2025），')}<br />Teaching for Tomorrow</div>
       </Pop>);
     default:
       return null;
@@ -406,6 +421,7 @@ const sfx = (name: string, at: number, volume = 0.5) => (
 );
 
 export const AiSixWeeks: React.FC<{voice: Voice}> = ({voice}) => {
+  LANG = voice === 'zh' ? 'zh' : 'en';
   const SCENES = buildScenes(voice);
   const TE_DURATION = aiDuration(voice);
   return (

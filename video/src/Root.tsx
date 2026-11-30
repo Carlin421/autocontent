@@ -26,6 +26,8 @@ export const RemotionRoot: React.FC = () => (
     ))}
     <Composition id="roarpal-ai-six-weeks-puck" component={AiSixWeeks} durationInFrames={aiDuration('puck')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
+    <Composition id="roarpal-ai-six-weeks-zh" component={AiSixWeeks} durationInFrames={aiDuration('zh')}
+      fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
     <Composition id="roarpal-teens-ai-gap-puck" component={TeensAiGap} durationInFrames={tgDuration('puck')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
   </>
