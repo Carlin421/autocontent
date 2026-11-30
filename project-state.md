@@ -2,6 +2,12 @@
 
 _Last updated: 2026-11-30_
 
+## Strategy update (2026-11-30, supersedes the generic "Fact Gap" niche)
+- The content serves the owner's AI educational game platform for elementary school (in development).
+- Market: US, English. Taiwan is handled separately by the owner on Threads.
+- Topics: education plus AI. Goal: pre-launch audience, then waitlist sign-ups.
+- Plan: `strategy/content-plan.md`. The receipt-lottery video is now a pipeline pilot, not on-strategy content.
+
 ## Confirmed decisions
 - Market: English-language, global audience.
 - Positioning (X): "Data proves what you didn't know" — every video is built on one surprising, sourced number or fact.
