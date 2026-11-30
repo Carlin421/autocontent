@@ -27,7 +27,7 @@ const FPS = 30;
 const GAP = 0.3;
 const WIPE = 10; // frames of circle wipe overlapping the previous scene
 
-type Pose = 'talk' | 'sign-try' | 'sit' | 'aha' | 'write' | 'peek' | 'wave' | 'cringe' | 'sleep' | 'sign' | 'read' | 'teacher' | 'scientist' | 'detective' | 'grad';
+type Pose = string; // file under public/mascot/ without .png (model B lives in b/ plus our own B poses)
 type Cfg = {
   bg: string; capPos: 'top' | 'mid' | 'none' | 'headline'; capColor: string; capHl: string;
   mascot?: {pose: Pose; x: number; y: number; h: number; flip?: boolean; halo?: boolean; sign?: string};
@@ -35,15 +35,15 @@ type Cfg = {
 };
 // Mascot box: x,y = top-left, h = height (width auto). Safe area: x < 918 for key content, y < 1536.
 const CFG: Cfg[] = [
-  {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek', x: 300, y: 1230, h: 330}, wipeFrom: [540, 1400]},
-  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'wave', x: 60, y: 1060, h: 460}, wipeFrom: [250, 1250]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'read', x: 560, y: 1090, h: 430}, wipeFrom: [760, 1300]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'talk', x: 40, y: 1150, h: 380}, wipeFrom: [200, 1350]},
+  {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/wonder', x: 330, y: 1150, h: 380}, wipeFrom: [540, 1400]},
+  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'scientist', x: 60, y: 1050, h: 470}, wipeFrom: [250, 1250]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/search', x: 520, y: 1110, h: 410}, wipeFrom: [760, 1300]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'write', x: 40, y: 1130, h: 400}, wipeFrom: [200, 1350]},
   {bg: C.white, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [330, 900]},
   {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [700, 900]},
-  {bg: C.lorange, capPos: 'mid', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk', x: 590, y: 1180, h: 340}, wipeFrom: [720, 1350]},
-  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'sign', x: 250, y: 960, h: 560, sign: 'Try it!'}, wipeFrom: [540, 1250]},
-  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk', x: 300, y: 1000, h: 520}, wipeFrom: [540, 1250]},
+  {bg: C.lorange, capPos: 'mid', capColor: C.ink, capHl: C.blue, mascot: {pose: 'aha', x: 560, y: 1190, h: 330}, wipeFrom: [720, 1350]},
+  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'grad', x: 290, y: 1020, h: 500, halo: true}, wipeFrom: [540, 1250]},
+  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/wave', x: 290, y: 1010, h: 500}, wipeFrom: [540, 1250]},
 ];
 
 const buildScenes = (voice: Voice) => {
@@ -168,7 +168,7 @@ const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; env: number
             <TalkOverlay open={open} blink={blink} />
           </div>
         : <div style={{position: 'relative', height: '100%'}}>
-            <Img src={staticFile(`mascot/${m.pose}.png`)} style={{height: '100%', position: 'relative'}} />
+            <Img src={staticFile(`mascot/${m.pose}.png`)} style={{height: '100%', position: 'relative', filter: 'drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)'}} />
             {m.sign && <div style={{position: 'absolute', left: '12%', top: '58%', width: '72%', height: '20%', display: 'flex',
               alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 700, fontSize: m.h * 0.1, color: C.blue,
               transform: 'rotate(-2deg)'}}>{m.sign}</div>}
@@ -226,7 +226,7 @@ const Bar: React.FC<{label: string; from: number; to: number; color: string; sta
       <div style={{height: H + 300, width: 200, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', position: 'relative'}}>
         {rider && <div style={{position: 'absolute', bottom: (v / 100) * H + 96, opacity: ride,
           transform: `translateY(${(1 - ride) * -80}px)`}}>
-          <Img src={staticFile(`mascot/${rider.pose}.png`)} style={{height: rider.h}} /></div>}
+          <Img src={staticFile(`mascot/${rider.pose}.png`)} style={{height: rider.h, filter: 'drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)'}} /></div>}
         {win && <Pop delay={start + 24} style={{position: 'absolute', bottom: (v / 100) * H + 110, right: -60}}><StarSvg size={110} /></Pop>}
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 84, color: dim ? C.grey : C.ink, marginBottom: 8}}>{Math.round(v)}%</div>
         <div style={{width: '100%', height: (v / 100) * H, background: dim ? C.grey : color, border: ink(6), borderRadius: 26,
@@ -306,7 +306,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <Chip bg={C.lblue}>⏱ 5 minutes later</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
-          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'wave', h: 230, delay: lead - 6 + 32}} />
+          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'sit', h: 230, delay: lead - 6 + 32}} />
           <Bar label="B · recalled" from={0} to={71} color={C.orange} start={lead - 6 + 12} />
         </div>
       </div>, 70, 70);
@@ -315,7 +315,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <Chip bg={C.white}>📅 1 week later</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
-          <Bar label="A · reread" from={83} to={40} color={C.blue} start={swap} dim rider={{pose: 'cringe', h: 220, delay: swap + 18}} />
+          <Bar label="A · reread" from={83} to={40} color={C.blue} start={swap} dim rider={{pose: 'b/pencil-drop', h: 210, delay: swap + 18}} />
           <Bar label="B · recalled" from={71} to={61} color={C.orange} start={swap} win />
         </div>
       </div>, 70, 70);
