@@ -1,0 +1,22 @@
+# Roarpal #1: Reading it 14 times lost to reading it 3 times
+
+- Series: A (learning science). Audience: US teachers and parents. Tone: playful. Mascot: Roarpal dino.
+- Render: `production/renders/roarpal-01_testing-effect_v2.mp4` (41 s, 1080x1920, -14 LUFS). Composition: `video/src/roarpal/TestingEffect.tsx`.
+- Voice: Kokoro `am_michael`, speed 1.08 (placeholder until the owner picks a voice).
+
+## Facts (verified against the original PDF)
+Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. *Psychological Science*, 17(3), 249–255. Experiment 2:
+- 180 Washington University undergraduates, ages 18–24.
+- Repeated study (SSSS): four 5-minute study periods, passage read 14.2 times on average.
+- Repeated test (STTT): one study period (read 3.4 times), then three free-recall tests, no feedback.
+- Final test after 5 min: SSSS 83% vs STTT 71% of idea units recalled.
+- Final test after 1 week: STTT 61% vs SSSS 40%.
+- The participants were college students, not children; the video says "college students".
+
+## Draft title and description
+**Title:** Reading it 14 times lost to reading it 3 times 🦖
+
+**Description:**
+In a 2006 study, college students who read a passage once (about 3 times) and then practiced recalling it remembered 61% a week later. Students who just reread it (about 14 times) remembered 40%. Pulling information out of memory is what makes it stick: retrieval practice.
+
+Source: Roediger & Karpicke (2006), "Test-Enhanced Learning", Psychological Science 17(3), 249–255. https://doi.org/10.1111/j.1467-9280.2006.01693.x
