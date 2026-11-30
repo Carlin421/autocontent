@@ -107,3 +107,18 @@ All four domain types and the YouTube handle are free; web search found no same-
 | Smartosaurus, Classosaurus, Studysaur, Rawrbit | also fully free (Rawrbit: short, "rawr" + "bit") |
 Taken (.com and/or YouTube): Quizosaur, Brainosaur, Learnosaurus, Doodlesaur, Scribblesaurus, TinyRex, TinyArms, Chompy, Stompy.
 "Lessonaroo" no longer fits if the mascot is a dinosaur.
+
+## Shorter names (owner: the names above are too long), checked 2026-11-30
+- 4–6 letter coinages (Sauri, Dinku, Nibby, Scribo, Saurio, Tiko, Fozzi, Bronti, Steggy…): almost all taken on .com and .app; only 5 had a free YouTube handle.
+- **7–8 letter compounds, fully free** (.com, play/get .com, .app, YouTube), no same-name product found:
+
+| Name | Meaning | Notes |
+|---|---|---|
+| **Pensaur** | pen + saur | ties to the pencil mascot; 2 syllables |
+| **Nibsaur** | nib (pencil tip) + saur | cute, "nibble" feel |
+| **Yaysaur** | "yay!" + saur | joyful |
+| Rawrpen | rawr + pen | — |
+| Rawrdle | rawr + doodle | sounds like a Wordle clone ("-dle" games) |
+| Pipsaur, Bopsaur, Inkysaur | — | backups |
+
+- Caveat: the "-saur" ending echoes Pokémon's Bulbasaur line, though it is a generic Greek root ("lizard"). Pipsaur and Bopsaur sound the most Pokémon-like.
