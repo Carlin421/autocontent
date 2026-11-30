@@ -16,7 +16,7 @@ Every video is built from one verified, sourced fact. Scripts, voiceover text, p
 | `production/assets/` | Brand images (avatar, banner, covers, carousel) and mascot source images. |
 | `production/renders/` | Finished videos. |
 | `video/` | Remotion (React) project that renders the videos. One composition per episode in `video/src/roarpal/`. |
-| `tools/` | Voiceover (`make_vo.py`), owner recordings → per-line audio (`split_recording.py`), render + loudness (`render.sh`), sound effects, name checks. |
+| `tools/` | Scene preview sheets (`preview.sh`), voiceover (`make_vo.py`), owner recordings → per-line audio (`split_recording.py`), render + loudness (`render.sh`), sound effects, name checks. |
 | `knowledge/` | Motion design standards used in reviews. |
 | `project-state.md` | Running log of decisions, status and open questions. |
 
@@ -26,7 +26,17 @@ Every video is built from one verified, sourced fact. Scripts, voiceover text, p
 |---|---|---|
 | 01 | [Reading it 14× lost to reading it 3×](episodes/roarpal-01_testing-effect/) (retrieval practice) | final |
 | 02 | [Teachers using AI weekly get ~6 weeks a year back](episodes/roarpal-02_ai-six-weeks/) (Gallup 2025) | reviewed, ready for owner check |
-| 03 | [Parents think ~half of teens use AI chatbots; teens say 64%](episodes/roarpal-03_teens-ai-gap/) (Pew 2026) | v1, review next |
+| 03 | [Parents think ~half of teens use AI chatbots; teens say 64%](episodes/roarpal-03_teens-ai-gap/) (Pew 2026) | reviewed, ready for owner check |
+| 04 | [I asked AI to make a 3rd-grade fractions game](episodes/roarpal-04_ai-fractions-test/) (our own test) | waiting for the ChatGPT test run |
+| 05 | [Spread it out: almost 3× the words](episodes/roarpal-05_spacing/) (Sobel et al. 2011, 5th graders) | v1, in review |
+| 06 | [Myth check: pen vs laptop notes](episodes/roarpal-06_laptop-notes-myth/) (Mueller & Oppenheimer 2014; Urry et al. 2021) | v1, in review |
+| 07 | [Same problems, shuffled: 38% → 61%](episodes/roarpal-07_interleaving/) (Rohrer et al. 2020, 7th grade) | v1, in review |
+| 08 | [Quiz before the lesson, with one catch](episodes/roarpal-08_pretesting/) (Yu et al. 2025, ages 5–6) | v1, in review |
+| 10 | [Most kids ask a trusted adult first; homework is the exception](episodes/roarpal-10_kids-chatbots/) (Common Sense Media 2026) | v1, in review |
+| 11 | [Do learning games work? The honest answer](episodes/roarpal-11_learning-games/) (Clark et al. 2016; Tokac et al. 2019) | v1, in review |
+
+Chinese versions (Taiwan) exist for #1–#3 with a placeholder voice; they wait for the owner's recording.
+New episodes are built on the episode engine: `video/src/roarpal/Engine.tsx` + one config in `video/src/roarpal/eps/`.
 
 Upcoming topics: `strategy/video-calendar.md`.
 
