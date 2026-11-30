@@ -76,3 +76,16 @@ Checked: .com via Verisign RDAP, YouTube handle via a 404 check, and a web searc
 
 About 70 other candidates had the .com and/or the YouTube handle taken (e.g. Recessly, RecessLab, PlayBell, QuizBop, BrainBop, Kidcade, Learnaroo, ChalkPlay).
 Script: `tools/namecheck.sh` (curl RDAP + YouTube).
+
+## Round 2: names from scratch (owner: LinkEdu is barely used; start from zero)
+Criteria: 2–4 syllables, coined (ownable), easy to say and spell from a classroom, game feel, no "AI" in the name.
+Finding: nearly every short coined .com (4–6 letters) is registered or parked. Real precedent: Kahoot! launched on kahoot.it; many startups use getX.com, playX.com or X.app.
+Tool: `tools/namecheck2.sh` (.com, play<name>.com, get<name>.com, <name>.app, YouTube).
+
+| Name | .com | play/get .com | .app | YouTube | Web conflicts | Notes |
+|---|---|---|---|---|---|---|
+| **Lessonaroo** | free | free | free | free | none (similar: Readaroo student game, Llamaroo AI tool) | built-in kangaroo mascot "Roo" |
+| **LessonBop** | free | free | free | free | small "StudyBop" page | "bop" = catchy hit |
+| Classaroo | taken | free | free | free | none | mascot; .com taken |
+| Hoorayo | taken | free | free | free | none | joy/celebration; hooray/hurray spelling ambiguity |
+| ChalkBop, LessonFizz, HoorayBop, Recessaroo | free | free | free | free | none | backups |
