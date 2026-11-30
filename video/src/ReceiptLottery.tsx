@@ -323,12 +323,12 @@ const Flow: React.FC = () => {
   );
 };
 
-const Outro: React.FC<{text: string}> = ({text}) => {
+const Outro: React.FC<{text: string; icon?: string}> = ({text, icon = '👛'}) => {
   const w = useIn(0, 14);
   return <>
     <Caption text={text} size={104} top={330} />
     <PaperBits count={14} seed="out" mode="burst" originY={1080} />
-    <div style={{position: 'absolute', top: 980, left: 0, width: 960, textAlign: 'center', fontFamily: EMOJI, fontSize: 200, opacity: w, transform: `scale(${0.92 + 0.08 * w})`}}>👛</div>
+    <div style={{position: 'absolute', top: 980, left: 0, width: 960, textAlign: 'center', fontFamily: EMOJI, fontSize: 200, opacity: w, transform: `scale(${0.92 + 0.08 * w})`}}>{icon}</div>
     <div style={{position: 'absolute', top: 1360, left: 70, right: 180, fontFamily: BODY, fontSize: 34, color: C.muted, textAlign: 'center'}}>{FACTS.sources} ↓</div>
   </>;
 };
@@ -377,7 +377,7 @@ export const ReceiptLottery: React.FC<{tone: ToneScript}> = ({tone}) => {
         {seq('rice', <><Caption text={tone.riceBall} size={96} /><RiceBall /></>)}
         {seq('twist', <Glitch><Caption text={tone.twist} size={124} top={420} /><Year /></Glitch>)}
         {seq('mech', <><Caption text={tone.mechanism} size={84} top={220} /><Flow /></>)}
-        {seq('outro', <Outro text={tone.outro} />)}
+        {seq('outro', <Outro text={tone.outro} icon={tone.outroIcon} />)}
       </Camera>
       <Progress />
       <Sound />

@@ -10,6 +10,7 @@ export type ToneScript = {
   twist: string;       // S5
   mechanism: string;   // S6 caption under the flow diagram
   outro: string;       // S7
+  outroIcon?: string;  // emoji shown under the outro line
 };
 
 export const TONES: ToneScript[] = [
@@ -47,6 +48,15 @@ export const TONES: ToneScript[] = [
     outro: 'Go check your wallet. Oh wait — you’re not in Taiwan.',
   },
 ];
+// Ending variant for an A/B test: same video, the outro asks a question instead of the joke.
+const playful = TONES.find((t) => t.id === 'playful')!;
+TONES.push({
+  ...playful,
+  id: 'playful-question',
+  label: 'C · Playful (question ending)',
+  outro: 'Would this work in *your* *country?*',
+  outroIcon: '🌍',
+});
 
 export const FACTS = {
   prizeNtd: 10_000_000,

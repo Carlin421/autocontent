@@ -32,10 +32,10 @@ _Last updated: 2026-11-30_
 - Motion standards: `knowledge/motion/video-motion-standards.md`, adapted from Emil Kowalski's skills
   (vendored, MIT, `tools/vendor/emil-skills/`). Rubric dimension 12 = motion craft.
 - Playful v4 (`production/renders/receipt-lottery_playful_v4.mp4`, 22 s, -14.6 LUFS): review synthesis plus motion pass.
+- Question-ending variant rendered for an A/B test: `experiments/EXP-001_ending-joke-vs-question.md`.
 - Render with `tools/render.sh <composition> <out.mp4>` (Remotion render plus loudness normalisation).
 
 ## Open questions for the owner
-- Ending: keep the "you're not in Taiwan" joke, or end on a loop or a question (reviewers disagree).
 - Voiceover: needs a TTS provider (for example ElevenLabs) plus network access, or the owner's own recording.
 - Visual style feedback.
 - Channel and account setup (YouTube channel, Instagram professional account).
