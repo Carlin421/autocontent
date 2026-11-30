@@ -1,7 +1,7 @@
 # Roarpal #1: Reading it 14 times lost to reading it 3 times
 
 - Series: A (learning science). Audience: US teachers and parents. Tone: playful. Mascot: Roarpal dino.
-- Render: `production/renders/roarpal-01_testing-effect_v3.mp4` (41 s, 1080x1920, -14 LUFS). Composition: `video/src/roarpal/TestingEffect.tsx`.
+- Render: `production/renders/roarpal-01_testing-effect_v4_{puck,heart}.mp4` (39–40 s, 1080x1920, -14 LUFS). Composition: `video/src/roarpal/TestingEffect.tsx`.
 - Voice: Kokoro `am_michael`, speed 1.08 (placeholder until the owner picks a voice).
 
 ## Facts (verified against the original PDF)
@@ -24,3 +24,4 @@ Source: Roediger & Karpicke (2006), "Test-Enhanced Learning", Psychological Scie
 ## Versions
 - v2: first full cut (varied layouts, talking mascot, hook headline). Reviewed by Sonnet + Fable: `reviews/2026-11-30_roarpal-01_v2_*.md`.
 - v3: fixes from `reviews/2026-11-30_roarpal-01_v2_synthesis.md` (new ending line, bigger labels and source, students split into groups, livelier mouth, earlier scene entrances, -1.5 dBTP limit). Open: canonical mascot model, voice choice.
+- v4: model A poses only (B poses swapped out until regenerated); two voice versions, Kokoro am_puck and af_heart (`tools/make_vo.py`).

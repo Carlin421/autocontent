@@ -166,3 +166,8 @@ Notes:
   2. "-pal" evokes PayPal; mild, and an unrelated category.
   3. Decide whether the mascot is *named* Roarpal, or Roarpal is the species/concept and each kid's dino gets its own name.
 - Next: USPTO + TIPO checks; buy roarpal.com (+ roarpals.com optional); reserve @roarpal on YouTube, Instagram, TikTok and Threads.
+
+## Decisions (2026-11-30, owner)
+- Brand: **Roarpal / 吼伴**, tagline "your learning pal".
+- Official mascot: **model A** (round head, rounded petal spikes, no snout). Comparison: `production/assets/mascot/refs/model-A-vs-B.png`. Prompts for missing poses: `production/assets/mascot/PROMPTS-A.md`.
+- Voice: owner comparing Kokoro **am_puck** vs **af_heart** on video #1.

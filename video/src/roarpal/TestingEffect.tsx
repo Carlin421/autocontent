@@ -8,8 +8,12 @@ import '@fontsource/fredoka/700.css';
 import {
   AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
-import LINES from './te-lines.json';
-import MOUTH from './te-mouth.json';
+import PUCK from './te-puck.json';
+import HEART from './te-heart.json';
+import MICHAEL from './te-michael.json';
+
+export type Voice = 'puck' | 'heart' | 'michael';
+const VOICES: Record<Voice, {id: string; caption: string; dur: number; mouth: number[]}[]> = {puck: PUCK, heart: HEART, michael: MICHAEL};
 
 const C = {
   ink: '#1D1B3A', sub: '#3D3A5C', blue: '#2B5CFF', dblue: '#1F47CC', orange: '#FF7A1A', face: '#FF8101',
@@ -23,35 +27,39 @@ const FPS = 30;
 const GAP = 0.3;
 const WIPE = 10; // frames of circle wipe overlapping the previous scene
 
-type Pose = 'talk' | 'sit' | 'aha' | 'write' | 'peek' | 'wave' | 'cringe' | 'sleep' | 'sign' | 'read' | 'teacher' | 'scientist' | 'detective' | 'grad';
+type Pose = 'talk' | 'sign-try' | 'sit' | 'aha' | 'write' | 'peek' | 'wave' | 'cringe' | 'sleep' | 'sign' | 'read' | 'teacher' | 'scientist' | 'detective' | 'grad';
 type Cfg = {
   bg: string; capPos: 'top' | 'mid' | 'none' | 'headline'; capColor: string; capHl: string;
-  mascot?: {pose: Pose; x: number; y: number; h: number; flip?: boolean; halo?: boolean};
+  mascot?: {pose: Pose; x: number; y: number; h: number; flip?: boolean; halo?: boolean; sign?: string};
   wipeFrom: [number, number];
 };
 // Mascot box: x,y = top-left, h = height (width auto). Safe area: x < 918 for key content, y < 1536.
 const CFG: Cfg[] = [
   {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek', x: 300, y: 1230, h: 330}, wipeFrom: [540, 1400]},
-  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'scientist', x: 60, y: 1050, h: 470}, wipeFrom: [250, 1250]},
+  {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'wave', x: 60, y: 1060, h: 460}, wipeFrom: [250, 1250]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'read', x: 560, y: 1090, h: 430}, wipeFrom: [760, 1300]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'write', x: 40, y: 1130, h: 400}, wipeFrom: [200, 1350]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'talk', x: 40, y: 1150, h: 380}, wipeFrom: [200, 1350]},
   {bg: C.white, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [330, 900]},
   {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [700, 900]},
-  {bg: C.lorange, capPos: 'mid', capColor: C.ink, capHl: C.blue, mascot: {pose: 'aha', x: 560, y: 1190, h: 330}, wipeFrom: [720, 1350]},
-  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'grad', x: 290, y: 1020, h: 500, halo: true}, wipeFrom: [540, 1250]},
+  {bg: C.lorange, capPos: 'mid', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk', x: 590, y: 1180, h: 340}, wipeFrom: [720, 1350]},
+  {bg: C.yellow, capPos: 'none', capColor: C.ink, capHl: C.blue, mascot: {pose: 'sign', x: 250, y: 960, h: 560, sign: 'Try it!'}, wipeFrom: [540, 1250]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk', x: 300, y: 1000, h: 520}, wipeFrom: [540, 1250]},
 ];
 
-const SCENES = (() => {
+const buildScenes = (voice: Voice) => {
+  const lines = VOICES[voice];
   let t = 0;
-  return LINES.map((l, i) => {
-    const len = Math.ceil((l.dur + GAP + (i === LINES.length - 1 ? 1.4 : 0)) * FPS);
+  return lines.map((l, i) => {
+    const len = Math.ceil((l.dur + GAP + (i === lines.length - 1 ? 1.4 : 0)) * FPS);
     const s = {...l, from: t, len, cfg: CFG[i]};
     t += len;
     return s;
   });
-})();
-export const TE_DURATION = SCENES[SCENES.length - 1].from + SCENES[SCENES.length - 1].len;
+};
+export const teDuration = (voice: Voice) => {
+  const sc = buildScenes(voice);
+  return sc[sc.length - 1].from + sc[sc.length - 1].len;
+};
 
 const ink = (w = 4) => `${w}px solid ${C.ink}`;
 const card = (extra: React.CSSProperties = {}): React.CSSProperties => ({
@@ -136,10 +144,9 @@ const TalkOverlay: React.FC<{open: number; blink: boolean}> = ({open, blink}) =>
   );
 };
 
-const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; lineId: string; seed: number}> = ({m, lead, lineId, seed}) => {
+const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; env: number[]; seed: number}> = ({m, lead, env, seed}) => {
   const frame = useCurrentFrame();
   const enter = spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
-  const env = (MOUTH as Record<string, number[]>)[lineId] || [];
   const k = frame - lead;
   const raw = m.pose === 'talk' && k >= 0 && k < env.length ? env[k] : 0;
   // shaped envelope: gamma lift plus per-frame variation so loud stretches don't freeze in one open shape
@@ -160,7 +167,12 @@ const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; lineId: str
             <Img src={staticFile('mascot/talk-base.png')} style={{width: '100%', height: '100%'}} />
             <TalkOverlay open={open} blink={blink} />
           </div>
-        : <Img src={staticFile(`mascot/${m.pose}.png`)} style={{height: '100%', position: 'relative'}} />}
+        : <div style={{position: 'relative', height: '100%'}}>
+            <Img src={staticFile(`mascot/${m.pose}.png`)} style={{height: '100%', position: 'relative'}} />
+            {m.sign && <div style={{position: 'absolute', left: '12%', top: '58%', width: '72%', height: '20%', display: 'flex',
+              alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 700, fontSize: m.h * 0.1, color: C.blue,
+              transform: 'rotate(-2deg)'}}>{m.sign}</div>}
+          </div>}
     </div>
   );
 };
@@ -294,7 +306,7 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
       return at(420, <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <Chip bg={C.lblue}>⏱ 5 minutes later</Chip>
         <div style={{display: 'flex', gap: 80, marginTop: 10}}>
-          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'sit', h: 220, delay: lead - 6 + 32}} />
+          <Bar label="A · reread" from={0} to={83} color={C.blue} start={lead - 6 + 8} rider={{pose: 'wave', h: 230, delay: lead - 6 + 32}} />
           <Bar label="B · recalled" from={0} to={71} color={C.orange} start={lead - 6 + 12} />
         </div>
       </div>, 70, 70);
@@ -354,16 +366,19 @@ const Wipe: React.FC<{from: [number, number]; enabled: boolean; children: React.
   return <AbsoluteFill style={{clipPath: `circle(${r}px at ${from[0]}px ${from[1]}px)`}}>{children}</AbsoluteFill>;
 };
 
-const Progress: React.FC = () => {
+const Progress: React.FC<{total: number}> = ({total}) => {
   const frame = useCurrentFrame();
-  return <div style={{position: 'absolute', top: 0, left: 0, height: 12, width: `${(frame / TE_DURATION) * 100}%`, background: C.orange}} />;
+  return <div style={{position: 'absolute', top: 0, left: 0, height: 12, width: `${(frame / total) * 100}%`, background: C.orange}} />;
 };
 
 const sfx = (name: string, at: number, volume = 0.5) => (
   <Sequence key={`${name}-${at}`} from={at} durationInFrames={45}><Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} /></Sequence>
 );
 
-export const TestingEffect: React.FC = () => (
+export const TestingEffect: React.FC<{voice: Voice}> = ({voice}) => {
+  const SCENES = buildScenes(voice);
+  const TE_DURATION = teDuration(voice);
+  return (
   <AbsoluteFill style={{background: C.bg}}>
     {SCENES.map((s, i) => {
       const lead = i === 0 ? 0 : WIPE;
@@ -373,16 +388,17 @@ export const TestingEffect: React.FC = () => (
             <SceneBg color={s.cfg.bg} />
             <Visual i={i} len={s.len} lead={lead} />
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={s.cfg} />
-            {s.cfg.mascot && <Mascot m={s.cfg.mascot} lead={lead} lineId={s.id} seed={i} />}
+            {s.cfg.mascot && <Mascot m={s.cfg.mascot} lead={lead} env={s.mouth} seed={i} />}
           </Wipe>
         </Sequence>
       );
     })}
-    {SCENES.map((s) => <Sequence key={`vo-${s.id}`} from={s.from} durationInFrames={s.len}><Audio src={staticFile(`vo/${s.id}.wav`)} /></Sequence>)}
+    {SCENES.map((s) => <Sequence key={`vo-${s.id}`} from={s.from} durationInFrames={s.len}><Audio src={staticFile(`vo/${voice}/${s.id}.wav`)} /></Sequence>)}
     <Audio src={staticFile('sfx/beat.wav')} loop volume={(f) => interpolate(f, [0, 10, TE_DURATION - 20, TE_DURATION], [0, 0.09, 0.09, 0], clamp)} />
     {SCENES.slice(1).map((s) => sfx('whoosh', s.from - WIPE, 0.35))}
     {sfx('ding', SCENES[5].from + 24 + 24, 0.6)}
     {sfx('thud', SCENES[5].from + 24 + 18, 0.5)}
-    <Progress />
+    <Progress total={TE_DURATION} />
   </AbsoluteFill>
-);
+  );
+};
