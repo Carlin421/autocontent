@@ -35,8 +35,8 @@ type Cfg = {
 const CFG: Cfg[] = [
   {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 270, y: 1146, h: 360}, wipeFrom: [540, 1400]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/point', x: 40, y: 1080, h: 440}, wipeFrom: [250, 1250]},
-  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk-b', x: 40, y: 1120, h: 400}, wipeFrom: [200, 1300]},
-  {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/cheer', x: 560, y: 1150, h: 380}, wipeFrom: [760, 1350]},
+  {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk-b', x: 40, y: 1080, h: 400}, wipeFrom: [200, 1300]},
+  {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/cheer', x: 580, y: 1110, h: 380}, wipeFrom: [760, 1350]},
   {bg: C.white, capPos: 'top', capColor: C.ink, capHl: C.blue, wipeFrom: [330, 900]},
   {bg: C.lorange, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'talk-b', x: 40, y: 1130, h: 390}, wipeFrom: [200, 1330]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/wonder', x: 560, y: 1130, h: 390}, wipeFrom: [760, 1330]},
@@ -242,7 +242,7 @@ const Bar: React.FC<{label: string; from: number; to: number; color: string; sta
 
 // ---------- scene visuals ----------
 const Foot: React.FC<{text?: string}> = ({text = "Teachers' own estimates · Gallup & Walton Family Foundation, 2025"}) => (
-  <div style={{position: 'absolute', left: 70, right: 170, top: 1470, fontFamily: F, fontWeight: 600, fontSize: 30, color: C.sub}}>{text}</div>
+  <div style={{position: 'absolute', left: 70, right: 170, top: 1515, fontFamily: F, fontWeight: 600, fontSize: 28, color: C.sub}}>{text}</div>
 );
 const Person: React.FC<{color: string; size?: number}> = ({color, size = 120}) => (
   <svg width={size} height={size * 1.3} viewBox="0 0 100 130">
@@ -321,12 +321,12 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
     }
     case 4: { // weekly vs monthly users
       const row = (label: string, hrs: number, color: string, d: number) => {
-        const w = interpolate(frame, [d, d + 24], [0, hrs / 6.5], {...clamp, easing: EASE_OUT});
+        const w = interpolate(frame, [d, d + 24], [0, hrs / 8], {...clamp, easing: EASE_OUT});
         return <div style={{marginBottom: 50}}>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 56, color: C.ink, marginBottom: 14}}>{label}</div>
           <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
             <div style={{height: 110, width: `${w * 100}%`, background: color, border: ink(6), borderRadius: 24, boxShadow: `0 8px 0 ${C.ink}`}} />
-            <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.ink, opacity: w > 0.05 ? 1 : 0}}>{(w * 6.5).toFixed(1)} h</div>
+            <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.ink, whiteSpace: 'nowrap', opacity: w > 0.05 ? 1 : 0}}>{(w * 8).toFixed(1)} h</div>
           </div>
         </div>;
       };
