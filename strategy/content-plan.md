@@ -39,10 +39,13 @@ Evidence status: ✅ primary or strong secondary source found · ⚠️ secondar
 ## Recommended order
 1 → 4 → 6 → 8: one from each series, to see which series the audience prefers.
 
+## Decisions (2026-11-30)
+- Audience: teachers primary, parents secondary (owner agreed); homeschool parents to be tested as a third audience.
+- Visual identity: match LinkEdu Game (see `strategy/brand-and-audience.md`).
+- Soft sell: value first; the product appears in roughly 1 of 5 videos.
+
 ## Open questions for the owner
-- Confirm the audience split (teachers primary, parents secondary).
-- Channel name: product brand or a separate content brand? Candidates (availability unchecked): Recess Lab, The Learning Gap, Play to Learn Lab.
-- Visual identity: keep the dark/yellow style, or a brighter, more classroom-friendly palette?
+- Channel name: LinkEdu, or a content brand endorsed by LinkEdu (see the name check in `brand-and-audience.md`).
 
 ## Sources
 - Gallup / Walton Family Foundation (2025): https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx
