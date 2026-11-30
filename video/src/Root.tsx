@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {ReceiptLottery, DURATION} from './ReceiptLottery';
 import {TONES} from './scripts';
+import {TestingEffect, TE_DURATION} from './roarpal/TestingEffect';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -17,5 +18,6 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{tone: t}}
       />
     ))}
+    <Composition id="roarpal-testing-effect" component={TestingEffect} durationInFrames={TE_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
