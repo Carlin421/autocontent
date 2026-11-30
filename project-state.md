@@ -2,6 +2,10 @@
 
 _Last updated: 2026-11-30_
 
+## Growth stance (owner, 2026-11-30)
+- Early goal: **maximum exposure and traffic**. Post often, on every short-video platform, and test fast.
+- **Chinese version** (Taiwan): separate account; the owner records the Chinese narration; captions in the jf open 粉圓 font (`video/public/fonts/huninn.ttf`, OFL). Recording script for #1: `production/scripts/zh/roarpal-01_zh_錄音稿.md`.
+
 ## Status (2026-11-30)
 - **Video #1 final:** `production/renders/roarpal-01_testing-effect_v7_puck.mp4` (Puck voice, mascot model B). Title, description and sources: `production/scripts/roarpal-01_testing-effect.md`. Heart version is the EXP-002 variant.
 - **Owner to do before publishing:** USPTO + TIPO trademark checks for Roarpal / 吼伴; buy roarpal.com; reserve @roarpal on YouTube, Instagram, TikTok and Threads; publish video #1; post the Heart version as a Trial Reel.
