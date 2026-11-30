@@ -36,7 +36,8 @@ _Last updated: 2026-11-30_
 - Render with `tools/render.sh <composition> <out.mp4>` (Remotion render plus loudness normalisation).
 
 ## Open questions for the owner
-- Voiceover: needs a TTS provider (for example ElevenLabs) plus network access, or the owner's own recording.
+- Voice: pick one of the Kokoro samples in `production/assets/voice-samples/` (owner approved running Kokoro locally on 2026-11-30).
+- Monetization goal: drive traffic to the owner's own product or service? What is it? (This shapes the niche and the channel name.)
 - Visual style feedback.
 - Channel and account setup (YouTube channel, Instagram professional account).
 - Monthly tool budget (suggested cap: US$50; ElevenLabs about US$22/month for voice cloning).
@@ -44,6 +45,7 @@ _Last updated: 2026-11-30_
 ## Known limits
 - The container cannot reach YouTube, TikTok, Instagram, Threads, Google Trends, or HuggingFace.
 - No TTS, image-generation, or video-generation API keys.
+- Local TTS works: Kokoro-82M (Apache-2.0) through `tools/tts.py` (pip `kokoro-onnx`; model files from the kokoro-onnx GitHub release, ~350 MB, kept outside the repo). It has stock voices only; no cloning.
 - Audio is a synthesized placeholder (`tools/make_sfx.py`); a licensed music track and a voice are still needed.
 
 ## How to render
