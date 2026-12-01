@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | v3 (review fixes + faster pacing), waiting for the owner's check |
+| Status | v5 (hook v2 + retention pass on the engine), waiting for the owner's check |
 | Linear | ZAN-25 |
 | Video | `production/renders/roarpal-02_ai-six-weeks_v5_puck.mp4` |
 | Composition | engine config `video/src/roarpal/eps/ai-six-weeks.ts` (older hand-built version kept as `*-legacy-*`) |

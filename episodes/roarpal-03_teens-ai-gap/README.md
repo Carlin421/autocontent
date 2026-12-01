@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | v2 (review fixes applied), waiting for the owner's check |
+| Status | v4 (hook v2 + retention pass on the engine), waiting for the owner's check |
 | Linear | ZAN-27 |
 | Video | `production/renders/roarpal-03_teens-ai-gap_v4_puck.mp4` |
 | Composition | engine config `video/src/roarpal/eps/teens-ai-gap.ts` (older hand-built version kept as `*-legacy-*`) |
