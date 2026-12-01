@@ -25,7 +25,7 @@ Early goal: maximum reach. A Chinese (Taiwan) version of each video goes to a se
 | 2 | `episodes/roarpal-02_ai-six-weeks` | final v3 (EN); ZH visuals done, placeholder voice |
 | 3 | `episodes/roarpal-03_teens-ai-gap` | final v2 (EN); ZH visuals done, placeholder voice |
 | 4 | `episodes/roarpal-04_ai-fractions-test` | protocol written; **waiting for the owner's Mac session to run the ChatGPT test** and push `raw/` |
-| 5, 6, 7, 8, 10, 11 | `episodes/roarpal-0{5,6,7,8}_*`, `roarpal-1{0,1}_*` | v2 after two reviews (EN); no ZH yet |
+| 5, 6, 7, 8, 10, 11 | `episodes/roarpal-0{5,6,7,8}_*`, `roarpal-1{0,1}_*` | v2 after two reviews (EN); ZH visuals, placeholder audio and recording scripts ready, waiting for owner recordings |
 
 All finished videos: `production/renders/*` (latest version number = current). Post copy per episode: `episodes/*/post-copy.md`.
 Nothing has been published yet (as far as this repo knows). Linear project "吼伴 Roarpal 短影音" (team zanny) tracks work: ZAN-21…32.
@@ -37,7 +37,7 @@ Nothing has been published yet (as far as this repo knows). Linear project "吼�
    #1 `te-zh` → `vo/zh` → `roarpal-testing-effect-zh`; #2 `ai-zh` → `vo/ai-zh` → `roarpal-ai-six-weeks-zh`; #3 `tg-zh` → `vo/tg-zh` → `roarpal-teens-ai-gap-zh`.
    Listen-free checks: segment count must equal line count; loudness ~-14 LUFS.
 2. **#4 ChatGPT test**: when `episodes/roarpal-04_ai-fractions-test/raw/` appears (HTML game, screenshots, NOTES.md), grade it with the table in that README (compute every answer yourself; check Common Core 3.NF.A.3d limits), then script + build with the engine. Title is decided after grading; report honestly.
-3. **Chinese versions of #5–#11**: in each `video/src/roarpal/eps/*.ts`, change on-screen strings to `{en, zh}` (type `L` in `Engine.tsx`), add `<prefix>-zh-lines.json` / `-texts.json` (captions use spaces to split the word-by-word reveal; spaces aren't shown in Chinese), make a placeholder track (`tools/make_vo.py ... --voice zm_yunxi --speed 1.15 --lang cmn`), register `lang: 'zh'` compositions in `video/src/Root.tsx`, and write `zh-recording-script.md` (see #3's as the template; note 吼伴 = ㄏㄡˇ ㄅㄢˋ).
+3. **Chinese recordings for #5, #6, #7, #8, #10 and #11**: each episode README links its nine-line recording script and placeholder preview and provides the exact split and final render commands. The six voice prefixes are `sp`, `ln`, `il`, `pt`, `kc` and `lg`, respectively. The Mandarin placeholder uses `zm_yunxi`, speed 1.15, language `cmn`. Render these compositions with the `-zh` suffix.
 4. **Next topics**: `strategy/video-calendar.md` (#9 overlaps #2; #12 needs a product demo). Research new ones the same way (original source, quotes, age group).
 5. Weekly metrics (ZAN-30) once the owner starts posting.
 

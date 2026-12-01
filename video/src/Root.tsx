@@ -42,17 +42,12 @@ export const RemotionRoot: React.FC = () => (
       fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
     <Composition id="engine-test" component={EpisodeVideo} durationInFrames={episodeDuration(engineTest, 'en')}
       fps={30} width={1080} height={1920} defaultProps={{ep: engineTest, lang: 'en' as const}} />
-    <Composition id="roarpal-kids-chatbots-puck" component={EpisodeVideo} durationInFrames={episodeDuration(kidsChatbots, 'en')}
-      fps={30} width={1080} height={1920} defaultProps={{ep: kidsChatbots, lang: 'en' as const}} />
-    <Composition id="roarpal-spacing-puck" component={EpisodeVideo} durationInFrames={episodeDuration(spacing, 'en')}
-      fps={30} width={1080} height={1920} defaultProps={{ep: spacing, lang: 'en' as const}} />
-    <Composition id="roarpal-interleaving-puck" component={EpisodeVideo} durationInFrames={episodeDuration(interleaving, 'en')}
-      fps={30} width={1080} height={1920} defaultProps={{ep: interleaving, lang: 'en' as const}} />
-    <Composition id="roarpal-laptop-notes-puck" component={EpisodeVideo} durationInFrames={episodeDuration(laptopNotes, 'en')}
-      fps={30} width={1080} height={1920} defaultProps={{ep: laptopNotes, lang: 'en' as const}} />
-    <Composition id="roarpal-pretesting-puck" component={EpisodeVideo} durationInFrames={episodeDuration(pretesting, 'en')}
-      fps={30} width={1080} height={1920} defaultProps={{ep: pretesting, lang: 'en' as const}} />
-    <Composition id="roarpal-learning-games-puck" component={EpisodeVideo} durationInFrames={episodeDuration(learningGames, 'en')}
-      fps={30} width={1080} height={1920} defaultProps={{ep: learningGames, lang: 'en' as const}} />
+    {[kidsChatbots, spacing, interleaving, laptopNotes, pretesting, learningGames].map((ep) =>
+      (['en', 'zh'] as const).map((lang) => {
+        const id = `roarpal-${ep.id}-${lang === 'en' ? 'puck' : 'zh'}`;
+        return <Composition key={id} id={id} component={EpisodeVideo} durationInFrames={episodeDuration(ep, lang)}
+          fps={30} width={1080} height={1920} defaultProps={{ep, lang}} />;
+      })
+    )}
   </>
 );

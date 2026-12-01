@@ -1,28 +1,29 @@
 // Roarpal #7: interleaving. Source: Rohrer, Dedrick, Hartwig & Cheung (2020), Journal of Educational Psychology (see episodes/roarpal-07_interleaving/script.md).
 import type {Episode} from '../Engine';
 import PUCK from '../il-puck.json';
+import ZH from '../il-zh.json';
 
 export const interleaving: Episode = {
-  id: 'interleaving', vo: {en: PUCK}, audio: {en: 'il-puck'}, dings: [5],
-  foot: 'Rohrer, Dedrick, Hartwig & Cheung (2020) · 787 seventh graders, Florida · surprise test ~1 month after a review',
+  id: 'interleaving', vo: {en: PUCK, zh: ZH}, audio: {en: 'il-puck', zh: 'il-zh'}, dings: [5],
+  foot: {en: 'Rohrer, Dedrick, Hartwig & Cheung (2020) · 787 seventh graders, Florida · surprise test ~1 month after a review', zh: '美國佛州・787 位七年級生・複習約 1 個月後小考（Rohrer 等，2020）'},
   scenes: [
     {bg: 'bg', mascot: {pose: 'peek-b', x: 560, y: 1146, h: 360},
-      v: {type: 'headline', kicker: 'Same math problems.', rows: [{text: 'Just'}, {pill: 'mixed up?', pillColor: 'orange'}], chip: '54 classes tried it 👀', below: 'none'}},
+      v: {type: 'headline', kicker: {en: 'Same math problems.', zh: '同一套數學題'}, rows: [{text: {en: 'Just', zh: '換個順序'}}, {pill: {en: 'mixed up?', zh: '混著練？'}, pillColor: 'orange'}], chip: {en: '54 classes tried it 👀', zh: '54 個班級試過了'}, below: 'none'}},
     {bg: 'blue', dark: true, mascot: {pose: 'b/point', x: -10, y: 1110, h: 400},
-      v: {type: 'stat', chips: ['Rohrer et al. 2020', 'Florida'], big: '54', sub: '7th-grade math classes', small: '787 students · 15 teachers'}},
+      v: {type: 'stat', chips: [{en: 'Rohrer et al. 2020', zh: 'Rohrer 等，2020'}, {en: 'Florida', zh: '美國佛州'}], big: '54', sub: {en: '7th-grade math classes', zh: '個七年級數學班'}, small: {en: '787 students · 15 teachers', zh: '787 位學生・15 位老師'}}},
     {bg: 'white', mascot: {pose: 'b/write', x: 20, y: 1080, h: 380},
-      v: {type: 'cards', items: [{emoji: '🟦', text: 'A  A  A  A'}, {emoji: '🟧', text: 'B  B  B  B'}], note: 'One type at a time'}},
+      v: {type: 'cards', items: [{emoji: '🟦', text: {en: 'A  A  A  A', zh: 'A  A  B  B'}}, {emoji: '🟧', text: {en: 'B  B  B  B', zh: 'C  C  D  D'}}], note: {en: 'One type at a time', zh: '同類題集中練'}}},
     {bg: 'lyellow', mascot: {pose: 'b/aha', x: 20, y: 1100, h: 360},
-      v: {type: 'cards', items: [{emoji: '🔀', text: 'A  C  B  D'}, {emoji: '🔀', text: 'B  D  A  C'}], note: 'Mixed: same problems, new order (this also spreads practice out)'}},
+      v: {type: 'cards', items: [{emoji: '🔀', text: 'A  C  B  D'}, {emoji: '🔀', text: 'B  D  A  C'}], note: {en: 'Mixed: same problems, new order (this also spreads practice out)', zh: '字母代表題型。同類題隔得更開。'}}},
     {bg: 'bg', mascot: {pose: 'b/wonder', x: 660, y: 1150, h: 300},
-      v: {type: 'cards', left: 70, items: [{emoji: '📚', big: '~4 months', text: 'of practice'}, {emoji: '🔁', text: 'A review for everyone'}, {emoji: '📝', big: '~1 month later', text: 'a surprise test'}]}},
+      v: {type: 'cards', left: 70, items: [{emoji: '📚', big: {en: '~4 months', zh: '約 4 個月'}, text: {en: 'of practice', zh: '練習數學'}}, {emoji: '🔁', text: {en: 'A review for everyone', zh: '兩組都做了複習題'}}, {emoji: '📝', big: {en: '~1 month later', zh: '約 1 個月後'}, text: {en: 'a surprise test', zh: '沒有預告的小考'}}]}},
     {bg: 'bg', mascot: {pose: 'b/cheer', x: 660, y: 1150, h: 300},
-      v: {type: 'bars', max: 100, bars: [{label: 'One type at a time', value: 38, color: 'blue'}, {label: 'Mixed', value: 61, color: 'orange'}], chip: '+23 points'}},
+      v: {type: 'bars', max: 100, bars: [{label: {en: 'One type at a time', zh: '同類題集中練'}, value: 38, color: 'blue'}, {label: {en: 'Mixed', zh: '不同題型混著練'}, value: 61, color: 'orange'}], chip: {en: '+23 points', zh: '差 23 個百分點'}}},
     {bg: 'lorange', mascot: {pose: 'b/search', x: 650, y: 1130, h: 310},
-      v: {type: 'icons', n: 15, hi: 13, hiColor: 'orange', big: '13 of 15', sub: 'teachers: mixing took longer', extra: '9 of 15: slightly harder'}},
+      v: {type: 'icons', n: 15, hi: 13, hiColor: 'orange', big: {en: '13 of 15', zh: '13／15'}, sub: {en: 'teachers: mixing took longer', zh: '位老師說，學生混著練較花時間'}, extra: {en: '9 of 15: slightly harder', zh: '9 位說學生做起來稍難'}}},
     {bg: 'yellow', mascot: {pose: 'b/wave', x: 300, y: 1030, h: 480, halo: true},
-      v: {type: 'steps', size: 84, items: [{text: 'After a new skill,'}, {text: 'mix in a few', color: 'blue'}, {text: 'older problem types.', color: 'blue'}]}},
+      v: {type: 'steps', size: 84, items: [{text: {en: 'After a new skill,', zh: '教完新題型'}}, {text: {en: 'mix in a few', zh: '也穿插幾題'}, color: 'blue'}, {text: {en: 'older problem types.', zh: '以前學過的'}, color: 'blue'}]}},
     {bg: 'blue', dark: true, mascot: {pose: 'talk-b', x: 290, y: 1000, h: 520},
-      v: {type: 'end', source: ['Source: Rohrer, Dedrick, Hartwig & Cheung (2020),', 'Journal of Educational Psychology']}},
+      v: {type: 'end', source: [{en: 'Source: Rohrer, Dedrick, Hartwig & Cheung (2020),', zh: '研究來源：Rohrer、Dedrick、Hartwig、Cheung（2020）'}, 'Journal of Educational Psychology']}},
   ],
 };

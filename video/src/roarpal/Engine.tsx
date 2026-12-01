@@ -11,8 +11,7 @@ import {
 } from 'remotion';
 
 // Chinese version (Taiwan): Chinese captions and on-screen text; CJK glyphs fall back to jf open 粉圓 (Huninn, OFL).
-let LANG: 'en' | 'zh' = 'en';
-const t = (en: string, zh: string) => (LANG === 'zh' ? zh : en);
+const LanguageContext = React.createContext<Lang>('en');
 // 吼伴 always carries its zhuyin (ㄏㄡˇ ㄅㄢˋ) so viewers know how to read the name.
 const ZHUYIN: Record<string, string> = {'吼': 'ㄏㄡˇ', '伴': 'ㄅㄢˋ'};
 const withZhuyin = (text: string, rtSize = '0.32em'): React.ReactNode => {
@@ -44,7 +43,7 @@ type Pose = string; // file under public/mascot/ without .png (model B lives in 
 // ---------- episode config types ----------
 export type Lang = 'en' | 'zh';
 export type L = string | {en: string; zh: string};
-const tx = (s: L | undefined): string => (s === undefined ? '' : typeof s === 'string' ? s : s[LANG]);
+const textFor = (lang: Lang) => (s: L | undefined): string => (s === undefined ? '' : typeof s === 'string' ? s : s[lang]);
 export type Color = keyof typeof C;
 export type MascotCfg = {pose: Pose; x: number; y: number; h: number; flip?: boolean; halo?: boolean; sign?: string};
 type CapCfg = {capPos: 'top' | 'mid' | 'none' | 'headline'; capColor: string; capHl: string};
@@ -61,7 +60,7 @@ export type Visual =
   | {type: 'none'};
 export type SceneCfg = {bg: Color; cap?: 'top' | 'none' | 'headline'; dark?: boolean; hl?: Color; mascot?: MascotCfg; foot?: L; v: Visual};
 export type VOLine = {id: string; caption: string; dur: number; mouth: number[]};
-export type Episode = {id: string; vo: Partial<Record<Lang, VOLine[]>>; audio: Partial<Record<Lang, string>>; scenes: SceneCfg[]; foot?: L; dings?: number[]};
+export type Episode = {id: string; vo: Partial<Record<Lang, VOLine[]>>; audio: Partial<Record<Lang, string>>; scenes: SceneCfg[]; foot?: L; dings?: number[]; barScaleUnit?: Partial<Record<Lang, string>>};
 
 const ink = (w = 4) => `${w}px solid ${C.ink}`;
 const card = (extra: React.CSSProperties = {}): React.CSSProperties => ({
@@ -71,6 +70,7 @@ const card = (extra: React.CSSProperties = {}): React.CSSProperties => ({
 // ---------- captions ----------
 const Caption: React.FC<{text: string; dur: number; lead: number; cfg: CapCfg; headline?: React.ReactNode}> = ({text, dur, lead, cfg, headline}) => {
   const frame = useCurrentFrame() - lead;
+  const lang = React.useContext(LanguageContext);
   if (cfg.capPos === 'none') return null;
   if (cfg.capPos === 'headline') return <>{headline}</>;
   const words = text.split(' ');
@@ -86,7 +86,7 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: CapCfg; h
         const start = (acc / total) * dur * FPS * 0.8;
         acc += weights[i];
         const o = interpolate(frame - start, [0, 6], [0, 1], {...clamp, easing: EASE_OUT});
-        return <span key={i} style={{display: 'inline-block', marginRight: LANG === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
+        return <span key={i} style={{display: 'inline-block', marginRight: lang === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
           transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{withZhuyin(w, '0.38em')}</span>;
       })}
     </div>
@@ -240,11 +240,13 @@ const Foot: React.FC<{text: string; left?: number; right?: number; dark?: boolea
   <div style={{position: 'absolute', left, right, top: 1440, fontFamily: F, fontWeight: 600, fontSize: left > 70 || right > 170 ? 32 : 36, lineHeight: 1.25,
     color: dark ? C.lblue : C.sub}}>{text}</div>
 );
-const HBar: React.FC<{label: string; value: number; max: number; unit: string; color: string; d: number; frame: number; fixed?: boolean; dark?: boolean}> =
-  ({label, value, max, unit, color, d, frame, fixed, dark}) => {
+const HBar: React.FC<{label: string; value: number; max: number; unit: string; scaleUnit?: string; color: string; d: number; frame: number; fixed?: boolean; dark?: boolean}> =
+  ({label, value, max, unit, scaleUnit, color, d, frame, fixed, dark}) => {
   const w = fixed ? value / max : interpolate(frame, [d, d + 22], [0, value / max], {...clamp, easing: EASE_OUT});
   return <div style={{marginBottom: 40}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 54, color: dark ? C.white : C.ink, marginBottom: 12}}>{label}</div>
+    {scaleUnit && <div style={{width: 600, display: 'flex', justifyContent: 'space-between', fontFamily: F,
+      fontSize: 46, fontWeight: 600, color: dark ? C.white : C.sub}}><span>0</span><span>{max} {scaleUnit}</span></div>}
     <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
       <div style={{width: 600, height: 110, background: C.white, border: ink(6), borderRadius: 24, boxShadow: `0 8px 0 ${C.ink}`, overflow: 'hidden'}}>
         <div style={{height: '100%', width: `${w * 100}%`, background: color, borderRight: w > 0.005 ? ink(6) : undefined}} />
@@ -265,6 +267,7 @@ const Calendar: React.FC = () => (
 
 const Headline: React.FC<{v: Extract<Visual, {type: 'headline'}>; dur: number; lead: number}> = ({v, dur, lead}) => {
   const frame = useCurrentFrame() - lead;
+  const tx = textFor(React.useContext(LanguageContext));
   const squash = spring({frame, fps: FPS, config: {damping: 9, mass: 0.5}, from: 1.08, to: 1});
   const chip = spring({frame: frame - dur * FPS * 0.55, fps: FPS, config: {damping: 10, mass: 0.6}});
   return (
@@ -286,8 +289,10 @@ const Headline: React.FC<{v: Extract<Visual, {type: 'headline'}>; dur: number; l
   );
 };
 
-const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lead}) => {
+const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: string}> = ({s, len, lead, scaleUnit}) => {
   const frame = useCurrentFrame() - lead;
+  const lang = React.useContext(LanguageContext);
+  const tx = textFor(lang);
   const v = s.v;
   const dark = !!s.dark;
   const textC = dark ? C.white : C.ink;
@@ -319,11 +324,11 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
     case 'bars': {
       const chip = spring({frame: frame - 34, fps: FPS, config: {damping: 9}});
       return at(560, <div style={{width: 860, position: 'relative'}}>
-        {v.bars.map((b, k) => <HBar key={k} label={tx(b.label)} value={b.value} max={v.max} unit={tx(b.unit ?? '%')} color={C[b.color]}
+        {v.bars.map((b, k) => <HBar key={k} label={tx(b.label)} value={b.value} max={v.max} scaleUnit={k === 0 ? scaleUnit : undefined} unit={tx(b.unit ?? '%')} color={C[b.color]}
           d={b.fixed ? 0 : 8 + k * 14} frame={frame} fixed={b.fixed} dark={dark} />)}
-        {v.chip && <div style={{position: 'absolute', right: -60, top: -96, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
+        {tx(v.chip) && <div style={{position: 'absolute', right: lang === 'zh' ? 34 : -60, top: -96, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
           background: C.yellow, border: ink(6), borderRadius: 999, padding: '10px 28px', fontFamily: F, fontWeight: 700, fontSize: 54, boxShadow: `0 8px 0 ${C.ink}`}}>{tx(v.chip)}</div>}
-        {v.note && <div style={{fontFamily: F, fontWeight: 700, fontSize: 44, color: subC, width: 640}}>{tx(v.note)}</div>}
+        {tx(v.note) && <div style={{fontFamily: F, fontWeight: 700, fontSize: 44, color: subC, width: lang === 'zh' && !s.mascot ? 820 : 640}}>{tx(v.note)}</div>}
       </div>);
     }
     case 'icons': {
@@ -345,7 +350,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
         {v.items.map((it, k) => <Pop key={k} delay={D + 8 + k * 16 + (k % 2) * 3} style={card({padding: '24px 30px', display: 'flex', alignItems: 'center', gap: 22})}>
           <span style={{fontSize: 76}}>{it.emoji}</span>
           <div>{it.big && <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: C.blue, lineHeight: 1}}>{tx(it.big)}</div>}
-            <div style={{fontFamily: F, fontWeight: it.big ? 600 : 700, fontSize: it.big ? 44 : 52, color: it.big ? C.sub : C.ink}}>{tx(it.text)}</div></div></Pop>)}
+            <div style={{fontFamily: F, fontWeight: it.big ? 600 : 700, fontSize: it.big ? 44 : 52, color: it.big ? C.sub : C.ink, whiteSpace: lang === 'zh' ? 'pre-line' : undefined}}>{tx(it.text)}</div></div></Pop>)}
         {v.note && <Pop delay={D + 40}><div style={{fontFamily: F, fontWeight: 600, fontSize: 38, color: subC}}>{tx(v.note)}</div></Pop>}
       </div>);
     case 'steps': {
@@ -381,19 +386,22 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
       return at(580, <div style={{width: 820}}>
         <div style={{position: 'relative'}}>
         <Pop delay={D + 4} style={card({padding: '34px 38px'})}>
-          <div style={{fontFamily: F, fontWeight: 600, fontSize: 40, color: C.sub, marginBottom: 8}}>{LANG === 'zh' ? '流行說法' : 'The claim'}</div>
+          <div style={{fontFamily: F, fontWeight: 600, fontSize: 40, color: C.sub, marginBottom: 8}}>{lang === 'zh' ? '流行說法' : 'The claim'}</div>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 70, color: C.ink, lineHeight: 1.12}}>{tx(v.claim)}</div>
         </Pop>
-        <div style={{position: 'absolute', right: -10, bottom: -92, opacity: st, transform: `rotate(-10deg) scale(${1.6 - 0.6 * st})`,
+        <div style={{...(lang === 'zh'
+          ? {width: 'fit-content', margin: '36px 0 0 auto'}
+          : {position: 'absolute' as const, right: -10, bottom: -92}),
+          opacity: st, transform: `rotate(${lang === 'zh' ? -4 : -10}deg) scale(${1.6 - 0.6 * st})`,
           border: `10px solid ${C[v.stampColor ?? 'orange']}`, color: C[v.stampColor ?? 'orange'], borderRadius: 22, padding: '6px 26px',
           fontFamily: F, fontWeight: 700, fontSize: 76, background: 'rgba(255,255,255,0.85)'}}>{tx(v.stamp)}</div>
         </div>
-        {v.note && <Pop delay={lead + Math.round(len * 0.6)}><div style={{fontFamily: F, fontWeight: 600, fontSize: 42, color: subC, marginTop: 110, width: 600}}>{tx(v.note)}</div></Pop>}
+        {v.note && <Pop delay={lead + Math.round(len * 0.6)}><div style={{fontFamily: F, fontWeight: 600, fontSize: 42, color: subC, marginTop: lang === 'zh' ? 44 : 110, width: 600}}>{tx(v.note)}</div></Pop>}
       </div>);
     }
     case 'end':
-      return at(LANG === 'zh' ? 400 : 520, <Pop delay={D + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: LANG === 'zh' ? 14 : 22}}>
-        {LANG === 'zh'
+      return at(lang === 'zh' ? 400 : 520, <Pop delay={D + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: lang === 'zh' ? 14 : 22}}>
+        {lang === 'zh'
           ? <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
               <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1.3}}>
                 <ruby style={{rubyPosition: 'over'}}>吼<rt style={{fontSize: 46, color: C.lblue}}>ㄏㄡˇ</rt></ruby>
@@ -401,7 +409,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number}> = ({s, len, lea
               <div style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>
             </div>
           : <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, lineHeight: 1}}>Roar<span style={{color: C.yellow}}>pal</span></div>}
-        <Chip bg={C.yellow}>{LANG === 'zh' ? '你的學習夥伴' : 'your learning pal'}</Chip>
+        <Chip bg={C.yellow}>{lang === 'zh' ? '你的學習夥伴' : 'your learning pal'}</Chip>
         <div style={{fontFamily: F, fontWeight: 600, fontSize: 34, color: C.lblue, marginTop: 14, textAlign: 'center'}}>
           {v.source.map((l, k) => <div key={k}>{tx(l)}</div>)}</div>
       </Pop>);
@@ -451,11 +459,11 @@ export const episodeDuration = (ep: Episode, lang: Lang) => {
 };
 
 export const EpisodeVideo: React.FC<{ep: Episode; lang: Lang}> = ({ep, lang}) => {
-  LANG = lang;
+  const tx = textFor(lang);
   const SCENES = buildScenes(ep, lang);
   const TOTAL = episodeDuration(ep, lang);
   return (
-  <AbsoluteFill style={{background: C.bg}}>
+  <LanguageContext.Provider value={lang}><AbsoluteFill style={{background: C.bg}}>
     {SCENES.map((s, i) => {
       const lead = i === 0 ? 0 : WIPE;
       const cfg = s.cfg;
@@ -467,7 +475,7 @@ export const EpisodeVideo: React.FC<{ep: Episode; lang: Lang}> = ({ep, lang}) =>
         <Sequence key={s.id} from={s.from - lead} durationInFrames={s.len + lead}>
           <Wipe from={WIPES[i % WIPES.length]} enabled={i > 0}>
             <SceneBg color={C[cfg.bg]} />
-            <Visual s={cfg} len={s.len} lead={lead} />
+            <Visual s={cfg} len={s.len} lead={lead} scaleUnit={ep.barScaleUnit?.[lang]} />
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={cap}
               headline={cfg.v.type === 'headline' ? <Headline v={cfg.v} dur={s.dur} lead={lead} /> : undefined} />
             {foot && <Foot text={tx(foot)} dark={dark}
@@ -485,6 +493,6 @@ export const EpisodeVideo: React.FC<{ep: Episode; lang: Lang}> = ({ep, lang}) =>
     {SCENES.slice(1).map((s) => sfx('whoosh', s.from - WIPE, 0.35))}
     {(ep.dings ?? []).filter((d) => d < SCENES.length).map((d) => sfx('ding', SCENES[d].from + 30, 0.45))}
     <Progress total={TOTAL} />
-  </AbsoluteFill>
+  </AbsoluteFill></LanguageContext.Provider>
   );
 };
