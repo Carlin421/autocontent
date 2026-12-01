@@ -46,7 +46,7 @@ export type L = string | {en: string; zh: string};
 const textFor = (lang: Lang) => (s: L | undefined): string => (s === undefined ? '' : typeof s === 'string' ? s : s[lang]);
 export type Color = keyof typeof C;
 export type MascotCfg = {pose: Pose; x: number; y: number; h: number; flip?: boolean; halo?: boolean; sign?: string};
-type CapCfg = {capPos: 'top' | 'mid' | 'none' | 'headline'; capColor: string; capHl: string};
+type CapCfg = {capPos: 'top' | 'mid' | 'none' | 'headline'; capColor: string; capHl: string; capActive: string};
 export type Visual =
   | {type: 'headline'; kicker: L; rows: {text?: L; pill?: L; pillColor?: Color; size?: number}[]; chip?: L; below?: 'phone' | 'calendar' | 'none'}
   | {type: 'stat'; chips?: L[]; big: L; sub: L; icons?: {n: number; hi: number; hiColor?: Color}; beat?: {big: L; sub: L}; left?: number; small?: L}
@@ -57,8 +57,17 @@ export type Visual =
   | {type: 'timeline'; days: number; rows: {label: L; color: Color; marks: number[]; cellText?: Record<number, string>}[]; note?: L; dayLabel?: L}
   | {type: 'myth'; claim: L; stamp: L; stampColor?: Color; note?: L}
   | {type: 'end'; source: L[]}
+  // v2 scene types (retention pass): a hook card, a full-screen number, a stacked bar, a two-sided comparison, a grid of cells
+  | {type: 'hook'; tag: L; big?: L; sub?: L; small?: L; rows?: {label: L; value: L; color: Color}[]; tiles?: {n: number; label: L}}
+  | {type: 'bignum'; value: number; from?: number; decimals?: number; prefix?: string; suffix?: L; sub: L; color?: Color; chip?: L; top?: number}
+  | {type: 'stack'; title?: L; segments: {label: L; value: number; color: Color}[]; note?: L}
+  | {type: 'vs'; left: {label: L; value?: L; color: Color; emoji?: string}; right: {label: L; value?: L; color: Color; emoji?: string}; note?: L}
+  | {type: 'grid'; n: number; hi: number; cols: number; hiColor?: Color; chip?: L; big?: L; sub?: L}
   | {type: 'none'};
-export type SceneCfg = {bg: Color; cap?: 'top' | 'none' | 'headline'; dark?: boolean; hl?: Color; mascot?: MascotCfg; foot?: L; v: Visual};
+// v2/at2: a second visual that cuts in partway through the line (default halfway), so the screen changes every 2–3 s.
+// mascot2: the mascot switches pose at the same cut. cut: transition into this scene.
+export type SceneCfg = {bg: Color; cap?: 'top' | 'none' | 'headline'; dark?: boolean; hl?: Color; mascot?: MascotCfg; foot?: L; v: Visual;
+  v2?: Visual; at2?: number; mascot2?: MascotCfg; cut?: 'circle' | 'slide' | 'zoom'};
 export type VOLine = {id: string; caption: string; dur: number; mouth: number[]};
 export type Episode = {id: string; vo: Partial<Record<Lang, VOLine[]>>; audio: Partial<Record<Lang, string>>; scenes: SceneCfg[]; foot?: L; dings?: number[]; barScaleUnit?: Partial<Record<Lang, string>>};
 
@@ -79,15 +88,20 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: CapCfg; h
   let acc = 0;
   return (
     <div style={{position: 'absolute', top: cfg.capPos === 'top' ? 185 : 830, left: 70, right: 170, fontFamily: F, fontWeight: 700,
-      fontSize: 66, lineHeight: 1.18, color: cfg.capColor}}>
+      fontSize: 70, lineHeight: 1.18, color: cfg.capColor}}>
       {words.map((raw, i) => {
         const hl = raw.startsWith('*');
         const w = raw.replace(/\*/g, '');
         const start = (acc / total) * dur * FPS * 0.8;
         acc += weights[i];
-        const o = interpolate(frame - start, [0, 6], [0, 1], {...clamp, easing: EASE_OUT});
-        return <span key={i} style={{display: 'inline-block', marginRight: lang === 'zh' ? 0 : '0.26em', opacity: 0.2 + 0.8 * o,
-          transform: `translateY(${(1 - o) * 10}px)`, color: hl ? cfg.capHl : undefined}}>{withZhuyin(w, '0.38em')}</span>;
+        const next = (acc / total) * dur * FPS * 0.8;
+        const o = interpolate(frame - start, [0, 5], [0, 1], {...clamp, easing: EASE_OUT});
+        // karaoke: the word being spoken pops and takes the accent colour; spoken words stay solid
+        const active = frame >= start && frame < Math.max(next, start + 4);
+        const pop = active ? interpolate(frame - start, [0, 3, 8], [1, 1.14, 1.06], clamp) : 1;
+        return <span key={i} style={{display: 'inline-block', marginRight: lang === 'zh' ? 0 : '0.26em', opacity: 0.25 + 0.75 * o,
+          transform: `translateY(${(1 - o) * 12}px) scale(${pop})`, transformOrigin: 'bottom center',
+          color: active ? cfg.capActive : hl ? cfg.capHl : undefined}}>{withZhuyin(w, '0.38em')}</span>;
       })}
     </div>
   );
@@ -128,14 +142,14 @@ const TalkOverlay: React.FC<{open: number; blink: boolean; b: TalkBase}> = ({ope
 
 const Mascot: React.FC<{m: MascotCfg; lead: number; env: number[]; seed: number}> = ({m, lead, env, seed}) => {
   const frame = useCurrentFrame();
-  const enter = spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
+  const enter = lead === 0 ? 1 : spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
   const k = frame - lead;
   const tb = TALK_BASES[m.pose];
   const raw = tb && k >= 0 && k < env.length ? env[k] : 0;
   // shaped envelope: gamma lift plus per-frame variation so loud stretches don't freeze in one open shape
   const shaped = raw < 0.08 ? 0 : Math.pow((raw - 0.08) / 0.92, 0.7);
   const open = Math.min(1, shaped * (0.72 + 0.28 * Math.abs(Math.sin(k * 1.3))) * 1.2);
-  const blink = !!tb && (frame + seed * 37) % 96 < 4;
+  const blink = !!tb && frame > 12 && (frame + seed * 37) % 96 < 4;
   const bob = Math.sin((frame + seed * 11) / 9) * 6 - open * 8;
   const isTalk = !!tb;
   const w = isTalk ? m.h * (900 / 1120) : undefined;
@@ -289,11 +303,11 @@ const Headline: React.FC<{v: Extract<Visual, {type: 'headline'}>; dur: number; l
   );
 };
 
-const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: string}> = ({s, len, lead, scaleUnit}) => {
+const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: string; vo?: Visual}> = ({s, len, lead, scaleUnit, vo}) => {
   const frame = useCurrentFrame() - lead;
   const lang = React.useContext(LanguageContext);
   const tx = textFor(lang);
-  const v = s.v;
+  const v = vo ?? s.v;
   const dark = !!s.dark;
   const textC = dark ? C.white : C.ink;
   const subC = dark ? C.lblue : C.sub;
@@ -325,7 +339,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
       const chip = spring({frame: frame - 34, fps: FPS, config: {damping: 9}});
       return at(560, <div style={{width: 860, position: 'relative'}}>
         {v.bars.map((b, k) => <HBar key={k} label={tx(b.label)} value={b.value} max={v.max} scaleUnit={k === 0 ? scaleUnit : undefined} unit={tx(b.unit ?? '%')} color={C[b.color]}
-          d={b.fixed ? 0 : 8 + k * 14} frame={frame} fixed={b.fixed} dark={dark} />)}
+          d={b.fixed ? 0 : 4 + k * 9} frame={frame} fixed={b.fixed} dark={dark} />)}
         {tx(v.chip) && <div style={{position: 'absolute', right: lang === 'zh' ? 34 : -60, top: -96, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
           background: C.yellow, border: ink(6), borderRadius: 999, padding: '10px 28px', fontFamily: F, fontWeight: 700, fontSize: 54, boxShadow: `0 8px 0 ${C.ink}`}}>{tx(v.chip)}</div>}
         {tx(v.note) && <div style={{fontFamily: F, fontWeight: 700, fontSize: 44, color: subC, width: lang === 'zh' && !s.mascot ? 820 : 640}}>{tx(v.note)}</div>}
@@ -399,6 +413,98 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
         {v.note && <Pop delay={lead + Math.round(len * 0.6)}><div style={{fontFamily: F, fontWeight: 600, fontSize: 42, color: subC, marginTop: lang === 'zh' ? 44 : 110, width: 600}}>{tx(v.note)}</div></Pop>}
       </div>);
     }
+    case 'hook': {
+      const slam = spring({frame: frame + 3, fps: FPS, config: {damping: 8, mass: 0.6}, from: 1.22, to: 1});
+      const tag = spring({frame: frame + 2, fps: FPS, config: {damping: 10}});
+      const wig = Math.sin(frame / 3) * 6;
+      const stroke = {WebkitTextStroke: `10px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 10px 0 ${C.ink}`} as React.CSSProperties;
+      return <div style={{position: 'absolute', top: 200, left: 50, right: 50, fontFamily: F, fontWeight: 700, color: C.white, textAlign: 'center'}}>
+        <div style={{display: 'inline-block', background: C.yellow, color: C.ink, border: ink(6), borderRadius: 999, padding: '8px 40px', fontSize: 74,
+          boxShadow: `0 8px 0 ${C.ink}`, transform: `rotate(-3deg) scale(${0.85 + 0.15 * tag})`}}>{tx(v.tag)}</div>
+        {v.big && <div style={{...stroke, fontSize: lang === 'zh' ? 220 : 190, lineHeight: 1.05, marginTop: 44, color: C.yellow, transform: `scale(${slam})`}}>{tx(v.big)}</div>}
+        {v.sub && <div style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 104, lineHeight: 1.1, marginTop: 6}}>{tx(v.sub)}</div>}
+        {v.rows && v.rows.map((r, k) => <div key={k} style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, marginTop: 34, textAlign: 'left'}}>
+          <span style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 96}}>{tx(r.label)}</span>
+          <span style={{display: 'inline-block', background: C[r.color], color: C.ink, border: ink(7), borderRadius: 32, padding: '0 28px', boxShadow: `0 10px 0 ${C.ink}`,
+            transform: `rotate(${(k % 2 ? 3 : -2) + (tx(r.value).includes('?') ? wig : 0)}deg) scale(${slam})`, fontSize: 160, lineHeight: 1.1}}>{tx(r.value)}</span></div>)}
+        {v.small && <div style={{fontSize: 44, marginTop: 28, color: C.lblue}}>{tx(v.small)}</div>}
+        {v.tiles && <div style={{display: 'flex', justifyContent: 'center', gap: 16, marginTop: 70}}>
+          {Array.from({length: v.tiles.n}).map((_, k) => <Pop key={k} delay={4 + k * 3 + (k % 2)}>
+            <div style={{width: 112, height: 112, borderRadius: 22, background: C.yellow, border: ink(6), boxShadow: `0 7px 0 ${C.ink}`, display: 'flex',
+              alignItems: 'center', justifyContent: 'center', fontSize: 34, color: C.ink}}>{tx(v.tiles!.label)}</div></Pop>)}</div>}
+      </div>;
+    }
+    case 'bignum': {
+      const p = interpolate(frame, [2, 22], [0, 1], {...clamp, easing: EASE_OUT});
+      const val = (v.from ?? 0) + (v.value - (v.from ?? 0)) * p;
+      const slam = frame < 22 ? 1 : spring({frame: frame - 22, fps: FPS, config: {damping: 7, mass: 0.5}, from: 1.16, to: 1});
+      const sub = spring({frame: frame - 8, fps: FPS, config: {damping: 12}});
+      const chip = spring({frame: frame - 30, fps: FPS, config: {damping: 9}});
+      const col = C[v.color ?? (dark ? 'yellow' : 'blue')];
+      return <div style={{position: 'absolute', top: v.top ?? 560, left: 40, right: 40, textAlign: 'center', fontFamily: F, fontWeight: 700}}>
+        <div style={{fontSize: 300, lineHeight: 1, color: col, WebkitTextStroke: `12px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 14px 0 ${C.ink}`,
+          transform: `scale(${slam})`}}>{v.prefix ?? ''}{val.toFixed(v.decimals ?? 0)}<span style={{fontSize: 150}}>{tx(v.suffix)}</span></div>
+        <div style={{fontSize: 66, color: textC, marginTop: 20, opacity: sub, transform: `translateY(${(1 - sub) * 20}px)`}}>{tx(v.sub)}</div>
+        {v.chip && <div style={{display: 'inline-block', marginTop: 30, opacity: chip, transform: `rotate(-3deg) scale(${0.7 + 0.3 * chip})`, background: C.yellow,
+          border: ink(6), borderRadius: 999, padding: '10px 32px', fontSize: 56, color: C.ink, boxShadow: `0 8px 0 ${C.ink}`}}>{tx(v.chip)}</div>}
+      </div>;
+    }
+    case 'stack': {
+      let acc = 0;
+      const total = v.segments.reduce((a, b) => a + b.value, 0);
+      return at(560, <div style={{width: 880}}>
+        {v.title && <div style={{fontFamily: F, fontWeight: 700, fontSize: 52, color: textC, marginBottom: 16}}>{tx(v.title)}</div>}
+        <div style={{display: 'flex', height: 150, border: ink(7), borderRadius: 30, overflow: 'hidden', boxShadow: `0 10px 0 ${C.ink}`, background: C.white}}>
+          {v.segments.map((sg, k) => {
+            const g = interpolate(frame, [6 + k * 12, 18 + k * 12], [0, 1], {...clamp, easing: EASE_OUT});
+            return <div key={k} style={{width: `${(sg.value / Math.max(100, total)) * 100 * g}%`, background: C[sg.color], borderRight: g > 0.02 && k < v.segments.length - 1 ? ink(6) : undefined}} />;
+          })}
+        </div>
+        <div style={{marginTop: 34}}>
+          {v.segments.map((sg, k) => { acc += sg.value; return <Pop key={k} delay={14 + k * 12}><div style={{display: 'flex', alignItems: 'center', gap: 20, marginBottom: 14}}>
+            <div style={{width: 54, height: 54, borderRadius: 14, background: C[sg.color], border: ink(5)}} />
+            <span style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: textC, minWidth: 190}}>{sg.value}%</span>
+            <span style={{fontFamily: F, fontWeight: 600, fontSize: 50, color: subC}}>{tx(sg.label)}</span></div></Pop>; })}
+        </div>
+        {v.note && <div style={{fontFamily: F, fontWeight: 700, fontSize: 42, color: subC, marginTop: 10}}>{tx(v.note)}</div>}
+      </div>);
+    }
+    case 'vs': {
+      const side = (d: typeof v.left, k: number) => {
+        const sp = spring({frame: frame - 4 - k * 8, fps: FPS, config: {damping: 11}});
+        return <div style={{flex: 1, transform: `translateX(${(1 - sp) * (k ? 300 : -300)}px)`, opacity: sp, ...card({padding: '30px 20px', textAlign: 'center', background: C[d.color]})}}>
+          <div style={{fontSize: 130}}>{d.emoji ?? ''}</div>
+          <div style={{fontFamily: F, fontWeight: 700, fontSize: 58, color: C.ink}}>{tx(d.label)}</div>
+          {d.value && <div style={{fontFamily: F, fontWeight: 700, fontSize: 110, color: C.ink, lineHeight: 1.05}}>{tx(d.value)}</div>}
+        </div>;
+      };
+      const vsp = spring({frame: frame - 18, fps: FPS, config: {damping: 8}});
+      return at(560, <div style={{width: 880}}>
+        <div style={{display: 'flex', gap: 60, alignItems: 'stretch', position: 'relative'}}>
+          {side(v.left, 0)}{side(v.right, 1)}
+          <div style={{position: 'absolute', left: '50%', top: '42%', transform: `translate(-50%, -50%) scale(${vsp}) rotate(-8deg)`, width: 130, height: 130, borderRadius: '50%',
+            background: C.yellow, border: ink(7), display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 700, fontSize: 56, color: C.ink}}>VS</div>
+        </div>
+        {v.note && <Pop delay={lead + Math.round(len * 0.45)}><div style={{fontFamily: F, fontWeight: 700, fontSize: 46, color: subC, marginTop: 34}}>{tx(v.note)}</div></Pop>}
+      </div>);
+    }
+    case 'grid': {
+      const cell = Math.floor((860 - (v.cols - 1) * 12) / v.cols);
+      return at(560, <div>
+        {v.chip && <Chip bg={C.white}>{tx(v.chip)}</Chip>}
+        <div style={{display: 'grid', gridTemplateColumns: `repeat(${v.cols}, ${cell}px)`, gap: 12, marginTop: 24}}>
+          {Array.from({length: v.n}).map((_, k) => {
+            const app = interpolate(frame + 4 - 14 * Math.pow(k / Math.max(1, v.n - 1), 0.7), [0, 6], [0, 1], clamp);
+            const isHi = k >= v.n - v.hi;
+            const lit = isHi ? spring({frame: frame - 22 - Math.round((k - (v.n - v.hi)) * 3.4 + (k % 2) * 1.2), fps: FPS, config: {damping: 10}}) : 0;
+            return <div key={k} style={{height: Math.min(cell, 80), borderRadius: 14, border: ink(4), opacity: app, background: lit > 0.5 ? C[v.hiColor ?? 'yellow'] : C.white,
+              transform: `scale(${0.9 + 0.1 * app + 0.18 * lit * (1 - lit)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34}}>{lit > 0.5 ? '⭐' : ''}</div>;
+          })}
+        </div>
+        {v.big && <Pop delay={lead + Math.round(len * 0.55)}><div style={{fontFamily: F, fontWeight: 700, fontSize: 84, color: textC, marginTop: 26, lineHeight: 1.1}}>{tx(v.big)}</div></Pop>}
+        {v.sub && <Pop delay={lead + Math.round(len * 0.6)}><div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: subC}}>{tx(v.sub)}</div></Pop>}
+      </div>);
+    }
     case 'end':
       return at(lang === 'zh' ? 400 : 520, <Pop delay={D + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: lang === 'zh' ? 14 : 22}}>
         {lang === 'zh'
@@ -426,11 +532,35 @@ const SceneBg: React.FC<{color: string}> = ({color}) => {
   </AbsoluteFill>;
 };
 
-const Wipe: React.FC<{from: [number, number]; enabled: boolean; children: React.ReactNode}> = ({from, enabled, children}) => {
+const Wipe: React.FC<{from: [number, number]; enabled: boolean; kind?: 'circle' | 'slide' | 'zoom'; children: React.ReactNode}> = ({from, enabled, kind = 'circle', children}) => {
   const frame = useCurrentFrame();
-  const r = enabled ? interpolate(frame, [0, WIPE], [0, 2300], {...clamp, easing: EASE_IN_OUT}) : 4000;
+  if (!enabled) return <AbsoluteFill>{children}</AbsoluteFill>;
+  if (kind === 'slide') {
+    const x = interpolate(frame, [0, WIPE], [1080, 0], {...clamp, easing: EASE_OUT});
+    return <AbsoluteFill style={{transform: `translateX(${x}px)`, boxShadow: '-20px 0 0 rgba(29,27,58,0.25)'}}>{children}</AbsoluteFill>;
+  }
+  if (kind === 'zoom') {
+    const p = interpolate(frame, [0, WIPE], [0, 1], {...clamp, easing: EASE_OUT});
+    return <AbsoluteFill style={{transform: `scale(${1.35 - 0.35 * p})`, opacity: p}}>{children}</AbsoluteFill>;
+  }
+  const r = interpolate(frame, [0, WIPE], [0, 2300], {...clamp, easing: EASE_IN_OUT});
   return <AbsoluteFill style={{clipPath: `circle(${r}px at ${from[0]}px ${from[1]}px)`}}>{children}</AbsoluteFill>;
 };
+
+// slow push-in on every scene, so the frame never sits still
+const Camera: React.FC<{len: number; children: React.ReactNode}> = ({len, children}) => {
+  const frame = useCurrentFrame();
+  const z = 1 + 0.035 * Math.min(1, frame / Math.max(1, len));
+  return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 40%'}}>{children}</AbsoluteFill>;
+};
+// the mid-line cut: a quick punch-in with a light flash
+const Punch: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const frame = useCurrentFrame();
+  const z = interpolate(frame, [0, 7], [1.07, 1], {...clamp, easing: EASE_OUT});
+  const flash = interpolate(frame, [0, 5], [0.35, 0], clamp);
+  return <AbsoluteFill style={{transform: `scale(${z})`}}>{children}<AbsoluteFill style={{background: C.white, opacity: flash}} /></AbsoluteFill>;
+};
+const CUTS: ('circle' | 'slide' | 'zoom')[] = ['circle', 'slide', 'zoom'];
 
 const Progress: React.FC<{total: number}> = ({total}) => {
   const frame = useCurrentFrame();
@@ -468,21 +598,34 @@ export const EpisodeVideo: React.FC<{ep: Episode; lang: Lang}> = ({ep, lang}) =>
       const lead = i === 0 ? 0 : WIPE;
       const cfg = s.cfg;
       const dark = !!cfg.dark;
-      const cap: CapCfg = {capPos: cfg.cap ?? (cfg.v.type === 'headline' ? 'headline' : cfg.v.type === 'steps' ? 'none' : 'top'),
-        capColor: dark ? C.white : C.ink, capHl: C[cfg.hl ?? (dark ? 'yellow' : 'blue')]};
+      const cap: CapCfg = {capPos: cfg.cap ?? (cfg.v.type === 'headline' ? 'headline' : ['steps', 'hook'].includes(cfg.v.type) ? 'none' : 'top'),
+        capColor: dark ? C.white : C.ink, capHl: C[cfg.hl ?? (dark ? 'yellow' : 'blue')], capActive: dark ? C.yellow : C.orange};
+      const cut = cfg.v2 ? Math.round(s.len * (cfg.at2 ?? 0.5)) : null;
       const foot = cfg.foot ?? (['stat', 'bars', 'icons', 'timeline', 'cards', 'myth'].includes(cfg.v.type) && i > 1 ? ep.foot : undefined);
       return (
         <Sequence key={s.id} from={s.from - lead} durationInFrames={s.len + lead}>
-          <Wipe from={WIPES[i % WIPES.length]} enabled={i > 0}>
+          <Wipe from={WIPES[i % WIPES.length]} enabled={i > 0} kind={cfg.cut ?? CUTS[i % CUTS.length]}>
             <SceneBg color={C[cfg.bg]} />
-            <Visual s={cfg} len={s.len} lead={lead} scaleUnit={ep.barScaleUnit?.[lang]} />
+            <Camera len={s.len + lead}>
+              {cut === null
+                ? <Visual s={cfg} len={s.len} lead={lead} scaleUnit={ep.barScaleUnit?.[lang]} />
+                : <>
+                    <Sequence durationInFrames={lead + cut}><Visual s={cfg} len={cut} lead={lead} scaleUnit={ep.barScaleUnit?.[lang]} /></Sequence>
+                    <Sequence from={lead + cut}><Punch><Visual s={cfg} vo={cfg.v2} len={s.len - cut} lead={6} scaleUnit={ep.barScaleUnit?.[lang]} /></Punch></Sequence>
+                  </>}
+            </Camera>
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={cap}
               headline={cfg.v.type === 'headline' ? <Headline v={cfg.v} dur={s.dur} lead={lead} /> : undefined} />
             {foot && <Foot text={tx(foot)} dark={dark}
               left={cfg.mascot && cfg.mascot.x < 300 && cfg.mascot.y + cfg.mascot.h > 1420 ? 380 : 70}
               right={cfg.mascot && cfg.mascot.x >= 500 && cfg.mascot.y + cfg.mascot.h > 1420 ? 1080 - cfg.mascot.x + 10 : 170} />}
-            {cfg.mascot && <Mascot m={cfg.mascot} lead={lead} env={s.mouth} seed={i} />}
-            {i === 0 && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: '#F6C58B',
+            {cfg.mascot && (cut !== null && cfg.mascot2
+              ? <>
+                  <Sequence durationInFrames={lead + cut}><Mascot m={cfg.mascot} lead={lead} env={s.mouth} seed={i} /></Sequence>
+                  <Sequence from={lead + cut}><Mascot m={cfg.mascot2} lead={8} env={s.mouth.slice(cut + 8)} seed={i + 3} /></Sequence>
+                </>
+              : <Mascot m={cfg.mascot} lead={lead} env={s.mouth} seed={i} />)}
+            {i === 0 && cfg.v.type === 'headline' && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: '#F6C58B',
               borderTop: ink(7), boxShadow: `0 -6px 0 ${C.lblue}`}} />}
           </Wipe>
         </Sequence>
@@ -492,6 +635,12 @@ export const EpisodeVideo: React.FC<{ep: Episode; lang: Lang}> = ({ep, lang}) =>
     <Audio src={staticFile('sfx/beat.wav')} loop volume={(f) => interpolate(f, [0, 10, TOTAL - 20, TOTAL], [0, 0.09, 0.09, 0], clamp)} />
     {SCENES.slice(1).map((s) => sfx('whoosh', s.from - WIPE, 0.35))}
     {(ep.dings ?? []).filter((d) => d < SCENES.length).map((d) => sfx('ding', SCENES[d].from + 30, 0.45))}
+    {SCENES[0].cfg.v.type === 'hook' && sfx('thud', 0, 0.7)}
+    {SCENES.map((s) => {
+      const cut = s.cfg.v2 ? Math.round(s.len * (s.cfg.at2 ?? 0.5)) : null;
+      const big = (v: Visual | undefined, at: number) => v && v.type === 'bignum' ? [sfx('tick', at + 2, 0.3), sfx('pop', at + 22, 0.45)] : [];
+      return [...(cut !== null ? [sfx('pop', s.from + cut, 0.35)] : []), ...big(s.cfg.v, s.from), ...big(s.cfg.v2, s.from + (cut ?? 0))];
+    })}
     <Progress total={TOTAL} />
   </AbsoluteFill></LanguageContext.Provider>
   );

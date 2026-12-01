@@ -6,6 +6,8 @@ import {TestingEffect, teDuration} from './roarpal/TestingEffect';
 import {AiSixWeeks, aiDuration} from './roarpal/AiSixWeeks';
 import {TeensAiGap, tgDuration} from './roarpal/TeensAiGap';
 import {EpisodeVideo, episodeDuration} from './roarpal/Engine';
+import {aiSixWeeks} from './roarpal/eps/ai-six-weeks';
+import {teensAiGap} from './roarpal/eps/teens-ai-gap';
 import {engineTest} from './roarpal/eps/_engine-test';
 import {kidsChatbots} from './roarpal/eps/kids-chatbots';
 import {spacing} from './roarpal/eps/spacing';
@@ -32,13 +34,13 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={v} id={`roarpal-testing-effect-${v}`} component={TestingEffect} durationInFrames={teDuration(v)}
         fps={30} width={1080} height={1920} defaultProps={{voice: v}} />
     ))}
-    <Composition id="roarpal-ai-six-weeks-puck" component={AiSixWeeks} durationInFrames={aiDuration('puck')}
+    <Composition id="roarpal-ai-six-weeks-legacy-puck" component={AiSixWeeks} durationInFrames={aiDuration('puck')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
-    <Composition id="roarpal-ai-six-weeks-zh" component={AiSixWeeks} durationInFrames={aiDuration('zh')}
+    <Composition id="roarpal-ai-six-weeks-legacy-zh" component={AiSixWeeks} durationInFrames={aiDuration('zh')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
-    <Composition id="roarpal-teens-ai-gap-puck" component={TeensAiGap} durationInFrames={tgDuration('puck')}
+    <Composition id="roarpal-teens-ai-gap-legacy-puck" component={TeensAiGap} durationInFrames={tgDuration('puck')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'puck'}} />
-    <Composition id="roarpal-teens-ai-gap-zh" component={TeensAiGap} durationInFrames={tgDuration('zh')}
+    <Composition id="roarpal-teens-ai-gap-legacy-zh" component={TeensAiGap} durationInFrames={tgDuration('zh')}
       fps={30} width={1080} height={1920} defaultProps={{voice: 'zh'}} />
     <Composition id="engine-test" component={EpisodeVideo} durationInFrames={episodeDuration(engineTest, 'en')}
       fps={30} width={1080} height={1920} defaultProps={{ep: engineTest, lang: 'en' as const}} />
@@ -49,5 +51,13 @@ export const RemotionRoot: React.FC = () => (
           fps={30} width={1080} height={1920} defaultProps={{ep, lang}} />;
       })
     )}
+    <Composition id="roarpal-ai-six-weeks-puck" component={EpisodeVideo} durationInFrames={episodeDuration(aiSixWeeks, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: aiSixWeeks, lang: 'en' as const}} />
+    <Composition id="roarpal-ai-six-weeks-zh" component={EpisodeVideo} durationInFrames={episodeDuration(aiSixWeeks, 'zh')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: aiSixWeeks, lang: 'zh' as const}} />
+    <Composition id="roarpal-teens-ai-gap-puck" component={EpisodeVideo} durationInFrames={episodeDuration(teensAiGap, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: teensAiGap, lang: 'en' as const}} />
+    <Composition id="roarpal-teens-ai-gap-zh" component={EpisodeVideo} durationInFrames={episodeDuration(teensAiGap, 'zh')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: teensAiGap, lang: 'zh' as const}} />
   </>
 );
