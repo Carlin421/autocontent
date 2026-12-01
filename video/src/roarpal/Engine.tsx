@@ -256,7 +256,7 @@ const Foot: React.FC<{text: string; left?: number; right?: number; dark?: boolea
 );
 const HBar: React.FC<{label: string; value: number; max: number; unit: string; scaleUnit?: string; color: string; d: number; frame: number; fixed?: boolean; dark?: boolean}> =
   ({label, value, max, unit, scaleUnit, color, d, frame, fixed, dark}) => {
-  const w = fixed ? value / max : interpolate(frame, [d, d + 22], [0, value / max], {...clamp, easing: EASE_OUT});
+  const w = fixed ? value / max : interpolate(frame, [d, d + 16], [0, value / max], {...clamp, easing: EASE_OUT});
   return <div style={{marginBottom: 40}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 54, color: dark ? C.white : C.ink, marginBottom: 12}}>{label}</div>
     {scaleUnit && <div style={{width: 600, display: 'flex', justifyContent: 'space-between', fontFamily: F,
@@ -266,7 +266,7 @@ const HBar: React.FC<{label: string; value: number; max: number; unit: string; s
         <div style={{height: '100%', width: `${w * 100}%`, background: color, borderRight: w > 0.005 ? ink(6) : undefined}} />
       </div>
       <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: dark ? C.white : C.ink, whiteSpace: 'nowrap',
-        opacity: fixed ? 1 : interpolate(frame, [d + 16, d + 24], [0, 1], clamp)}}>{value}{unit}</div>
+        opacity: fixed ? 1 : interpolate(frame, [d + 10, d + 16], [0, 1], clamp)}}>{value}{unit}</div>
     </div>
   </div>;
 };
@@ -337,7 +337,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
     }
     case 'bars': {
       const chip = spring({frame: frame - 34, fps: FPS, config: {damping: 9}});
-      return at(560, <div style={{width: 860, position: 'relative'}}>
+      return at(610, <div style={{width: 860, position: 'relative'}}>
         {v.bars.map((b, k) => <HBar key={k} label={tx(b.label)} value={b.value} max={v.max} scaleUnit={k === 0 ? scaleUnit : undefined} unit={tx(b.unit ?? '%')} color={C[b.color]}
           d={b.fixed ? 0 : 4 + k * 9} frame={frame} fixed={b.fixed} dark={dark} />)}
         {tx(v.chip) && <div style={{position: 'absolute', right: lang === 'zh' ? 34 : -60, top: -96, opacity: chip, transform: `rotate(6deg) scale(${0.7 + 0.3 * chip})`,
@@ -347,7 +347,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
     }
     case 'icons': {
       const lit = spring({frame: frame - 30, fps: FPS, config: {damping: 9}});
-      return at(580, <div>
+      return at(620, <div>
         <div style={{display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap', width: 820}}>
           {Array.from({length: v.n}).map((_, k) => <Pop key={k} delay={D + 4 + Math.round(k * 2.4 + (k % 3) * 1.2)}>
             <div style={{transform: k < v.hi ? `scale(${1 + 0.1 * lit})` : undefined}}>
@@ -414,6 +414,8 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
       </div>);
     }
     case 'hook': {
+      // fit the claim on one line: CJK glyphs are ~1em wide, Latin ~0.6em
+      const bigSize = (str: string) => /[\u3000-\u9fff]/.test(str) ? Math.min(220, Math.floor(960 / str.length)) : Math.min(190, Math.floor(1560 / Math.max(1, str.length)));
       const slam = spring({frame: frame + 3, fps: FPS, config: {damping: 8, mass: 0.6}, from: 1.22, to: 1});
       const tag = spring({frame: frame + 2, fps: FPS, config: {damping: 10}});
       const wig = Math.sin(frame / 3) * 6;
@@ -421,7 +423,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
       return <div style={{position: 'absolute', top: 200, left: 50, right: 50, fontFamily: F, fontWeight: 700, color: C.white, textAlign: 'center'}}>
         <div style={{display: 'inline-block', background: C.yellow, color: C.ink, border: ink(6), borderRadius: 999, padding: '8px 40px', fontSize: 74,
           boxShadow: `0 8px 0 ${C.ink}`, transform: `rotate(-3deg) scale(${0.85 + 0.15 * tag})`}}>{tx(v.tag)}</div>
-        {v.big && <div style={{...stroke, fontSize: lang === 'zh' ? 220 : 190, lineHeight: 1.05, marginTop: 44, color: C.yellow, transform: `scale(${slam})`}}>{tx(v.big)}</div>}
+        {v.big && <div style={{...stroke, fontSize: bigSize(tx(v.big)), lineHeight: 1.05, marginTop: 44, color: C.yellow, transform: `scale(${slam})`, whiteSpace: 'nowrap'}}>{tx(v.big)}</div>}
         {v.sub && <div style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 104, lineHeight: 1.1, marginTop: 6}}>{tx(v.sub)}</div>}
         {v.rows && v.rows.map((r, k) => <div key={k} style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, marginTop: 34, textAlign: 'left'}}>
           <span style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 96}}>{tx(r.label)}</span>
