@@ -251,7 +251,7 @@ const Phone: React.FC<{frame: number}> = ({frame}) => (
 );
 // ---------- scene renderers ----------
 const Foot: React.FC<{text: string; left?: number; right?: number; dark?: boolean}> = ({text, left = 70, right = 170, dark}) => (
-  <div style={{position: 'absolute', left, right, top: 1440, fontFamily: F, fontWeight: 600, fontSize: left > 70 || right > 170 ? 32 : 36, lineHeight: 1.25,
+  <div style={{position: 'absolute', left, right, top: 1440, fontFamily: F, fontWeight: 600, fontSize: left > 70 || right > 170 ? 34 : 40, lineHeight: 1.25,
     color: dark ? C.lblue : C.sub}}>{text}</div>
 );
 const HBar: React.FC<{label: string; value: number; max: number; unit: string; scaleUnit?: string; color: string; d: number; frame: number; fixed?: boolean; dark?: boolean}> =
@@ -415,7 +415,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
     }
     case 'hook': {
       // fit the claim on one line: CJK glyphs are ~1em wide, Latin ~0.6em
-      const bigSize = (str: string) => /[\u3000-\u9fff]/.test(str) ? Math.min(220, Math.floor(960 / str.length)) : Math.min(190, Math.floor(1560 / Math.max(1, str.length)));
+      const bigSize = (str: string) => /[\u3000-\u9fff]/.test(str) ? Math.min(220, Math.floor(960 / str.length)) : Math.min(190, Math.floor(1400 / Math.max(1, str.length)));
       const slam = spring({frame: frame + 3, fps: FPS, config: {damping: 8, mass: 0.6}, from: 1.22, to: 1});
       const tag = spring({frame: frame + 2, fps: FPS, config: {damping: 10}});
       const wig = Math.sin(frame / 3) * 6;
@@ -423,13 +423,13 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
       return <div style={{position: 'absolute', top: 200, left: 50, right: 50, fontFamily: F, fontWeight: 700, color: C.white, textAlign: 'center'}}>
         <div style={{display: 'inline-block', background: C.yellow, color: C.ink, border: ink(6), borderRadius: 999, padding: '8px 40px', fontSize: 74,
           boxShadow: `0 8px 0 ${C.ink}`, transform: `rotate(-3deg) scale(${0.85 + 0.15 * tag})`}}>{tx(v.tag)}</div>
-        {v.big && <div style={{...stroke, fontSize: bigSize(tx(v.big)), lineHeight: 1.05, marginTop: 44, color: C.yellow, transform: `scale(${slam})`, whiteSpace: 'nowrap'}}>{tx(v.big)}</div>}
-        {v.sub && <div style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 104, lineHeight: 1.1, marginTop: 6}}>{tx(v.sub)}</div>}
+        {v.big && <div style={{...stroke, fontSize: bigSize(tx(v.big)), lineHeight: 1.05, marginTop: 44, color: C.yellow, transform: `scale(${slam * (1 + 0.025 * Math.sin(frame / 5))}) rotate(${Math.sin(frame / 9) * 1.2}deg)`, whiteSpace: 'nowrap'}}>{tx(v.big)}</div>}
+        {v.sub && <div style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: /[\u3000-\u9fff]/.test(tx(v.sub)) ? 104 : Math.min(104, Math.floor(1500 / Math.max(1, tx(v.sub).length))), lineHeight: 1.1, marginTop: 6}}>{tx(v.sub)}</div>}
         {v.rows && v.rows.map((r, k) => <div key={k} style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, marginTop: 34, textAlign: 'left'}}>
           <span style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 96}}>{tx(r.label)}</span>
           <span style={{display: 'inline-block', background: C[r.color], color: C.ink, border: ink(7), borderRadius: 32, padding: '0 28px', boxShadow: `0 10px 0 ${C.ink}`,
             transform: `rotate(${(k % 2 ? 3 : -2) + (tx(r.value).includes('?') ? wig : 0)}deg) scale(${slam})`, fontSize: 160, lineHeight: 1.1}}>{tx(r.value)}</span></div>)}
-        {v.small && <div style={{fontSize: 44, marginTop: 28, color: C.lblue}}>{tx(v.small)}</div>}
+        {v.small && <div style={{fontSize: 54, marginTop: 28, color: C.lblue, lineHeight: 1.2}}>{tx(v.small)}</div>}
         {v.tiles && <div style={{display: 'flex', justifyContent: 'center', gap: 16, marginTop: 70}}>
           {Array.from({length: v.tiles.n}).map((_, k) => <Pop key={k} delay={4 + k * 3 + (k % 2)}>
             <div style={{width: 112, height: 112, borderRadius: 22, background: C.yellow, border: ink(6), boxShadow: `0 7px 0 ${C.ink}`, display: 'flex',
@@ -476,12 +476,13 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
       </div>);
     }
     case 'vs': {
+      const vsSize = Math.min(110, Math.floor(640 / Math.max(tx(v.left.value).length, tx(v.right.value).length, 1)));
       const side = (d: typeof v.left, k: number) => {
         const sp = spring({frame: frame - 4 - k * 8, fps: FPS, config: {damping: 11}});
         return <div style={{flex: 1, transform: `translateX(${(1 - sp) * (k ? 300 : -300)}px)`, opacity: sp, ...card({padding: '30px 20px', textAlign: 'center', background: C[d.color]})}}>
           <div style={{fontSize: 130}}>{d.emoji ?? ''}</div>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 58, color: C.ink}}>{tx(d.label)}</div>
-          {d.value && <div style={{fontFamily: F, fontWeight: 700, fontSize: Math.min(110, Math.floor(640 / Math.max(1, tx(d.value).length))), color: C.ink, lineHeight: 1.05}}>{tx(d.value)}</div>}
+          {d.value && <div style={{fontFamily: F, fontWeight: 700, fontSize: vsSize, color: C.ink, lineHeight: 1.05}}>{tx(d.value)}</div>}
         </div>;
       };
       const vsp = spring({frame: frame - 18, fps: FPS, config: {damping: 8}});
@@ -491,7 +492,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
           <div style={{position: 'absolute', left: '50%', top: '42%', transform: `translate(-50%, -50%) scale(${vsp}) rotate(-8deg)`, width: 130, height: 130, borderRadius: '50%',
             background: C.yellow, border: ink(7), display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 700, fontSize: 56, color: C.ink}}>VS</div>
         </div>
-        {v.note && <Pop delay={lead + Math.round(len * 0.45)}><div style={{fontFamily: F, fontWeight: 700, fontSize: 46, color: subC, marginTop: 34}}>{tx(v.note)}</div></Pop>}
+        {v.note && <Pop delay={lead + Math.round(len * 0.45)}><div style={{fontFamily: F, fontWeight: 700, fontSize: 54, color: textC, marginTop: 34, lineHeight: 1.15}}>{tx(v.note)}</div></Pop>}
       </div>);
     }
     case 'grid': {
@@ -547,7 +548,7 @@ const Wipe: React.FC<{from: [number, number]; enabled: boolean; kind?: 'circle' 
   }
   if (kind === 'zoom') {
     const p = interpolate(frame, [0, WIPE], [0, 1], {...clamp, easing: EASE_OUT});
-    return <AbsoluteFill style={{transform: `scale(${1.35 - 0.35 * p})`, opacity: p}}>{children}</AbsoluteFill>;
+    return <AbsoluteFill style={{transform: `scale(${1.35 - 0.35 * p})`, opacity: Math.min(1, p * 3)}}>{children}</AbsoluteFill>;
   }
   const r = interpolate(frame, [0, WIPE], [0, 2300], {...clamp, easing: EASE_IN_OUT});
   return <AbsoluteFill style={{clipPath: `circle(${r}px at ${from[0]}px ${from[1]}px)`}}>{children}</AbsoluteFill>;
