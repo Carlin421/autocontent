@@ -1,6 +1,6 @@
 # Post copy (ready to paste)
 
-File: `production/renders/roarpal-14_read-aloud_v1_puck.mp4` (use the latest version in that folder).
+File: `production/renders/roarpal-14_read-aloud_v2_puck.mp4` (use the latest version in that folder).
 
 ### YouTube Shorts
 **Title:**

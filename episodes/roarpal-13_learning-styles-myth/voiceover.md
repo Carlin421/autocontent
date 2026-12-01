@@ -4,7 +4,7 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
-| ls-01 | Nearly nine in ten educators believe this. Proof? Missing. | Nearly *nine *in *ten educators believe this. Proof? *Missing. | 3.115 |
+| ls-01 | Nearly nine in ten educators believe this. The evidence? Weak. | Nearly *nine *in *ten educators believe this. The evidence? *Weak. | 3.371 |
 | ls-02 | The idea: visual learners get pictures, auditory learners get listening, and everyone learns more. | The idea: *visual learners get pictures, *auditory learners get listening, and everyone learns more. | 5.099 |
 | ls-03 | Thirty-seven surveys, over fifteen thousand educators. Eighty-nine percent agreed. | *37 surveys, over *15,000 educators. *89% agreed. | 4.544 |
 | ls-04 | Here's the fair part: kids really do have preferences. That's not in dispute. | Here's the fair part: kids really do have *preferences. That's not in dispute. | 3.776 |

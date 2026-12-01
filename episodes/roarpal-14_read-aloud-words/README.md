@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | v1 rendered (hook v2 + retention pass), review next |
-| Video | `production/renders/roarpal-14_read-aloud_v1_puck.mp4` |
+| Status | v2 (review fixes applied), waiting for the owner's check |
+| Video | `production/renders/roarpal-14_read-aloud_v2_puck.mp4` |
 | Composition | `video/src/roarpal/eps/read-aloud.ts` (engine), id `roarpal-read-aloud-puck` |
 | Source | Logan, Justice, Yumuş & Chaparro-Moreno (2019), J Dev Behav Pediatr |
 
@@ -11,4 +11,4 @@
 - `script.md`: verified facts with quotes, caveats, script draft.
 - `voiceover.md`: TTS input, captions, regenerate command.
 - `post-copy.md`: YouTube and IG copy.
-- `reviews/`: independent reviews.
+- `reviews/`: v1 reviews (A, B) and the synthesis; v2 applies the fixes.
