@@ -5,8 +5,10 @@ set -euo pipefail
 COMP="$1"; OUT="$2"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BROWSER="${REMOTION_BROWSER:-/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell}"
+# Use a local headless Chrome if present; otherwise let Remotion download its own.
+BROWSER_ARG=(); [ -x "$BROWSER" ] && BROWSER_ARG=(--browser-executable="$BROWSER")
 RAW="$(mktemp --suffix=.mp4)"
-(cd "$ROOT/video" && npx remotion render src/index.ts "$COMP" "$RAW" --browser-executable="$BROWSER" --log=error --concurrency=4)
+(cd "$ROOT/video" && npx remotion render src/index.ts "$COMP" "$RAW" "${BROWSER_ARG[@]}" --log=error --concurrency=4)
 # two-pass loudnorm
 STATS=$(ffmpeg -hide_banner -i "$RAW" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 get() { echo "$STATS" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }

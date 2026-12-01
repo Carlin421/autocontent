@@ -6,6 +6,9 @@ _Last updated: 2026-11-30_
 - Early goal: **maximum exposure and traffic**. Post often, on every short-video platform, and test fast.
 - **Chinese version** (Taiwan): separate account; the owner records the Chinese narration; captions in the jf open 粉圓 font (`video/public/fonts/huninn.ttf`, OFL). Recording script for #1: `episodes/roarpal-01_testing-effect/zh-recording-script.md`.
 
+## Handoff (2026-12-01)
+- `AGENTS.md` at the repo root is the handoff for any agent taking over: rules, status table, next tasks, how to build an episode, setup.
+
 ## Status (2026-11-30)
 - **Video #1 final:** `production/renders/roarpal-01_testing-effect_v8_puck.mp4` (Puck voice, faster pacing, all mascot poses model B). Title, description and sources: `episodes/roarpal-01_testing-effect/script.md`. Heart version is the EXP-002 variant.
 - **Owner to do before publishing:** USPTO + TIPO trademark checks for Roarpal / 吼伴; buy roarpal.com; reserve @roarpal on YouTube, Instagram, TikTok and Threads; publish video #1; post the Heart version as a Trial Reel.
