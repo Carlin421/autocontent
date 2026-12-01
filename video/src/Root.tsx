@@ -8,6 +8,9 @@ import {TeensAiGap, tgDuration} from './roarpal/TeensAiGap';
 import {EpisodeVideo, episodeDuration} from './roarpal/Engine';
 import {aiSixWeeks} from './roarpal/eps/ai-six-weeks';
 import {teensAiGap} from './roarpal/eps/teens-ai-gap';
+import {learningStyles} from './roarpal/eps/learning-styles';
+import {readAloud} from './roarpal/eps/read-aloud';
+import {growthMindset} from './roarpal/eps/growth-mindset';
 import {engineTest} from './roarpal/eps/_engine-test';
 import {kidsChatbots} from './roarpal/eps/kids-chatbots';
 import {spacing} from './roarpal/eps/spacing';
@@ -59,5 +62,11 @@ export const RemotionRoot: React.FC = () => (
       fps={30} width={1080} height={1920} defaultProps={{ep: teensAiGap, lang: 'en' as const}} />
     <Composition id="roarpal-teens-ai-gap-zh" component={EpisodeVideo} durationInFrames={episodeDuration(teensAiGap, 'zh')}
       fps={30} width={1080} height={1920} defaultProps={{ep: teensAiGap, lang: 'zh' as const}} />
+    <Composition id="roarpal-learning-styles-puck" component={EpisodeVideo} durationInFrames={episodeDuration(learningStyles, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: learningStyles, lang: 'en' as const}} />
+    <Composition id="roarpal-read-aloud-puck" component={EpisodeVideo} durationInFrames={episodeDuration(readAloud, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: readAloud, lang: 'en' as const}} />
+    <Composition id="roarpal-growth-mindset-puck" component={EpisodeVideo} durationInFrames={episodeDuration(growthMindset, 'en')}
+      fps={30} width={1080} height={1920} defaultProps={{ep: growthMindset, lang: 'en' as const}} />
   </>
 );

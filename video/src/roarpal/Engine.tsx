@@ -60,7 +60,7 @@ export type Visual =
   // v2 scene types (retention pass): a hook card, a full-screen number, a stacked bar, a two-sided comparison, a grid of cells
   | {type: 'hook'; tag: L; big?: L; sub?: L; small?: L; rows?: {label: L; value: L; color: Color}[]; tiles?: {n: number; label: L}}
   | {type: 'bignum'; value: number; from?: number; decimals?: number; prefix?: string; suffix?: L; sub: L; color?: Color; chip?: L; top?: number}
-  | {type: 'stack'; title?: L; segments: {label: L; value: number; color: Color}[]; note?: L}
+  | {type: 'stack'; title?: L; segments: {label: L; value: number; color: Color}[]; note?: L; unit?: L}
   | {type: 'vs'; left: {label: L; value?: L; color: Color; emoji?: string}; right: {label: L; value?: L; color: Color; emoji?: string}; note?: L}
   | {type: 'grid'; n: number; hi: number; cols: number; hiColor?: Color; chip?: L; big?: L; sub?: L}
   | {type: 'none'};
@@ -266,7 +266,7 @@ const HBar: React.FC<{label: string; value: number; max: number; unit: string; s
         <div style={{height: '100%', width: `${w * 100}%`, background: color, borderRight: w > 0.005 ? ink(6) : undefined}} />
       </div>
       <div style={{fontFamily: F, fontWeight: 700, fontSize: 80, color: dark ? C.white : C.ink, whiteSpace: 'nowrap',
-        opacity: fixed ? 1 : interpolate(frame, [d + 10, d + 16], [0, 1], clamp)}}>{value}{unit}</div>
+        opacity: fixed ? 1 : interpolate(frame, [d + 10, d + 16], [0, 1], clamp)}}>{value >= 1000 ? value.toLocaleString('en-US') : value}{unit}</div>
     </div>
   </div>;
 };
@@ -443,9 +443,13 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
       const sub = spring({frame: frame - 8, fps: FPS, config: {damping: 12}});
       const chip = spring({frame: frame - 30, fps: FPS, config: {damping: 9}});
       const col = C[v.color ?? (dark ? 'yellow' : 'blue')];
+      const fmt = (x: number) => (v.decimals ? x.toFixed(v.decimals) : Math.round(x).toLocaleString('en-US'));
+      const numStr = fmt(val);
+      const fullLen = (v.prefix ?? '').length + fmt(v.value).length + tx(v.suffix).length / 2;
+      const numSize = Math.min(300, Math.floor(1500 / Math.max(1, fullLen)));
       return <div style={{position: 'absolute', top: v.top ?? 560, left: 40, right: 40, textAlign: 'center', fontFamily: F, fontWeight: 700}}>
-        <div style={{fontSize: 300, lineHeight: 1, color: col, WebkitTextStroke: `12px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 14px 0 ${C.ink}`,
-          transform: `scale(${slam})`}}>{v.prefix ?? ''}{val.toFixed(v.decimals ?? 0)}<span style={{fontSize: 150}}>{tx(v.suffix)}</span></div>
+        <div style={{fontSize: numSize, lineHeight: 1, color: col, WebkitTextStroke: `12px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 14px 0 ${C.ink}`,
+          transform: `scale(${slam})`, whiteSpace: 'nowrap'}}>{v.prefix ?? ''}{numStr}<span style={{fontSize: numSize / 2}}>{tx(v.suffix)}</span></div>
         <div style={{fontSize: 66, color: textC, marginTop: 20, opacity: sub, transform: `translateY(${(1 - sub) * 20}px)`}}>{tx(v.sub)}</div>
         {v.chip && <div style={{display: 'inline-block', marginTop: 30, opacity: chip, transform: `rotate(-3deg) scale(${0.7 + 0.3 * chip})`, background: C.yellow,
           border: ink(6), borderRadius: 999, padding: '10px 32px', fontSize: 56, color: C.ink, boxShadow: `0 8px 0 ${C.ink}`}}>{tx(v.chip)}</div>}
@@ -459,13 +463,13 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
         <div style={{display: 'flex', height: 150, border: ink(7), borderRadius: 30, overflow: 'hidden', boxShadow: `0 10px 0 ${C.ink}`, background: C.white}}>
           {v.segments.map((sg, k) => {
             const g = interpolate(frame, [6 + k * 12, 18 + k * 12], [0, 1], {...clamp, easing: EASE_OUT});
-            return <div key={k} style={{width: `${(sg.value / Math.max(100, total)) * 100 * g}%`, background: C[sg.color], borderRight: g > 0.02 && k < v.segments.length - 1 ? ink(6) : undefined}} />;
+            return <div key={k} style={{width: `${(sg.value / (v.unit !== undefined ? total : Math.max(100, total))) * 100 * g}%`, background: C[sg.color], borderRight: g > 0.02 && k < v.segments.length - 1 ? ink(6) : undefined}} />;
           })}
         </div>
         <div style={{marginTop: 34}}>
           {v.segments.map((sg, k) => { acc += sg.value; return <Pop key={k} delay={14 + k * 12}><div style={{display: 'flex', alignItems: 'center', gap: 20, marginBottom: 14}}>
             <div style={{width: 54, height: 54, borderRadius: 14, background: C[sg.color], border: ink(5)}} />
-            <span style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: textC, minWidth: 190}}>{sg.value}%</span>
+            <span style={{fontFamily: F, fontWeight: 700, fontSize: 76, color: textC, minWidth: 190}}>{sg.value}{v.unit !== undefined ? tx(v.unit) : '%'}</span>
             <span style={{fontFamily: F, fontWeight: 600, fontSize: 50, color: subC}}>{tx(sg.label)}</span></div></Pop>; })}
         </div>
         {v.note && <div style={{fontFamily: F, fontWeight: 700, fontSize: 42, color: subC, marginTop: 10}}>{tx(v.note)}</div>}
@@ -477,7 +481,7 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
         return <div style={{flex: 1, transform: `translateX(${(1 - sp) * (k ? 300 : -300)}px)`, opacity: sp, ...card({padding: '30px 20px', textAlign: 'center', background: C[d.color]})}}>
           <div style={{fontSize: 130}}>{d.emoji ?? ''}</div>
           <div style={{fontFamily: F, fontWeight: 700, fontSize: 58, color: C.ink}}>{tx(d.label)}</div>
-          {d.value && <div style={{fontFamily: F, fontWeight: 700, fontSize: 110, color: C.ink, lineHeight: 1.05}}>{tx(d.value)}</div>}
+          {d.value && <div style={{fontFamily: F, fontWeight: 700, fontSize: Math.min(110, Math.floor(640 / Math.max(1, tx(d.value).length))), color: C.ink, lineHeight: 1.05}}>{tx(d.value)}</div>}
         </div>;
       };
       const vsp = spring({frame: frame - 18, fps: FPS, config: {damping: 8}});
