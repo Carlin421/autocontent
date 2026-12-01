@@ -4,12 +4,12 @@ Channel-level copy (bio, banner, posting notes) lives in `production/copy/channe
 
 ## Video #3: Parents vs teens on AI chatbots
 
-File: `production/renders/roarpal-03_teens-ai-gap_v2_puck.mp4`
+File: `production/renders/roarpal-03_teens-ai-gap_v3_puck.mp4`
 
 ### YouTube Shorts
 **Title:**
 ```
-Parents said 51%. Teens said 64%. 🦖 #Shorts
+Parents said 51%. What did teens say? 🦖 #Shorts
 ```
 
 **Description:**
@@ -37,7 +37,7 @@ Parents: have you ever asked your teen to show you how they use AI? What surpris
 ### Instagram Reel
 **Caption:**
 ```
-Parents said 51%. Teens said 64%. 👀
+Parents said 51%. What did teens say? 👀
 
 Pew Research asked 1,458 U.S. teens (13–17) and their parents: does the teen use AI chatbots?
 Half of parents said yes. Almost 3 in 10 weren't sure. The teens themselves? 64%.

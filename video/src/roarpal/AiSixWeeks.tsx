@@ -50,7 +50,7 @@ type Cfg = {
 };
 // Mascot box: x,y = top-left, h = height (width auto). Safe area: x < 918 for key content, y < 1536.
 const CFG: Cfg[] = [
-  {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 270, y: 1146, h: 360}, wipeFrom: [540, 1400]},
+  {bg: C.blue, capPos: 'headline', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk-b', x: 285, y: 1010, h: 590}, wipeFrom: [540, 1400]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/point', x: -10, y: 1110, h: 400}, wipeFrom: [250, 1250]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk-b', x: 40, y: 1050, h: 370}, wipeFrom: [200, 1300]},
   {bg: C.lyellow, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'b/cheer', x: 640, y: 1110, h: 320}, wipeFrom: [760, 1350]},
@@ -109,23 +109,19 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: Cfg}> = (
 // ---------- hook headline: visible from frame 0 so the first frame works as a thumbnail ----------
 const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
   const frame = useCurrentFrame() - lead;
-  const squash = spring({frame, fps: FPS, config: {damping: 9, mass: 0.5}, from: 1.08, to: 1});
-  const chipAt = dur * FPS * 0.55;
-  const chip = spring({frame: frame - chipAt, fps: FPS, config: {damping: 10, mass: 0.6}});
+  // Hook v2: who it's for + one giant claim, readable at frame 0, slamming in with a thud.
+  const slam = spring({frame: frame + 3, fps: FPS, config: {damping: 8, mass: 0.6}, from: 1.22, to: 1});
+  const tag = spring({frame: frame + 2, fps: FPS, config: {damping: 10}});
+  const zoom = 1 + 0.035 * Math.min(1, Math.max(0, frame) / (dur * FPS));
+  const stroke = {WebkitTextStroke: `10px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 10px 0 ${C.ink}`} as React.CSSProperties;
   return (
-    <div style={{position: 'absolute', top: 150, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
-      <div style={{transform: `rotate(-2deg) scale(${squash})`, transformOrigin: 'top left', background: C.white, border: ink(7),
-        borderRadius: 40, boxShadow: `0 14px 0 ${C.ink}`, padding: '30px 34px 40px'}}>
-        <div style={{fontSize: 60, color: C.sub}}>{t('What would you do with', '每個學年')}</div>
-        <div style={{fontSize: 140, lineHeight: 1.12, marginTop: 8}}>
-          <span style={{display: 'inline-block', background: C.orange, border: ink(6), borderRadius: 28, padding: '0 26px',
-            boxShadow: `0 8px 0 ${C.ink}`, transform: 'rotate(-3deg)'}}>{t('6 EXTRA', '多出 6 週')}</span></div>
-        <div style={{fontSize: LANG === 'zh' ? 112 : 140, lineHeight: 1.12}}>{t('WEEKS?', '你會做什麼？')}</div>
-        <div style={{fontSize: 60, color: C.sub, marginTop: 6}}>{t('every school year', '')}</div>
-      </div>
-      <div style={{position: 'absolute', right: -20, bottom: -54, opacity: chip, transform: `rotate(4deg) scale(${0.8 + 0.2 * chip})`}}>
-        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>{t("Weekly AI users' own estimate 👀", '每週用 AI 的老師自己估的 👀')}</div>
-      </div>
+    <div style={{position: 'absolute', top: 200, left: 40, right: 40, fontFamily: F, fontWeight: 700, color: C.white, textAlign: 'center',
+      transform: `scale(${zoom})`, transformOrigin: 'top center'}}>
+      <div style={{display: 'inline-block', background: C.yellow, color: C.ink, border: ink(6), borderRadius: 999, padding: '8px 40px', fontSize: 74,
+        boxShadow: `0 8px 0 ${C.ink}`, transform: `rotate(-3deg) scale(${0.85 + 0.15 * tag})`}}>{t('TEACHERS 🍎', '老師注意 🍎')}</div>
+      <div style={{...stroke, fontSize: LANG === 'zh' ? 230 : 190, lineHeight: 1.05, marginTop: 44, color: C.yellow, transform: `scale(${slam})`}}>{t('+6 WEEKS', '+6 週')}</div>
+      <div style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 104, lineHeight: 1.1, marginTop: 6}}>{t('a year?', '一年多出來？')}</div>
+      <div style={{fontSize: 44, marginTop: 26, color: C.lblue}}>{t("weekly AI users' own estimate", '每週用 AI 的老師自己估的')}</div>
     </div>
   );
 };
@@ -165,14 +161,15 @@ const TalkOverlay: React.FC<{open: number; blink: boolean; b: TalkBase}> = ({ope
 
 const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; env: number[]; seed: number}> = ({m, lead, env, seed}) => {
   const frame = useCurrentFrame();
-  const enter = spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
+  // the first scene doubles as the thumbnail: mascot fully in at frame 0
+  const enter = lead === 0 ? 1 : spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
   const k = frame - lead;
   const tb = TALK_BASES[m.pose];
   const raw = tb && k >= 0 && k < env.length ? env[k] : 0;
   // shaped envelope: gamma lift plus per-frame variation so loud stretches don't freeze in one open shape
   const shaped = raw < 0.08 ? 0 : Math.pow((raw - 0.08) / 0.92, 0.7);
   const open = Math.min(1, shaped * (0.72 + 0.28 * Math.abs(Math.sin(k * 1.3))) * 1.2);
-  const blink = !!tb && (frame + seed * 37) % 96 < 4;
+  const blink = !!tb && frame > 12 && (frame + seed * 37) % 96 < 4;
   const bob = Math.sin((frame + seed * 11) / 9) * 6 - open * 8;
   const isTalk = !!tb;
   const w = isTalk ? m.h * (900 / 1120) : undefined;
@@ -272,18 +269,12 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
   const at = (top: number, child: React.ReactNode, left = 70, right = 170) =>
     <div style={{position: 'absolute', top, left, right}}>{child}</div>;
   switch (i) {
-    case 0: { // a calendar page with a +6 WEEKS sticker
-      return at(810, <div style={{display: 'flex', justifyContent: 'center'}}>
-        <Pop delay={lead - 6 + 6} style={{position: 'relative'}}>
-          <div style={{...card({padding: 0, width: 440, overflow: 'hidden'})}}>
-            <div style={{background: '#E5484D', height: 70, borderBottom: ink(5)}} />
-            <div style={{display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 10, padding: 24}}>
-              {Array.from({length: 28}).map((_, k) => <div key={k} style={{height: 40, borderRadius: 8, background: k > 20 ? C.yellow : C.lblue, border: ink(3)}} />)}
-            </div>
-          </div>
-        </Pop>
+    case 0: // six week tiles pop in under the claim
+      return at(870, <div style={{display: 'flex', justifyContent: 'center', gap: 16}}>
+        {Array.from({length: 6}).map((_, k) => <Pop key={k} delay={4 + k * 3 + (k % 2)}>
+          <div style={{width: 112, height: 112, borderRadius: 22, background: C.yellow, border: ink(6), boxShadow: `0 7px 0 ${C.ink}`,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 700, fontSize: 34, color: C.ink}}>{t('WEEK', '週')}</div></Pop>)}
       </div>);
-    }
     case 1: { // the survey, then the weekly-user share
       const beat = Math.round(len * 0.5);
       return at(560, <Pop delay={lead - 6 + 2} style={card({padding: '36px 40px', marginLeft: 260})}>
@@ -444,8 +435,6 @@ export const AiSixWeeks: React.FC<{voice: Voice}> = ({voice}) => {
             <Visual i={i} len={s.len} lead={lead} />
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={s.cfg} />
             {s.cfg.mascot && <Mascot m={s.cfg.mascot} lead={lead} env={s.mouth} seed={i} />}
-            {i === 0 && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: '#F6C58B',
-              borderTop: ink(7), boxShadow: `0 -6px 0 ${C.lblue}`}} />}
           </Wipe>
         </Sequence>
       );
@@ -453,6 +442,8 @@ export const AiSixWeeks: React.FC<{voice: Voice}> = ({voice}) => {
     {SCENES.map((s) => <Sequence key={`vo-${s.id}`} from={s.from} durationInFrames={s.len}><Audio src={staticFile(`vo/ai-${voice}/${s.id}.wav`)} /></Sequence>)}
     <Audio src={staticFile('sfx/beat.wav')} loop volume={(f) => interpolate(f, [0, 10, TE_DURATION - 20, TE_DURATION], [0, 0.09, 0.09, 0], clamp)} />
     {SCENES.slice(1).map((s) => sfx('whoosh', s.from - WIPE, 0.35))}
+    {sfx('thud', 0, 0.7)}
+    {sfx('pop', 8, 0.4)}
     {sfx('ding', SCENES[3].from + 30, 0.5)}
     {sfx('ding', SCENES[6].from + 40, 0.4)}
     <Progress total={TE_DURATION} />

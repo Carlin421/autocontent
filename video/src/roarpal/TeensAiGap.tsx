@@ -51,7 +51,7 @@ type Cfg = {
 };
 // Mascot box: x,y = top-left, h = height (width auto). Safe area: x < 918 for key content, y < 1536.
 const CFG: Cfg[] = [
-  {bg: C.bg, capPos: 'headline', capColor: C.ink, capHl: C.blue, mascot: {pose: 'peek-b', x: 560, y: 1146, h: 360}, wipeFrom: [540, 1400]},
+  {bg: C.blue, capPos: 'headline', capColor: C.white, capHl: C.yellow, mascot: {pose: 'talk-b', x: 285, y: 1010, h: 590}, wipeFrom: [540, 1400]},
   {bg: C.blue, capPos: 'top', capColor: C.white, capHl: C.yellow, mascot: {pose: 'b/point', x: -10, y: 1110, h: 400}, wipeFrom: [250, 1250]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.blue, mascot: {pose: 'talk-b', x: 620, y: 1060, h: 370}, wipeFrom: [760, 1300]},
   {bg: C.bg, capPos: 'top', capColor: C.ink, capHl: C.orange, mascot: {pose: 'b/aha', x: 660, y: 1100, h: 330}, wipeFrom: [540, 900]},
@@ -110,28 +110,27 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: Cfg}> = (
 // ---------- hook headline: visible from frame 0 so the first frame works as a thumbnail ----------
 const Headline: React.FC<{dur: number; lead: number}> = ({dur, lead}) => {
   const frame = useCurrentFrame() - lead;
-  const squash = spring({frame, fps: FPS, config: {damping: 9, mass: 0.5}, from: 1.08, to: 1});
-  const chipAt = dur * FPS * 0.55;
-  const chip = spring({frame: frame - chipAt, fps: FPS, config: {damping: 10, mass: 0.6}});
-  const row = (who: string, n: string, bg: string, rot: number) => (
-    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20}}>
-      <span style={{fontSize: 92}}>{who}</span>
-      <span style={{display: 'inline-block', background: bg, border: ink(6), borderRadius: 28, padding: '0 24px',
-        boxShadow: `0 8px 0 ${C.ink}`, transform: `rotate(${rot}deg)`, fontSize: 128, lineHeight: 1.1}}>{n}</span>
+  // Hook v2: who it's for + one giant claim, readable at frame 0, slamming in with a thud.
+  const slam = spring({frame: frame + 3, fps: FPS, config: {damping: 8, mass: 0.6}, from: 1.22, to: 1});
+  const tag = spring({frame: frame + 2, fps: FPS, config: {damping: 10}});
+  const zoom = 1 + 0.035 * Math.min(1, Math.max(0, frame) / (dur * FPS));
+  const stroke = {WebkitTextStroke: `10px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 10px 0 ${C.ink}`} as React.CSSProperties;
+  const wig = Math.sin(frame / 3) * 6;
+  const row = (who: string, n: string, bg: string, rot: number, big: number) => (
+    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, marginTop: 34}}>
+      <span style={{...stroke, WebkitTextStroke: `8px ${C.ink}`, fontSize: 96}}>{who}</span>
+      <span style={{display: 'inline-block', background: bg, color: C.ink, border: ink(7), borderRadius: 32, padding: '0 28px',
+        boxShadow: `0 10px 0 ${C.ink}`, transform: `rotate(${rot}deg) scale(${big})`, fontSize: 160, lineHeight: 1.1}}>{n}</span>
     </div>
   );
   return (
-    <div style={{position: 'absolute', top: 150, left: 60, right: 150, fontFamily: F, fontWeight: 700, color: C.ink}}>
-      <div style={{transform: `rotate(-2deg) scale(${squash})`, transformOrigin: 'top left', background: C.white, border: ink(7),
-        borderRadius: 40, boxShadow: `0 14px 0 ${C.ink}`, padding: '30px 34px 40px'}}>
-        <div style={{fontSize: 54, color: C.sub, marginBottom: 14}}>{t('Does your teen use AI chatbots?', '你家青少年有在用 AI 聊天機器人嗎？')}</div>
-        {row(t('Parents say', '家長說'), '51%', C.lblue, -2)}
-        <div style={{height: 18}} />
-        {row(t('Teens say', '孩子說'), '??', C.orange, 3)}
-      </div>
-      <div style={{position: 'absolute', right: -20, bottom: -54, opacity: chip, transform: `rotate(4deg) scale(${0.8 + 0.2 * chip})`}}>
-        <div style={{background: C.yellow, border: ink(5), borderRadius: 999, padding: '10px 30px', fontSize: 50, boxShadow: `0 7px 0 ${C.ink}`}}>{t('Same survey. Different answers 👀', '同一份調查，答案不一樣 👀')}</div>
-      </div>
+    <div style={{position: 'absolute', top: 200, left: 60, right: 60, fontFamily: F, fontWeight: 700, color: C.white,
+      transform: `scale(${zoom})`, transformOrigin: 'top center'}}>
+      <div style={{textAlign: 'center'}}><div style={{display: 'inline-block', background: C.yellow, color: C.ink, border: ink(6), borderRadius: 999,
+        padding: '8px 40px', fontSize: 74, boxShadow: `0 8px 0 ${C.ink}`, transform: `rotate(-3deg) scale(${0.85 + 0.15 * tag})`}}>{t('PARENTS 👀', '家長注意 👀')}</div></div>
+      {row(t('Parents said', '家長說'), '51%', C.white, -2, slam)}
+      {row(t('Teens said', '孩子說'), '??', C.orange, 3 + wig, slam)}
+      <div style={{fontSize: 46, marginTop: 34, color: C.lblue, textAlign: 'center'}}>{t('"Does your teen use AI chatbots?"', '「你家孩子有在用 AI 聊天機器人嗎？」')}</div>
     </div>
   );
 };
@@ -171,14 +170,15 @@ const TalkOverlay: React.FC<{open: number; blink: boolean; b: TalkBase}> = ({ope
 
 const Mascot: React.FC<{m: NonNullable<Cfg['mascot']>; lead: number; env: number[]; seed: number}> = ({m, lead, env, seed}) => {
   const frame = useCurrentFrame();
-  const enter = spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
+  // the first scene doubles as the thumbnail: mascot fully in at frame 0
+  const enter = lead === 0 ? 1 : spring({frame: frame - lead + 8, fps: FPS, config: {damping: 13, mass: 0.7}});
   const k = frame - lead;
   const tb = TALK_BASES[m.pose];
   const raw = tb && k >= 0 && k < env.length ? env[k] : 0;
   // shaped envelope: gamma lift plus per-frame variation so loud stretches don't freeze in one open shape
   const shaped = raw < 0.08 ? 0 : Math.pow((raw - 0.08) / 0.92, 0.7);
   const open = Math.min(1, shaped * (0.72 + 0.28 * Math.abs(Math.sin(k * 1.3))) * 1.2);
-  const blink = !!tb && (frame + seed * 37) % 96 < 4;
+  const blink = !!tb && frame > 12 && (frame + seed * 37) % 96 < 4;
   const bob = Math.sin((frame + seed * 11) / 9) * 6 - open * 8;
   const isTalk = !!tb;
   const w = isTalk ? m.h * (900 / 1120) : undefined;
@@ -299,8 +299,8 @@ const Visual: React.FC<{i: number; len: number; lead: number}> = ({i, len, lead}
   const at = (top: number, child: React.ReactNode, left = 70, right = 170) =>
     <div style={{position: 'absolute', top, left, right}}>{child}</div>;
   switch (i) {
-    case 0: // a phone full of chat bubbles
-      return at(800, <div style={{display: 'flex', justifyContent: 'flex-start', paddingLeft: 60}}><Pop delay={4}><Phone frame={frame} /></Pop></div>);
+    case 0:
+      return null;
     case 1: // the survey
       return at(540, <Pop delay={lead - 6 + 2} style={card({padding: '36px 40px', marginLeft: 270})}>
         <Chip bg={C.lblue} delay={lead - 6 + 6}>{t('Pew Research Center', 'Pew 研究中心')}</Chip>
@@ -421,8 +421,6 @@ export const TeensAiGap: React.FC<{voice: Voice}> = ({voice}) => {
             <Visual i={i} len={s.len} lead={lead} />
             <Caption text={s.caption} dur={s.dur} lead={lead} cfg={s.cfg} />
             {s.cfg.mascot && <Mascot m={s.cfg.mascot} lead={lead} env={s.mouth} seed={i} />}
-            {i === 0 && <div style={{position: 'absolute', left: -20, right: -20, top: 1500, bottom: -20, background: '#F6C58B',
-              borderTop: ink(7), boxShadow: `0 -6px 0 ${C.lblue}`}} />}
           </Wipe>
         </Sequence>
       );
@@ -430,6 +428,8 @@ export const TeensAiGap: React.FC<{voice: Voice}> = ({voice}) => {
     {SCENES.map((s) => <Sequence key={`vo-${s.id}`} from={s.from} durationInFrames={s.len}><Audio src={staticFile(`vo/tg-${voice}/${s.id}.wav`)} /></Sequence>)}
     <Audio src={staticFile('sfx/beat.wav')} loop volume={(f) => interpolate(f, [0, 10, TE_DURATION - 20, TE_DURATION], [0, 0.09, 0.09, 0], clamp)} />
     {SCENES.slice(1).map((s) => sfx('whoosh', s.from - WIPE, 0.35))}
+    {sfx('thud', 0, 0.7)}
+    {sfx('pop', 8, 0.4)}
     {sfx('ding', SCENES[3].from + 34, 0.5)}
     {sfx('ding', SCENES[4].from + 26, 0.4)}
     <Progress total={TE_DURATION} />

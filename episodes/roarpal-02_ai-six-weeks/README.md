@@ -4,7 +4,7 @@
 |---|---|
 | Status | v3 (review fixes + faster pacing), waiting for the owner's check |
 | Linear | ZAN-25 |
-| Video | `production/renders/roarpal-02_ai-six-weeks_v3_puck.mp4` |
+| Video | `production/renders/roarpal-02_ai-six-weeks_v4_puck.mp4` |
 | Composition | `video/src/roarpal/AiSixWeeks.tsx` (id `roarpal-ai-six-weeks-puck`) |
 | Source | Gallup & Walton Family Foundation (2025), Teaching for Tomorrow |
 

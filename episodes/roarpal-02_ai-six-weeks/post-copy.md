@@ -4,7 +4,7 @@ Channel-level copy (bio, banner, posting notes) lives in `production/copy/channe
 
 ## Video #2: Teachers who use AI weekly get ~6 weeks a year back
 
-File: `production/renders/roarpal-02_ai-six-weeks_v3_puck.mp4` (latest version in that folder)
+File: `production/renders/roarpal-02_ai-six-weeks_v4_puck.mp4` (latest version in that folder)
 
 ### YouTube Shorts
 **Title:**
@@ -39,7 +39,7 @@ Which weekly task would you hand to AI first? 👇
 ### Instagram Reel
 **Caption:**
 ```
-What would you do with 6 extra weeks every school year? ⏰
+Teachers: +6 weeks a year? ⏰
 
 A 2025 Gallup survey asked 2,232 U.S. public school teachers about AI. Teachers who use it every week estimate it saves them ~5.9 hours a week. Over a school year, that's about 6 weeks' worth of time (~220 hours). 🤯
 
