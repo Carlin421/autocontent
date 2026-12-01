@@ -6,6 +6,11 @@ _Last updated: 2026-11-30_
 - Early goal: **maximum exposure and traffic**. Post often, on every short-video platform, and test fast.
 - **Chinese version** (Taiwan): separate account; the owner records the Chinese narration; captions in the jf open 粉圓 font (`video/public/fonts/huninn.ttf`, OFL). Recording script for #1: `episodes/roarpal-01_testing-effect/zh-recording-script.md`.
 
+## Update 2026-12-01 (afternoon)
+- #1 was posted by the owner (old template); reach was weak ("沒有抓到眼球"). Decision: leave #1 as is, improve from #2 on.
+- New hook + mid-video retention pass applied to #2 (v5), #3 (v4), #5–#8, #10, #11 (v3). Rules and sources: `knowledge/hooks/hook-playbook.md`.
+- Owner's verdict on the new visuals: "有比較好一些". Next: compare skip rate / viewed-vs-swiped against #1 once posted.
+
 ## Handoff (2026-12-01)
 - `AGENTS.md` at the repo root is the handoff for any agent taking over: rules, status table, next tasks, how to build an episode, setup.
 
