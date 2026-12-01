@@ -88,7 +88,7 @@ const Caption: React.FC<{text: string; dur: number; lead: number; cfg: CapCfg; h
   let acc = 0;
   return (
     <div style={{position: 'absolute', top: cfg.capPos === 'top' ? 185 : 830, left: 70, right: 170, fontFamily: F, fontWeight: 700,
-      fontSize: 70, lineHeight: 1.18, color: cfg.capColor}}>
+      fontSize: lang === 'en' && words.length > 13 ? 60 : 70, lineHeight: 1.16, color: cfg.capColor}}>
       {words.map((raw, i) => {
         const hl = raw.startsWith('*');
         const w = raw.replace(/\*/g, '');
