@@ -4,7 +4,7 @@ Channel-level copy (bio, banner, posting notes) lives in `production/copy/channe
 
 ## Video #3: Parents vs teens on AI chatbots
 
-File: `production/renders/roarpal-03_teens-ai-gap_v3_puck.mp4`
+File: `production/renders/roarpal-03_teens-ai-gap_v4_puck.mp4`
 
 ### YouTube Shorts
 **Title:**

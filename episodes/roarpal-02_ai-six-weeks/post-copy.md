@@ -4,7 +4,7 @@ Channel-level copy (bio, banner, posting notes) lives in `production/copy/channe
 
 ## Video #2: Teachers who use AI weekly get ~6 weeks a year back
 
-File: `production/renders/roarpal-02_ai-six-weeks_v4_puck.mp4` (latest version in that folder)
+File: `production/renders/roarpal-02_ai-six-weeks_v5_puck.mp4` (latest version in that folder)
 
 ### YouTube Shorts
 **Title:**
