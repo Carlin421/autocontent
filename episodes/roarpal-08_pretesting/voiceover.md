@@ -4,7 +4,7 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
-| pt-01 | Quizzing kids on something before they've learned it? It can help, with one catch. | Quizzing kids on something *before they've learned it? It can help, with *one *catch. | 3.456 |
+| pt-01 | Quiz kids before the lesson? It helps, with one catch. | Quiz kids *before the lesson? It helps, with *one *catch. | 2.517 |
 | pt-02 | Researchers in Singapore ran two experiments with kids ages five and six. | Researchers in Singapore ran *two experiments with kids ages *5 and *6. | 4.16 |
 | pt-03 | Before a science story, kids got questions like: what's the hot liquid inside the Earth called? | Before a science story, kids got questions like: what's the hot liquid inside the *Earth called? | 4.715 |
 | pt-04 | Their guesses? Basically all wrong. Then the grown-up told them the right answer: magma. | Their guesses? Basically all *wrong. Then the grown-up told them the right answer: *magma. | 4.181 |

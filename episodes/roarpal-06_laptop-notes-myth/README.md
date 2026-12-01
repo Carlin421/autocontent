@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | v2 (review fixes applied), waiting for the owner's check |
+| Status | v3 (review fixes + hook v2 + retention pass), waiting for the owner's check |
 | Series | Myth check |
-| Video | `production/renders/roarpal-06_laptop-notes_v2_puck.mp4` |
+| Video | `production/renders/roarpal-06_laptop-notes_v3_puck.mp4` |
 | Composition | `video/src/roarpal/eps/laptop-notes.ts` on the episode engine (`video/src/roarpal/Engine.tsx`), id `roarpal-laptop-notes-puck` |
 | Source | Mueller & Oppenheimer (2014); Urry et al. (2021), Psychological Science |
 

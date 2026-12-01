@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | v2 (review fixes applied), waiting for the owner's check |
+| Status | v3 (review fixes + hook v2 + retention pass), waiting for the owner's check |
 | Series | Learning science |
-| Video | `production/renders/roarpal-08_pretesting_v2_puck.mp4` |
+| Video | `production/renders/roarpal-08_pretesting_v3_puck.mp4` |
 | Composition | `video/src/roarpal/eps/pretesting.ts` on the episode engine (`video/src/roarpal/Engine.tsx`), id `roarpal-pretesting-puck` |
 | Source | Yu, Heng, Arden-Gardner, Ding & Pan (2025), Learning and Instruction |
 

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | v2 (review fixes applied), waiting for the owner's check |
+| Status | v3 (review fixes + hook v2 + retention pass), waiting for the owner's check |
 | Series | AI & school |
-| Video | `production/renders/roarpal-10_kids-chatbots_v2_puck.mp4` |
+| Video | `production/renders/roarpal-10_kids-chatbots_v3_puck.mp4` |
 | Composition | `video/src/roarpal/eps/kids-chatbots.ts` on the episode engine (`video/src/roarpal/Engine.tsx`), id `roarpal-kids-chatbots-puck` |
 | Source | Common Sense Media (2026), AI Use by Tweens and Teens |
 

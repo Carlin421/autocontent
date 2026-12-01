@@ -4,7 +4,7 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
-| ln-01 | Handwritten notes beat laptops? You've probably heard it. Let's check the evidence. | Handwritten notes beat laptops? You've probably heard it. Let's *check the evidence. | 3.755 |
+| ln-01 | Handwritten notes beat laptops? Let's check the evidence. | Handwritten notes beat laptops? Let's *check the evidence. | 2.581 |
 | ln-02 | In twenty fourteen, sixty-five college students watched a TED talk, taking notes on laptops or by hand. | In *2014, *65 college students watched a TED talk, taking notes on laptops or by hand. | 5.995 |
 | ln-03 | Laptop notes were longer, and copied more of the speaker's exact words. | Laptop notes were *longer, and copied more of the speaker's *exact *words. | 3.733 |
 | ln-04 | And on the big-idea questions, the laptop group scored lower. | And on the big-idea questions, the laptop group scored *lower. | 2.901 |

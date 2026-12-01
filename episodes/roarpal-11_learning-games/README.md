@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | v2 (review fixes applied), waiting for the owner's check |
+| Status | v3 (review fixes + hook v2 + retention pass), waiting for the owner's check |
 | Series | Myth check |
-| Video | `production/renders/roarpal-11_learning-games_v2_puck.mp4` |
+| Video | `production/renders/roarpal-11_learning-games_v3_puck.mp4` |
 | Composition | `video/src/roarpal/eps/learning-games.ts` on the episode engine (`video/src/roarpal/Engine.tsx`), id `roarpal-learning-games-puck` |
 | Source | Clark, Tanner-Smith & Killingsworth (2016); Tokac, Novak & Thompson (2019) |
 

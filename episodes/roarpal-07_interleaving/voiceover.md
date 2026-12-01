@@ -4,7 +4,7 @@ Kokoro-82M via `kokoro-onnx`. Voice: am_puck, speed 1.25. Pause between lines: 0
 
 | # | Spoken text (TTS input) | On-screen caption | Length (s) |
 |---|---|---|---|
-| il-01 | Same math problems, just mixed up. Could that really raise test scores? | Same math problems, just *mixed *up. Could that really raise test scores? | 3.648 |
+| il-01 | Same math problems, just mixed up. Mixed classes scored higher. | Same math problems, just *mixed *up. Mixed classes scored *higher. | 3.349 |
 | il-02 | Researchers tested this in fifty-four seventh-grade math classes in Florida. | Researchers tested this in *54 seventh-grade math classes in Florida. | 4.181 |
 | il-03 | Some classes practiced the usual way: one type of problem at a time. | Some classes practiced the usual way: *one *type of problem at a time. | 3.627 |
 | il-04 | Other classes got the same problems, mixed so the type kept changing. | Other classes got the same problems, *mixed so the type kept changing. | 3.648 |
