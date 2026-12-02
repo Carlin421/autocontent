@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Roarpal #10, homework scene: an illustrative kid-and-AI chat (not data). Rendered to video/public/clips/kc-homework-chat.mp4 -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1350">
+      <div data-composition-id="chat" data-composition-src="compositions/components/chat-thread.html"
+           data-start="0" data-duration="3" data-track-index="0"
+           data-variable-values='{"contact":"AI helper","unread":0,"beat":0.55,"dots":"off","receipt":"off","messages":"sent:can u help w my fractions hw? 🤔|recv:Sure! What is the problem?|sent:is 3/8 bigger than 3/4??|recv:Same top number. Which pieces are bigger: eighths or fourths?"}'></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

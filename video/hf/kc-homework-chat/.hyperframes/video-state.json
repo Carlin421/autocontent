@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "historyId": "da3a2297-b780-4c21-87d6-8763673dadc1",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "compositions/components/chat-thread.html": {
+      "hash": "77d7186b82be3a6931000a4503f856232e915afaaa98039321db71a65e62fc17",
+      "content": "/root/.cache/hyperframes/history/da3a2297-b780-4c21-87d6-8763673dadc1/blobs/77/77d7186b82be3a6931000a4503f856232e915afaaa98039321db71a65e62fc17"
+    },
+    "hyperframes.json": {
+      "hash": "051e9cbcafead7807ed912fe3ddf6cde7ca369fc5199f1170d45e8ad0b1b1152",
+      "content": "/root/.cache/hyperframes/history/da3a2297-b780-4c21-87d6-8763673dadc1/blobs/05/051e9cbcafead7807ed912fe3ddf6cde7ca369fc5199f1170d45e8ad0b1b1152"
+    },
+    "index.html": {
+      "hash": "bb185d28419e12e3a5c284c6ec5f591314706b4a53457500e681ef1addfa33a5",
+      "content": "/root/.cache/hyperframes/history/da3a2297-b780-4c21-87d6-8763673dadc1/blobs/bb/bb185d28419e12e3a5c284c6ec5f591314706b4a53457500e681ef1addfa33a5"
+    },
+    "meta.json": {
+      "hash": "391751f50a799d17d38a0c31e53c455efb139c64f0b0d6ff3d17ce48a5265ff2",
+      "content": "/root/.cache/hyperframes/history/da3a2297-b780-4c21-87d6-8763673dadc1/blobs/39/391751f50a799d17d38a0c31e53c455efb139c64f0b0d6ff3d17ce48a5265ff2"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "d7ca0ace-651f-4ccb-ac4e-5ece39b9ae30",
+      "completedAt": 1796237200755,
+      "output": "/home/user/autocontent/video/public/clips/kc-homework-chat.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

@@ -7,7 +7,7 @@ import '@fontsource/fredoka/500.css';
 import '@fontsource/fredoka/600.css';
 import '@fontsource/fredoka/700.css';
 import {
-  AbsoluteFill, Audio, Easing, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
 
 // Chinese version (Taiwan): Chinese captions and on-screen text; CJK glyphs fall back to jf open 粉圓 (Huninn, OFL).
@@ -63,6 +63,8 @@ export type Visual =
   | {type: 'stack'; title?: L; segments: {label: L; value: number; color: Color}[]; note?: L; unit?: L}
   | {type: 'vs'; left: {label: L; value?: L; color: Color; emoji?: string}; right: {label: L; value?: L; color: Color; emoji?: string}; note?: L}
   | {type: 'grid'; n: number; hi: number; cols: number; hiColor?: Color; chip?: L; big?: L; sub?: L}
+  // a pre-rendered clip (e.g. a HyperFrames block rendered by tools/hf-render.sh) shown in a rounded phone-style card
+  | {type: 'clip'; src: string; w: number; aspect: number; top?: number; chip?: L}
   | {type: 'none'};
 // v2/at2: a second visual that cuts in partway through the line (default halfway), so the screen changes every 2–3 s.
 // mascot2: the mascot switches pose at the same cut. cut: transition into this scene.
@@ -511,6 +513,18 @@ const Visual: React.FC<{s: SceneCfg; len: number; lead: number; scaleUnit?: stri
         {v.big && <Pop delay={lead + Math.round(len * 0.55)}><div style={{fontFamily: F, fontWeight: 700, fontSize: 84, color: textC, marginTop: 26, lineHeight: 1.1}}>{tx(v.big)}</div></Pop>}
         {v.sub && <Pop delay={lead + Math.round(len * 0.6)}><div style={{fontFamily: F, fontWeight: 600, fontSize: 46, color: subC}}>{tx(v.sub)}</div></Pop>}
       </div>);
+    }
+    case 'clip': {
+      const pop = spring({frame: frame + 2, fps: FPS, config: {damping: 12, mass: 0.6}});
+      const h = Math.round(v.w / v.aspect);
+      return <div style={{position: 'absolute', top: v.top ?? 520, left: (1080 - v.w) / 2, width: v.w}}>
+        {v.chip && <div style={{position: 'absolute', top: -34, right: -10, zIndex: 2, transform: 'rotate(4deg)', background: C.yellow, border: ink(5), borderRadius: 999,
+          padding: '6px 24px', fontFamily: F, fontWeight: 700, fontSize: 40, color: C.ink, boxShadow: `0 6px 0 ${C.ink}`}}>{tx(v.chip)}</div>}
+        <div style={{width: v.w, height: h, borderRadius: 54, border: ink(8), overflow: 'hidden', boxShadow: `0 14px 0 ${C.ink}`, background: '#000',
+          transform: `scale(${0.85 + 0.15 * pop})`, opacity: pop}}>
+          <OffthreadVideo src={staticFile(v.src)} muted style={{width: '100%', height: '100%'}} />
+        </div>
+      </div>;
     }
     case 'end':
       return at(lang === 'zh' ? 400 : 520, <Pop delay={D + 2} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: lang === 'zh' ? 14 : 22}}>
